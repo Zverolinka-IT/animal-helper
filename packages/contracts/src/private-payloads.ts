@@ -34,16 +34,9 @@ export const speciesSourceSchema = z.enum([
   "skipped",
 ]);
 
-export const conditionSymptomSchema = z.enum([
-  "bleeding",
-  "hit",
-  "poison_suspected",
-  "vomiting",
-  "foam",
-  "limping",
-  "unknown",
-  "other",
-]);
+// Older reports use the short codes. An injured report stores the checklist
+// label from the species matrix when it is not one of those codes.
+export const conditionSymptomSchema = z.string().trim().min(1).max(200);
 
 export const strayBehaviourSchema = z.enum([
   "escaping",
@@ -58,27 +51,14 @@ export const reportOutcomeSchema = z
     status: z.enum(["resolved", "unresolved"]),
     reasons: z
       .array(
-        z.enum([
-          "municipality-unanswered",
-          "municipality-refused",
-          "municipality-referred",
-          "clinic-closed",
-          "clinic-refused",
-          "police-refused",
-          "police-absent",
-          "police-referred",
-          "aggressive",
-          "escaped",
-          "equipment",
-          "unable",
-          "volunteers",
-          "died",
-          "time",
-          "resolved-otherwise",
-          "other",
-        ]),
+        z
+          .string()
+          .trim()
+          .min(1)
+          .max(200)
+          .refine((value) => !/[<>]/u.test(value)),
       )
-      .max(17),
+      .max(24),
     otherText: z.string().trim().min(1).max(2000).optional(),
   })
   .superRefine((outcome, context) => {
@@ -256,7 +236,7 @@ export const formSnapshotV1Schema = withinBudget(
         description: optionalDescription,
       }),
       condition: z.strictObject({
-        symptoms: z.array(conditionSymptomSchema).max(8),
+        symptoms: z.array(conditionSymptomSchema).max(24),
         otherText: z.string().trim().min(1).max(2000).optional(),
         conscious: ternarySchema.optional(),
         isJuvenile: ternarySchema.optional(),

@@ -26,9 +26,13 @@ export function useFormValidation(source: () => FormValidation | undefined) {
     // A changed draft is no longer the exact submission described by the summary.
     formErrors.value = []
   }
+  function report(fieldErrors: Record<string, string[]>, summary: string[] = []) {
+    errors.value = Object.fromEntries(Object.entries(fieldErrors).map(([key, messages]) => [key, [...messages]]))
+    formErrors.value = [...summary]
+  }
   const hasFieldErrors = computed(() => Object.values(errors.value).some(messages => messages.length))
   function focusFirstError(container: HTMLElement | undefined | null) {
     container?.querySelector<HTMLElement>('[aria-invalid="true"]:not(:disabled)')?.focus()
   }
-  return { messages, attrs, errorId, clear, formErrors, hasFieldErrors, focusFirstError }
+  return { messages, attrs, errorId, clear, report, formErrors, hasFieldErrors, focusFirstError }
 }

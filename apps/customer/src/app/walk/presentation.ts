@@ -53,7 +53,7 @@ function authorityBlocks(service: AuthorityService, district: string | undefined
 function municipalityCard(office: MunicipalityOffice): ContactBlock {
   const phone = phoneHref(office.phone)
   return {
-    id: `municipality-${office.district}-${office.name}`,
+    id: `municipality-${office.district ?? 'mesto'}-${office.name}`,
     kind: 'contact',
     title: office.name,
     ...(phone ? { phone: { label: office.phone, href: phone } } : {}),
@@ -179,6 +179,59 @@ export function presentVeterinaryClinics(
 
 // Fixture branches still lack server case workflows, but must not display
 // invented public contact details when a user reaches their contact screen.
+const volunteerLimits: ContactBlock = {
+  id: 'volunteer-limits',
+  kind: 'notice',
+  emphasis: 'important',
+  title: 'Dôležité!',
+  description: 'Dobrovoľníci pomáhajú podľa svojich možností. Ich dostupnosť ani poskytnutie pomoci nie sú zaručené.'
+}
+
+// Figma W21 leads to W43a when a volunteer is published and to W43b otherwise.
+export function presentInjuredVolunteers(view: InstructionsView, context: ContactContext): InstructionsView {
+  const matches = selectContacts(context.directory, 'volunteers', context.location, context.now, context.district)
+  if (view.screen === 'W21')
+    return {
+      ...view,
+      copy: {
+        ...view.copy,
+        title: 'Obráťte sa na dobrovoľníkov',
+        description: 'Spojte sa s dobrovoľníkmi, ktorí pôsobia vo vašom regióne.',
+        preview: ''
+      },
+      blocks: [
+        {
+          id: 'volunteer-link',
+          kind: 'link',
+          description: 'Ak sa vám nedostala pomoc z oficiálnych zdrojov, požiadajte o pomoc',
+          link: { label: 'našich dobrovoľníkov', target: matches.length ? 'W43a' : 'W43b' }
+        }
+      ]
+    }
+  if (view.screen === 'W43b' || !matches.length)
+    return {
+      ...view,
+      copy: {
+        ...view.copy,
+        title: 'Vo vašom okolí sme nenašli dobrovoľníka',
+        description:
+          'V tejto lokalite zatiaľ nemáme dobrovoľníka, ktorý sa venuje pomoci danému druhu zvieraťa.\nNašu sieť dobrovoľníkov postupne budujeme a rozširujeme, aby bola pomoc zvieratám dostupná vo všetkých regiónoch Slovenska.',
+        preview: ''
+      },
+      blocks: []
+    }
+  return {
+    ...view,
+    copy: {
+      ...view.copy,
+      title: 'Dobrovoľníci vo vašom okolí',
+      description: 'Našli sme dobrovoľníkov, ktorí pomáhajú zvieratám, ako je to všade',
+      preview: ''
+    },
+    blocks: [...contactBlocks('volunteers', 'W43a', context).filter(block => block.kind === 'contact'), volunteerLimits]
+  }
+}
+
 export function presentDirectoryContacts(view: InstructionsView, context: ContactContext): InstructionsView {
   const services: Partial<Record<InstructionsView['screen'], ContactServiceKey>> = {
     W15: 'municipality_capture',

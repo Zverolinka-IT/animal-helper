@@ -3,7 +3,7 @@
 // Routes register renderers; only this fixture adapter selects scenario variants.
 import { catalogueAnimals, reportedSpeciesId } from '../../animal-catalogue'
 import { previewSession } from '../../preview-flow'
-import { injuredRouteFor } from '../../walk/injured-route'
+import { injuredRouteFor, injuredSymptomOptions } from '../../walk/injured-route'
 import { animalDetailsFixture } from './animal-details'
 import { animalGroupsFixture, type AnimalGroupsView } from './animal-groups'
 import type { ContactsView } from './contacts'
@@ -63,16 +63,8 @@ export function previewDetailsView() {
       if (question.id === 'conscious' && !route.askConscious) return []
       if (question.id === 'juvenile' && !route.askJuvenile) return []
       if (question.id !== 'symptoms') return [question]
-      return [
-        {
-          ...question,
-          options: question.options.flatMap(option => {
-            if (option.id !== 'collision') return [option]
-            if (!route.collision) return []
-            return [{ ...option, label: 'Došlo k zrážke s autom' }]
-          })
-        }
-      ]
+      if (!route.symptoms.length) return [question]
+      return [{ ...question, options: injuredSymptomOptions(route.symptoms) }]
     })
   }
 }
@@ -118,9 +110,8 @@ export function previewPageAdvice(screen: unknown) {
 }
 export function previewThankYouView(view: ThankYouView) {
   const session = previewSession.value
+  const species = session?.animalIdentification?.kind === 'species' ? session.animalIdentification.speciesId : undefined
   if (view.screen === 'W39a' && view.reasons) {
-    const species =
-      session?.animalIdentification?.kind === 'species' ? session.animalIdentification.speciesId : undefined
     const helped = injuredRouteFor(species)?.helped ?? []
     if (helped.length) {
       view = {
@@ -160,22 +151,40 @@ export function previewThankYouView(view: ThankYouView) {
         ? (session?.closureReturnTarget ?? 'W01')
         : (session?.thankYouReturnTarget ?? view.backTarget),
     consents: view.consents.filter(consent => consent.id !== 'share-contact' || showSharing),
-    ...(view.screen === 'W25' && view.reasons
+    ...(view.screen === 'W25' &&
+    view.reasons &&
+    session?.situation === 'injured' &&
+    (injuredRouteFor(species)?.failureReasons.length ?? 0) > 0
       ? {
           reasons: {
             ...view.reasons,
-            options: view.reasons.options.filter(reason => {
-              if (reason.id.startsWith('municipality-')) return visited.includes('municipality_capture')
-              if (reason.id.startsWith('clinic-'))
-                return visited.includes('vet_clinic') || visited.includes('vet_exotic')
-              if (reason.id.startsWith('police-')) return visited.includes('police')
-              if (reason.id === 'volunteers') return visited.includes('volunteers')
-              if (['equipment', 'unable'].includes(reason.id)) return visited.includes('self')
-              return true
-            })
+            options: (injuredRouteFor(species)?.failureReasons ?? []).map(label =>
+              label === 'Iné'
+                ? {
+                    id: 'other',
+                    label,
+                    description: { placeholder: 'Opíšte, čo sa stalo', required: false, maxLength: 2000 }
+                  }
+                : { id: label, label }
+            )
           }
         }
-      : {})
+      : view.screen === 'W25' && view.reasons
+        ? {
+            reasons: {
+              ...view.reasons,
+              options: view.reasons.options.filter(reason => {
+                if (reason.id.startsWith('municipality-')) return visited.includes('municipality_capture')
+                if (reason.id.startsWith('clinic-'))
+                  return visited.includes('vet_clinic') || visited.includes('vet_exotic')
+                if (reason.id.startsWith('police-')) return visited.includes('police')
+                if (reason.id === 'volunteers') return visited.includes('volunteers')
+                if (['equipment', 'unable'].includes(reason.id)) return visited.includes('self')
+                return true
+              })
+            }
+          }
+        : {})
   }
 }
 export function previewContactView(view: ContactsView) {

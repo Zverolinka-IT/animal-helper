@@ -14,6 +14,8 @@ export const contactScreens = [
   'W20a',
   'W20b',
   'W21',
+  'W43a',
+  'W43b',
   'W36'
 ] as const
 

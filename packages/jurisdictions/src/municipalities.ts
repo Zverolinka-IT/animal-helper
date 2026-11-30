@@ -7,7 +7,7 @@ import officesFile from "./generated/municipality-offices.json" with { type: "js
 
 export type MunicipalityOffice = {
   name: string;
-  district: SlovakDistrict;
+  district?: SlovakDistrict;
   phone: string;
   note: string;
   police: boolean;
@@ -15,7 +15,7 @@ export type MunicipalityOffice = {
 
 type StoredOffice = {
   name: string;
-  district: string;
+  district?: string;
   phones: string[];
   police: boolean;
 };
@@ -29,8 +29,9 @@ const fold = (value: string) =>
   value
     .normalize("NFD")
     .replace(/\p{M}/gu, "")
+    .replace(/\([^)]*\)/gu, " ")
     .toLowerCase()
-    .replace(/[–—-]/gu, " ")
+    .replace(/[–—,-]/gu, " ")
     .replace(/\s+/gu, " ")
     .trim();
 
@@ -74,7 +75,16 @@ export const municipalityOfficeFor = (
 ): MunicipalityOffice | undefined => {
   const folded = fold(label ?? "");
   if (!folded) return undefined;
-  const hits = aliases.filter((alias) => containsPhrase(folded, alias.key));
+  const phraseHits = aliases.filter((alias) =>
+    containsPhrase(folded, alias.key),
+  );
+  // "Tomášovce, Rimavská Sobota" starts with the village. Prefer that over the
+  // longer district-town name later in the same label, then use the district
+  // to choose between villages that share the name.
+  const prefixHits = phraseHits.filter(
+    (alias) => folded === alias.key || folded.startsWith(`${alias.key} `),
+  );
+  const hits = prefixHits.length > 0 ? prefixHits : phraseHits;
   const longest = hits[0]?.key.length ?? 0;
   const indexes = [
     ...new Set(
@@ -88,20 +98,26 @@ export const municipalityOfficeFor = (
     return office ? [office] : [];
   });
   if (offices.length > 1) {
-    const named = offices.filter((office) =>
-      containsPhrase(folded, fold(office.district)),
-    );
+    const named = offices.filter((office) => {
+      const district = office.district;
+      return district !== undefined && containsPhrase(folded, fold(district));
+    });
     if (named.length !== 1) return undefined;
     offices = named;
   }
   const office = offices[0];
-  if (!office || !isDistrict(office.district)) return undefined;
+  if (!office) return undefined;
+  const district =
+    office.district && isDistrict(office.district)
+      ? office.district
+      : undefined;
+  if (office.district && !district) return undefined;
   const phones = office.phones.flatMap(callable);
   return {
     name: office.name,
-    district: office.district,
     phone: phones[0] ?? "",
     note: phones.slice(1).join("\n"),
     police: office.police,
+    ...(district ? { district } : {}),
   };
 };

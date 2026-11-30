@@ -49,6 +49,7 @@ import {
   presentAdvicePanel,
   presentContacts,
   presentDirectoryContacts,
+  presentInjuredVolunteers,
   presentSelfHelp,
   presentVeterinaryClinics
 } from './presentation'
@@ -86,6 +87,8 @@ const presentationRoutes: Record<string, string> = {
   '/w20a': 'W20a',
   '/w20b': 'W20b',
   '/w21': 'W21',
+  '/w43a': 'W43a',
+  '/w43b': 'W43b',
   '/w22': 'W22',
   '/w22a': 'W22a',
   '/w22b': 'W22b',
@@ -539,9 +542,9 @@ export function createWalkActions(dependencies: WalkDependencies) {
     adviceView(view: AdviceView) {
       const path = '/' + view.screen.toLowerCase()
       const route = facts.situationType === 'injured' ? injuredRouteFor(facts.kindKey) : undefined
-      const guidedItems = guide(path) ? guideItems(path) : []
-      if (!guidedItems.length) {
-        if (!route || view.screen !== route.warning || (!route.avoid.length && !route.do.length)) return view
+      // The species matrix is the warning copy for an injured report. Published
+      // guidance still supplies contacts, but not a replacement for this text.
+      if (route && view.screen === route.warning && (route.avoid.length || route.do.length))
         return {
           ...view,
           copy: { ...view.copy, preview: '' },
@@ -568,7 +571,8 @@ export function createWalkActions(dependencies: WalkDependencies) {
               : [])
           ]
         }
-      }
+      const guidedItems = guide(path) ? guideItems(path) : []
+      if (!guidedItems.length) return view
       const presented = presentAdvice(view, guideItems(path), guideBack(path))
       if (profileContext() && !allGuideItems().length)
         return {
@@ -608,6 +612,11 @@ export function createWalkActions(dependencies: WalkDependencies) {
         ...(municipality ? { municipality } : {}),
         now: new Date()
       }
+      if (
+        facts.situationType === 'injured' &&
+        (view.screen === 'W21' || view.screen === 'W43a' || view.screen === 'W43b')
+      )
+        return presentInjuredVolunteers(view, context)
       if (view.screen === 'W18' && facts.situationType === 'injured') {
         const published = selectContacts(
           context.directory,

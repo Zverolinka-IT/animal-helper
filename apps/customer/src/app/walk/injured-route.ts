@@ -17,6 +17,8 @@ type RouteRecord = {
   gameWarning: string[]
   gameSpecies: string[]
   photos?: string[]
+  symptoms: string[]
+  failureReasons: string[]
 }
 
 const table = routes as Record<string, RouteRecord>
@@ -61,6 +63,20 @@ function splitLeadHeading(line: string) {
 function sentenceCase(line: string) {
   const lower = line.toLocaleLowerCase('sk')
   return lower.charAt(0).toLocaleUpperCase('sk') + lower.slice(1)
+}
+
+const otherSymptomPrompt = 'Stručne popíšte iné zranenie alebo stav zvieraťa.'
+
+// Column I of the injured matrix. Collision, unknown and other keep stable ids
+// so the later screens and the report snapshot can recognise them.
+export function injuredSymptomOptions(labels: readonly string[]) {
+  return labels.map(label => {
+    const folded = label.toLocaleLowerCase('sk')
+    if (folded.startsWith('došlo k zrážke')) return { id: 'collision', label }
+    if (folded === 'neviem') return { id: 'unknown', label, exclusive: true as const }
+    if (folded === 'iné') return { id: 'other', label, description: otherSymptomPrompt }
+    return { id: label, label }
+  })
 }
 
 export function injuredHelpSections(lines: string[]): { title: string; paragraphs: string[] }[] {

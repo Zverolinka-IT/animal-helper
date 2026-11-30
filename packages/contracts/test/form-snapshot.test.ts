@@ -48,6 +48,10 @@ describe("injured/stray form snapshot v1", () => {
         reasons: ["clinic-closed", "other"],
         otherText: "Synthetic reason",
       },
+      {
+        status: "unresolved",
+        reasons: ["Obec/mesto alebo zmluvný odchyt nezdvihli"],
+      },
     ])
       expect(
         parseFormSnapshot({ ...syntheticFormSnapshot, outcome }).success,
@@ -56,7 +60,7 @@ describe("injured/stray form snapshot v1", () => {
       { status: "resolved", reasons: ["clinic-closed"] },
       { status: "unresolved", reasons: ["escaped", "escaped"] },
       { status: "unresolved", reasons: [], otherText: "Unchecked Other" },
-      { status: "unresolved", reasons: ["invented"] },
+      { status: "unresolved", reasons: ["<script>"] },
     ])
       expect(
         parseFormSnapshot({ ...syntheticFormSnapshot, outcome }).success,

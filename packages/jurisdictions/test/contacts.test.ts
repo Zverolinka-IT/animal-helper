@@ -248,6 +248,49 @@ describe("municipality offices", () => {
       phone: "048 4330 321",
     });
     expect(municipalityOfficeFor("Breznička")).toBeUndefined();
+    expect(municipalityOfficeFor("Breznička, Stropkov")).toMatchObject({
+      district: "Stropkov",
+      phone: "054 742 23 79",
+    });
+    expect(municipalityOfficeFor("Tomášovce, Rimavská Sobota")).toMatchObject({
+      phone: "047 569 71 05",
+    });
+    expect(municipalityOfficeFor("Lešť")).toMatchObject({
+      district: "Zvolen",
+      phone: "045 556 24 72",
+    });
+    expect(municipalityOfficeFor("Bratislava")).toMatchObject({
+      name: "Bratislava",
+      phone: "02 5935 61 11",
+      police: true,
+    });
+    expect(municipalityOfficeFor("Bratislava")?.district).toBeUndefined();
+    expect(municipalityOfficeFor("Bratislava-Staré Mesto")).toMatchObject({
+      name: "Bratislava-Staré Mesto",
+      district: "Bratislava I",
+      phone: "02 5924 62 15",
+    });
+    expect(municipalityOfficeFor("Košice")).toMatchObject({
+      phone: "055 641 91 11",
+      police: true,
+    });
+    expect(municipalityOfficeFor("Záhorie")).toMatchObject({
+      district: "Malacky",
+      phone: "034 772 25 00",
+    });
+    expect(municipalityOfficeFor("Javorina")).toMatchObject({
+      name: "Tatranská Javorina",
+      district: "Poprad",
+      phone: "052 449 91 04",
+    });
+    expect(municipalityOfficeFor("Tatranská Javorina")).toMatchObject({
+      name: "Tatranská Javorina",
+      phone: "052 449 91 04",
+    });
+    expect(municipalityOfficeFor("Bzince pod Javorinou")).toMatchObject({
+      name: "Bzince pod Javorinou",
+      district: "Nové Mesto nad Váhom",
+    });
     expect(municipalityOfficeFor(undefined)).toBeUndefined();
   });
 });
@@ -296,6 +339,8 @@ describe("veterinary clinics", () => {
 
 describe("ŠOP and hunting-chamber territory", () => {
   it("resolves a municipality to its district and leaves a repeated name unresolved", () => {
+    expect(districtForPlace("Javorina")).toBe("Poprad");
+    expect(districtForPlace("Tatranská Javorina")).toBe("Poprad");
     expect(districtForPlace("Dolné Orešany")).toBe("Trnava");
     expect(districtForPlace("Hlavná 1, Dolné Orešany")).toBe("Trnava");
     expect(districtForPlace("Jablonové")).toBeUndefined();

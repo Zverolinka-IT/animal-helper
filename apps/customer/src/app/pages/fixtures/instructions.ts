@@ -25,6 +25,8 @@ export type InstructionsView = {
     | 'W20a'
     | 'W20b'
     | 'W21'
+    | 'W43a'
+    | 'W43b'
     | 'W36'
     | 'W22'
     | 'W22a'

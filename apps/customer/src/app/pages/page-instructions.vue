@@ -172,8 +172,15 @@ async function act(action: InstructionAction) {
       )
         | {{ block.description }}
         | {{ ' ' }}
+        button(
+          v-if="block.link.target",
+          type="button",
+          class="text-body-strong text-accent underline",
+          @click="router.push(flowRoute(block.link.target))"
+        ) {{ block.link.label }}
         component(
           :is="safeContactHref(block.link.href, 'web') ? 'a' : 'span'",
+          v-else,
           :href="safeContactHref(block.link.href, 'web')",
           class="text-body-strong text-accent underline"
         ) {{ block.link.label }}

@@ -106,20 +106,20 @@ export const thankYouFixture: ThankYouView = {
     },
     {
       id: 'phone',
-      label: 'Telefónne číslo',
+      label: 'Telefónne číslo*',
       placeholder: '+421 xxx xxx xxx',
       type: 'tel',
       autocomplete: 'tel',
-      required: false,
+      required: true,
       maxLength: 32
     },
     {
       id: 'email',
-      label: 'E-mail',
+      label: 'E-mail*',
       placeholder: 'email@email.sk',
       type: 'email',
       autocomplete: 'email',
-      required: false,
+      required: true,
       maxLength: 254
     }
   ],
@@ -133,6 +133,11 @@ export const thankYouFixture: ThankYouView = {
       id: 'newsletter',
       label: 'Chcem dostávať pravidelné informácie o pomoci zvieratám a príležitostne aj o možnostiach darcovstva.',
       required: false
+    },
+    {
+      id: 'privacy-notice',
+      label: 'Prečítal/a som si Zásady ochrany osobných údajov a beriem ich na vedomie.',
+      required: true
     }
   ]
 }

@@ -17,6 +17,10 @@ const symptoms: Record<string, string> = {
   other: 'other'
 }
 
+function symptomCode(id: string) {
+  return symptoms[id] ?? id.trim()
+}
+
 export function reportSnapshot(session: Session, closure?: FormSnapshotV1['closure']): FormSnapshotV1 {
   const answers = session.animalDetails ?? {}
   const identification = session.animalIdentification
@@ -28,7 +32,12 @@ export function reportSnapshot(session: Session, closure?: FormSnapshotV1['closu
         ...(identification?.kind === 'other' ? { description: text(identification.description) } : {})
       }
   const injury = session.situation === 'injured' || session.animalHelpRequested
-  const selectedSymptoms = injury ? list(answers.symptoms).flatMap(id => (symptoms[id] ? [symptoms[id]] : [])) : []
+  const selectedSymptoms = injury
+    ? list(answers.symptoms).flatMap(id => {
+        const code = symptomCode(String(id))
+        return code ? [code] : []
+      })
+    : []
   const behaviour = session.situation === 'stray' ? list(answers.behaviour) : undefined
   return formSnapshotV1Schema.parse({
     schemaVersion: 1,

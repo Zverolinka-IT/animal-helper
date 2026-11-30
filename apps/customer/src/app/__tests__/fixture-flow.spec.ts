@@ -116,7 +116,7 @@ it('only offers failure reasons for visited services and appropriate sharing con
   expect(ids).not.toContain('equipment')
   expect(failed.consents.map(consent => consent.id)).toContain('share-contact')
   const success = previewThankYouView(thankYouFixture)
-  expect(success.consents.map(consent => consent.id)).toEqual(['newsletter'])
+  expect(success.consents.map(consent => consent.id)).toEqual(['newsletter', 'privacy-notice'])
   expect(success.values?.email).toBeUndefined()
   expect(success.reasons).toBeUndefined()
   expect(success.reasonGroups).toBeUndefined()

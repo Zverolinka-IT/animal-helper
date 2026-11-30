@@ -75,7 +75,7 @@ test('a cat in Trnava sees that district’s clinics and today’s hours', async
   await page.getByRole('option', { name: 'Mačka', exact: true }).click()
   await page.getByRole('button', { name: 'Potvrdiť voľbu' }).click()
   await expect(page.locator('img[src="/illustrations/A0011.webp"]')).toBeVisible()
-  await page.getByRole('checkbox', { name: 'Krváca', exact: true }).check()
+  await page.getByRole('checkbox', { name: 'Krváca alebo má viditeľnú ranu', exact: true }).check()
   await page.locator('input[name=conscious][value=yes]').check()
   await page.locator('input[name=juvenile][value=no]').check()
   await page.getByRole('button', { name: 'Zobraziť možnosti pomoci' }).click()

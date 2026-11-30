@@ -214,6 +214,33 @@ export const collisionFixture = contactScreen(
   ]
 )
 
+export const volunteersFoundFixture = {
+  ...contactScreen(
+    'W43a',
+    'Dobrovoľníci vo vašom okolí',
+    'Našli sme dobrovoľníkov, ktorí pomáhajú zvieratám, ako je to všade',
+    [
+      {
+        id: 'volunteer-limits',
+        kind: 'notice',
+        emphasis: 'important',
+        title: 'Dôležité!',
+        description:
+          'Dobrovoľníci pomáhajú podľa svojich možností. Ich dostupnosť ani poskytnutie pomoci nie sú zaručené.'
+      }
+    ]
+  ),
+  backTarget: 'W21'
+}
+export const volunteersMissingFixture = {
+  ...contactScreen(
+    'W43b',
+    'Vo vašom okolí sme nenašli dobrovoľníka',
+    'V tejto lokalite zatiaľ nemáme dobrovoľníka, ktorý sa venuje pomoci danému druhu zvieraťa.\nNašu sieť dobrovoľníkov postupne budujeme a rozširujeme, aby bola pomoc zvieratám dostupná vo všetkých regiónoch Slovenska.',
+    []
+  ),
+  backTarget: 'W21'
+}
 export const injuredContactFixtures = [
   farmMunicipalityFixture,
   natureAuthorityFixture,
@@ -222,7 +249,9 @@ export const injuredContactFixtures = [
   municipalPoliceFixture,
   farmMunicipalPoliceFixture,
   emergencyLineFixture,
-  collisionFixture
+  collisionFixture,
+  volunteersFoundFixture,
+  volunteersMissingFixture
 ]
 
 const selfHelpFooter: SelfHelpView['footerActions'] = [

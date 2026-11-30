@@ -78,7 +78,7 @@ test('follows the injured matrix and shows the published directory on each conta
   await page.getByRole('combobox').fill('mac')
   await page.getByRole('option', { name: 'Mačka', exact: true }).click()
   await page.getByRole('button', { name: 'Potvrdiť voľbu' }).click()
-  await page.getByRole('checkbox', { name: 'Krváca', exact: true }).check()
+  await page.getByRole('checkbox', { name: 'Krváca alebo má viditeľnú ranu', exact: true }).check()
   await page.locator('input[name=conscious][value=yes]').check()
   await page.locator('input[name=juvenile][value=no]').check()
   await page.getByRole('button', { name: 'Zobraziť možnosti pomoci' }).click()

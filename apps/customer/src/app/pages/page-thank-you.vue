@@ -37,7 +37,29 @@ watch(
     closureStatus.value = ''
   }
 )
+function clientErrors() {
+  const fieldErrors: Record<string, string[]> = {}
+  for (const field of props.view.fields) {
+    const value = (values.value[field.id] ?? '').trim()
+    if (field.required && !value) fieldErrors[field.id] = ['Vyplňte povinné pole.']
+    else if (field.type === 'email' && value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(value))
+      fieldErrors[field.id] = ['Zadajte platnú e-mailovú adresu.']
+    else if (field.type === 'tel' && value && !/^\+?[0-9][0-9\s-]{6,30}$/u.test(value))
+      fieldErrors[field.id] = ['Zadajte telefónne číslo.']
+  }
+  for (const consent of props.view.consents)
+    if (consent.required && !consents.value[consent.id])
+      fieldErrors[`consent:${consent.id}`] = ['Potvrďte, prosím, túto položku.']
+  const summary = props.view.screen === 'W26' && !closureStatus.value ? ['Vyberte, ako situácia dopadla.'] : []
+  return { fieldErrors, summary }
+}
 async function submit() {
+  const errors = clientErrors()
+  if (Object.keys(errors.fieldErrors).length || errors.summary.length) {
+    validation.report(errors.fieldErrors, errors.summary)
+    validation.focusFirstError(form.value)
+    return
+  }
   if (validation.hasFieldErrors.value) {
     validation.focusFirstError(form.value)
     return

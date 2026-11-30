@@ -37,6 +37,9 @@ it('freezes the submitted choices while pending and allows corrections after a f
     props: { view: { ...thankYouFixture, validation: { fieldErrors: {} } } },
     global: { components: { BaseIcon, BaseExpander } }
   })
+  await wrapper.get('input[name=phone]').setValue('+421900000000')
+  await wrapper.get('input[name=email]').setValue('reporter@example.org')
+  await wrapper.get('input[name=privacy-notice]').setValue(true)
   await wrapper.get('form').trigger('submit')
   expect(wrapper.get('form').attributes('inert')).toBeDefined()
   expect(wrapper.get('button[type=submit]').attributes('disabled')).toBeDefined()
@@ -80,13 +83,16 @@ it('shows response errors and preserves the draft when a new response arrives', 
   await wrapper.get('form').trigger('submit')
   expect(completion.value).toBeNull()
   await email.setValue('corrected@example.org')
+  await wrapper.get('input[name=phone]').setValue('+421900000000')
+  await wrapper.get('input[name=privacy-notice]').setValue(true)
   await wrapper.get('form').trigger('submit')
   expect(completion.value).not.toBeNull()
   completion.value = null
   wrapper.unmount()
 })
 
-it('renders optional contact fields and opt-ins without submitting or persisting', async () => {
+it('requires the phone, email and privacy acknowledgement before sending', async () => {
+  submitReport.mockClear()
   push.mockClear()
   previewSession.value = { situation: 'test', fromDraft: false, thankYouReturnTarget: 'W22' }
   const wrapper = mount(PageThankYou, {
@@ -94,9 +100,16 @@ it('renders optional contact fields and opt-ins without submitting or persisting
     global: { components: { BaseIcon, BaseExpander }, stubs: { CompletionAnimation: true } }
   })
   expect(wrapper.findAll('input:not([type=checkbox])')).toHaveLength(3)
-  expect(wrapper.findAll('input[required]')).toHaveLength(0)
+  expect(wrapper.text()).toContain('Telefónne číslo*')
+  expect(wrapper.text()).toContain('Zásady ochrany osobných údajov')
+  expect(wrapper.findAll('input[required]')).toHaveLength(3)
   expect(wrapper.findAll<HTMLInputElement>('input[type=checkbox]').every(input => !input.element.checked)).toBe(true)
-  await wrapper.get('input[type=email]').setValue('')
+  await wrapper.get('form').trigger('submit')
+  expect(submitReport).not.toHaveBeenCalled()
+  expect(completion.value).toBeNull()
+  await wrapper.get('input[name=phone]').setValue('+421900000000')
+  await wrapper.get('input[name=email]').setValue('test@example.org')
+  await wrapper.get('input[name=privacy-notice]').setValue(true)
   await wrapper.get('form').trigger('submit')
   expect(push).not.toHaveBeenCalled()
   expect(wrapper.get('button[type=submit]').attributes('disabled')).toBeDefined()
@@ -124,7 +137,7 @@ it('offers multiple reasons and an expandable description only in the failure va
     global: { components: { BaseIcon, BaseExpander } }
   })
   expect(wrapper.get('h1').text()).toBe('Ďakujeme za vašu snahu')
-  expect(wrapper.findAll('input[type=checkbox]')).toHaveLength(19)
+  expect(wrapper.findAll('input[type=checkbox]')).toHaveLength(20)
   expect(wrapper.get('textarea').attributes('disabled')).toBeDefined()
   await wrapper.get('input[name=other]').setValue(true)
   await wrapper.get('input[name=escaped]').setValue(true)
@@ -169,6 +182,9 @@ it('submits the selected helper on the resolved injured report', async () => {
     global: { components: { BaseIcon, BaseExpander } }
   })
   await wrapper.get('input[value=clinic]').setValue(true)
+  await wrapper.get('input[name=phone]').setValue('+421900000000')
+  await wrapper.get('input[name=email]').setValue('reporter@example.org')
+  await wrapper.get('input[name=privacy-notice]').setValue(true)
   await wrapper.get('form').trigger('submit')
   expect(submitReport).toHaveBeenLastCalledWith(
     expect.objectContaining({
@@ -187,6 +203,9 @@ it('submits selected failure reasons and excludes unchecked Other text', async (
     props: { view: unsuccessfulThankYouFixture },
     global: { components: { BaseIcon, BaseExpander } }
   })
+  await wrapper.get('input[name=phone]').setValue('+421900000000')
+  await wrapper.get('input[name=email]').setValue('reporter@example.org')
+  await wrapper.get('input[name=privacy-notice]').setValue(true)
   await wrapper.get('input[name=escaped]').setValue(true)
   await wrapper.get('input[name=other]').setValue(true)
   await wrapper.get('textarea').setValue('  Synthetic failure  ')
