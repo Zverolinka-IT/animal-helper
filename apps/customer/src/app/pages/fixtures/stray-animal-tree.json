@@ -1,0 +1,183 @@
+{
+  "kind": "branch",
+  "id": "root",
+  "label": "O aké zviera ide?",
+  "otherLabel": "Iné zviera",
+  "children": [
+    {
+      "kind": "branch",
+      "id": "g0001",
+      "label": "Domáce",
+      "otherLabel": "Iné domáce zviera",
+      "children": [
+        {
+          "kind": "animal",
+          "id": "domestic_ferret",
+          "label": "Fretka"
+        },
+        {
+          "kind": "animal",
+          "id": "g0001-exotic_exotic_snake",
+          "label": "Exotický had",
+          "speciesKey": "exotic_exotic_snake"
+        },
+        {
+          "kind": "animal",
+          "id": "g0001-exotic_exotic_lizard",
+          "label": "Exotická jašterica",
+          "speciesKey": "exotic_exotic_lizard"
+        },
+        {
+          "kind": "animal",
+          "id": "g0001-a0004",
+          "label": "Korytnačka písmenková",
+          "speciesKey": "a0004"
+        },
+        {
+          "kind": "animal",
+          "id": "domestic_rabbit",
+          "label": "Králik domáci"
+        },
+        {
+          "kind": "animal",
+          "id": "domestic_guinea_pig",
+          "label": "Morča"
+        },
+        {
+          "kind": "animal",
+          "id": "domestic_parrot",
+          "label": "Papagáj"
+        },
+        {
+          "kind": "animal",
+          "id": "domestic_chinchilla",
+          "label": "Činčila"
+        },
+        {
+          "kind": "animal",
+          "id": "domestic_hamster",
+          "label": "Škrečok"
+        },
+        {
+          "kind": "animal",
+          "id": "domestic_cat",
+          "label": "Mačka"
+        },
+        {
+          "kind": "animal",
+          "id": "domestic_dog",
+          "label": "Pes"
+        }
+      ]
+    },
+    {
+      "kind": "branch",
+      "id": "g0002",
+      "label": "Hospodárske",
+      "otherLabel": "Iné hospodárske zviera",
+      "children": [
+        {
+          "kind": "animal",
+          "id": "farm_goat",
+          "label": "Koza"
+        },
+        {
+          "kind": "animal",
+          "id": "farm_cow",
+          "label": "Krava"
+        },
+        {
+          "kind": "animal",
+          "id": "farm_rabbit",
+          "label": "Králik domáci"
+        },
+        {
+          "kind": "animal",
+          "id": "farm_horse",
+          "label": "Kôň"
+        },
+        {
+          "kind": "animal",
+          "id": "farm_sheep",
+          "label": "Ovca"
+        },
+        {
+          "kind": "animal",
+          "id": "farm_pig",
+          "label": "Prasa"
+        },
+        {
+          "kind": "animal",
+          "id": "farm_donkey",
+          "label": "Somár"
+        },
+        {
+          "kind": "animal",
+          "id": "farm_bees",
+          "label": "Včely"
+        },
+        {
+          "kind": "animal",
+          "id": "farm_pigeon",
+          "label": "Holub domáci"
+        },
+        {
+          "kind": "animal",
+          "id": "farm_goose",
+          "label": "Hus domáca"
+        },
+        {
+          "kind": "animal",
+          "id": "farm_duck",
+          "label": "Kačica domáca"
+        },
+        {
+          "kind": "animal",
+          "id": "a0023",
+          "label": "Morka domáca"
+        },
+        {
+          "kind": "animal",
+          "id": "farm_chicken",
+          "label": "Sliepka domáca"
+        }
+      ]
+    },
+    {
+      "kind": "branch",
+      "id": "g0020",
+      "label": "Exotické, uniknuté alebo nepôvodné zvieratá",
+      "otherLabel": "Iné exotické zviera",
+      "children": [
+        {
+          "kind": "animal",
+          "id": "g0020-a0004",
+          "label": "Korytnačka písmenková",
+          "speciesKey": "a0004"
+        },
+        {
+          "kind": "animal",
+          "id": "exotic_parrot",
+          "label": "Papagáj"
+        },
+        {
+          "kind": "animal",
+          "id": "g0020-exotic_exotic_snake",
+          "label": "Exotický had",
+          "speciesKey": "exotic_exotic_snake"
+        },
+        {
+          "kind": "animal",
+          "id": "g0020-exotic_exotic_lizard",
+          "label": "Exotická jašterica",
+          "speciesKey": "exotic_exotic_lizard"
+        },
+        {
+          "kind": "animal",
+          "id": "a0168",
+          "label": "Iné exotické zviera / neviem určiť"
+        }
+      ]
+    }
+  ]
+}

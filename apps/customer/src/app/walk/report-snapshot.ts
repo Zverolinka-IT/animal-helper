@@ -32,13 +32,15 @@ export function reportSnapshot(session: Session, closure?: FormSnapshotV1['closu
         ...(identification?.kind === 'other' ? { description: text(identification.description) } : {})
       }
   const injury = session.situation === 'injured' || session.animalHelpRequested
-  const selectedSymptoms = injury
-    ? list(answers.symptoms).flatMap(id => {
-        const code = symptomCode(String(id))
-        return code ? [code] : []
-      })
-    : []
-  const behaviour = session.situation === 'stray' ? list(answers.behaviour) : undefined
+  const stray = session.situation === 'stray'
+  const selectedSymptoms =
+    injury || stray
+      ? list(answers.symptoms).flatMap(id => {
+          const code = symptomCode(String(id))
+          return code ? [code] : []
+        })
+      : []
+  const behaviour = stray ? list(answers.behaviour) : undefined
   return formSnapshotV1Schema.parse({
     schemaVersion: 1,
     situationType: session.situation,
@@ -51,7 +53,7 @@ export function reportSnapshot(session: Session, closure?: FormSnapshotV1['closu
           ? text(answers['behaviour:other'])
           : undefined,
       ...(injury ? { conscious: ternary(answers.conscious) } : {}),
-      ...(injury || behaviour ? { isJuvenile: ternary(answers.juvenile) } : {}),
+      ...((injury || stray || behaviour) && ternary(answers.juvenile) ? { isJuvenile: ternary(answers.juvenile) } : {}),
       ...(behaviour ? { behaviour, collar: ternary(answers.collar) } : {})
     },
     ...(session.situation === 'dead'

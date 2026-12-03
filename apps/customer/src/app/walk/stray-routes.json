@@ -1,0 +1,1625 @@
+{
+  "routes": {
+    "domestic_ferret": {
+      "symptoms": [
+        "Zviera je zranené alebo pôsobí choré",
+        "Zviera sa pohybuje po ceste alebo je na inom nebezpečnom mieste",
+        "Zviera je uviaznuté alebo sa nevie dostať von",
+        "Mám podozrenie na týranie",
+        "Zviera má obojok, známku, krúžok alebo iné označenie"
+      ],
+      "otherPrompt": "Stručne opíšte okolnosti nálezu a stav zvieraťa.",
+      "askJuvenile": false,
+      "injuredWhen": ["Zviera je zranené alebo pôsobí choré"],
+      "warning": "W14",
+      "avoid": [
+        "Nenaháňajte fretku ani ju nechytajte nasilu",
+        "Nenaháňajte ju ani nechytajte nasilu. Vystrašená fretka môže silno uhryznúť.",
+        "Pozor na nesprávnu manipuláciu",
+        "Nedvíhajte ju za chvost a nesiahajte za ňou do úkrytu."
+      ],
+      "do": [
+        "Nalákajte ju do prepravky",
+        "Skúste ju pokojne nalákať do pevnej prepravky.",
+        "Zabezpečte prepravku proti úniku",
+        "Po uzavretí skontrolujte dvierka aj otvory – fretka sa dokáže pretiahnuť úzkou medzerou."
+      ],
+      "first": "W15",
+      "police": "W15e",
+      "volunteers": true,
+      "selfHelp": "W22a",
+      "help": [
+        "BEZPEČNÝ POSTUP",
+        "Skúste ju pokojne nalákať do pevnej prepravky. Po uzavretí skontrolujte dvierka aj otvory – fretka sa dokáže pretiahnuť úzkou medzerou.",
+        "NA ČO SI DAŤ POZOR",
+        "Nenaháňajte ju ani nechytajte nasilu. Vystrašená fretka môže silno uhryznúť. Nedvíhajte ju za chvost a nesiahajte za ňou do úkrytu.",
+        "DOČASNÉ UMIESTNENIE",
+        "Použite pevnú prepravku s bezpečne zaistenými dvierkami a vetracími otvormi, cez ktoré sa fretka nepretiahne. Držte ju v tichu a oddelene od detí a domácich zvierat.",
+        "ĎALŠIA POMOC",
+        "Ak sa pomoc nepodarilo zabezpečiť, skúste opäť uvedené kontakty cez voľbu „späť na prvý kontakt pomoci“. Ak sa stav zvieraťa zmení, aktualizujte hlásenie."
+      ],
+      "helped": [
+        "Obec / mesto alebo osoba schválená na odchyt",
+        "Obecná / mestská polícia",
+        "Dobrovoľník Zverolinky",
+        "Majiteľ / chovateľ",
+        "Iná osoba",
+        "Pomohol/pomohla som sám/sama"
+      ],
+      "failureReasons": [
+        "Obec/mesto alebo zmluvný odchyt nezdvihli",
+        "Obec/mesto alebo zmluvný odchyt odmietli pomôcť alebo prísť",
+        "Obecná/mestská polícia nebola dostupná alebo nemohla pomôcť",
+        "Dobrovoľníci neboli k dispozícii",
+        "Zviera utieklo alebo sa skrylo",
+        "Manipulácia nebola bezpečná",
+        "Nemal/a som potrebné pomôcky alebo dopravu",
+        "Situáciu vyriešil niekto iný",
+        "Iné"
+      ],
+      "completion": "W39a"
+    },
+    "exotic_exotic_snake": {
+      "symptoms": [
+        "Zviera je zranené alebo pôsobí choré",
+        "Zviera sa pohybuje po ceste alebo je na inom nebezpečnom mieste",
+        "Zviera je uviaznuté alebo sa nevie dostať von",
+        "Mám podozrenie na týranie",
+        "Zviera má obojok, známku, krúžok alebo iné označenie"
+      ],
+      "otherPrompt": "Stručne opíšte okolnosti nálezu a stav zvieraťa.",
+      "askJuvenile": false,
+      "injuredWhen": ["Zviera je zranené alebo pôsobí choré"],
+      "warning": "W14",
+      "avoid": [
+        "Nemanipulujte s hadom",
+        "Hada nechytajte, nepritláčajte predmetmi ani nezaháňajte.",
+        "Nepodceňujte neznámy druh",
+        "Ak druh nepoznáte, nepovažujte ho za neškodný."
+      ],
+      "do": [
+        "Chráňte seba a okolie",
+        "Udržujte odstup a odveďte deti aj domáce zvieratá.",
+        "Sledujte jeho pohyb z odstupu",
+        "Z bezpečnej vzdialenosti sledujte, kam sa presúva, prípadne ho odfoťte.",
+        "Odchyt prenechajte odborníkovi",
+        "Odchyt nechajte na odborníka."
+      ],
+      "first": "W15",
+      "police": "W15e",
+      "volunteers": true,
+      "selfHelp": null,
+      "help": [],
+      "helped": [
+        "Obec / mesto alebo osoba schválená na odchyt",
+        "Obecná / mestská polícia",
+        "Dobrovoľník Zverolinky",
+        "Majiteľ / chovateľ",
+        "Iná osoba",
+        "Pomohol/pomohla som sám/sama"
+      ],
+      "failureReasons": [
+        "Obec/mesto alebo zmluvný odchyt nezdvihli",
+        "Obec/mesto alebo zmluvný odchyt odmietli pomôcť alebo prísť",
+        "Obecná/mestská polícia nebola dostupná alebo nemohla pomôcť",
+        "Dobrovoľníci neboli k dispozícii",
+        "Zviera utieklo alebo sa skrylo",
+        "Manipulácia nebola bezpečná",
+        "Nemal/a som potrebné pomôcky alebo dopravu",
+        "Situáciu vyriešil niekto iný",
+        "Iné"
+      ],
+      "completion": "W39a"
+    },
+    "exotic_exotic_lizard": {
+      "symptoms": [
+        "Zviera je zranené alebo pôsobí choré",
+        "Zviera sa pohybuje po ceste alebo je na inom nebezpečnom mieste",
+        "Zviera je uviaznuté alebo sa nevie dostať von",
+        "Mám podozrenie na týranie",
+        "Zviera má obojok, známku, krúžok alebo iné označenie"
+      ],
+      "otherPrompt": "Stručne opíšte okolnosti nálezu a stav zvieraťa.",
+      "askJuvenile": false,
+      "injuredWhen": ["Zviera je zranené alebo pôsobí choré"],
+      "warning": "W14",
+      "avoid": [
+        "Pozor na nesprávnu manipuláciu",
+        "Nechytajte ju za chvost ani končatiny.",
+        "Neriskujte odchyt",
+        "Veľkú, neznámu alebo brániacu sa jaštericu sa nepokúšajte chytiť."
+      ],
+      "do": [
+        "Chráňte deti a domáce zvieratá",
+        "Odveďte deti a domáce zvieratá.",
+        "Zabezpečte miestnosť",
+        "Ak je jašterica v miestnosti, bezpečne zatvorte dvere a okná a sledujte jej úkryt.",
+        "Odchyt prenechajte odborníkovi",
+        "Odchyt nechajte na odborníka."
+      ],
+      "first": "W15",
+      "police": "W15e",
+      "volunteers": true,
+      "selfHelp": "W22a",
+      "help": [
+        "BEZPEČNÝ POSTUP",
+        "Odveďte deti a domáce zvieratá. Ak je jašterica v miestnosti, bezpečne zatvorte dvere a okná a sledujte jej úkryt. Odchyt nechajte na odborníka.",
+        "NA ČO SI DAŤ POZOR",
+        "Nechytajte ju za chvost ani končatiny. Veľkú, neznámu alebo brániacu sa jaštericu sa nepokúšajte chytiť.",
+        "AK JE UŽ ZABEZPEČENÁ",
+        "Nádobu zbytočne neotvárajte. Overte vetranie a zaistenie proti úniku. Chráňte ju pred chladom, prievanom a priamym slnkom. Ďalšiu manipuláciu a starostlivosť nechajte na odborníka.",
+        "ĎALŠIA POMOC",
+        "Ak sa pomoc nepodarilo zabezpečiť, skúste opäť uvedené kontakty cez voľbu „späť na prvý kontakt pomoci“. Ak sa stav zvieraťa zmení, aktualizujte hlásenie."
+      ],
+      "helped": [
+        "Obec / mesto alebo osoba schválená na odchyt",
+        "Obecná / mestská polícia",
+        "Dobrovoľník Zverolinky",
+        "Majiteľ / chovateľ",
+        "Iná osoba",
+        "Pomohol/pomohla som sám/sama"
+      ],
+      "failureReasons": [
+        "Obec/mesto alebo zmluvný odchyt nezdvihli",
+        "Obec/mesto alebo zmluvný odchyt odmietli pomôcť alebo prísť",
+        "Obecná/mestská polícia nebola dostupná alebo nemohla pomôcť",
+        "Dobrovoľníci neboli k dispozícii",
+        "Zviera utieklo alebo sa skrylo",
+        "Manipulácia nebola bezpečná",
+        "Nemal/a som potrebné pomôcky alebo dopravu",
+        "Situáciu vyriešil niekto iný",
+        "Iné"
+      ],
+      "completion": "W39a"
+    },
+    "a0004": {
+      "symptoms": [
+        "Zviera je zranené alebo pôsobí choré",
+        "Zviera sa pohybuje po ceste alebo je na inom nebezpečnom mieste",
+        "Zviera je uviaznuté alebo sa nevie dostať von",
+        "Mám podozrenie na týranie",
+        "Zviera má obojok, známku, krúžok alebo iné označenie"
+      ],
+      "otherPrompt": "Stručne opíšte okolnosti nálezu a stav zvieraťa.",
+      "askJuvenile": false,
+      "injuredWhen": ["Zviera je zranené alebo pôsobí choré"],
+      "warning": "W14",
+      "avoid": [
+        "Nevypúšťajte korytnačku do prírody",
+        "Nevypúšťajte ju do rybníka, potoka ani inde do prírody.",
+        "Pozor na nesprávnu manipuláciu",
+        "Nezdvíhajte ju za chvost a nedávajte prsty k hlave."
+      ],
+      "do": [
+        "Uchopte ju bezpečne za pancier",
+        "Ak ju viete bezpečne zdvihnúť, uchopte ju oboma rukami po bokoch panciera.",
+        "Zabezpečte vhodný box",
+        "Na krátke zabezpečenie použite pevný box s vetracími otvormi a zaisteným vekom, mimo priameho slnka."
+      ],
+      "first": "W15",
+      "police": "W15e",
+      "volunteers": true,
+      "selfHelp": "W22a",
+      "help": [
+        "BEZPEČNÝ POSTUP",
+        "Ak ju viete bezpečne zdvihnúť, uchopte ju oboma rukami po bokoch panciera. Na krátke zabezpečenie použite pevný box s vetracími otvormi a zaisteným vekom, mimo priameho slnka.",
+        "NA ČO SI DAŤ POZOR",
+        "Nevypúšťajte ju do rybníka, potoka ani inde do prírody. Nezdvíhajte ju za chvost a nedávajte prsty k hlave.",
+        "DOČASNÉ UMIESTNENIE",
+        "Použite pevnú vetranú prepravku alebo box so zaisteným vekom. Umiestnite ju na pokojné miesto, mimo priameho slnka. Korytnačku nepremiestňujte do voľnej prírody. Ďalšiu starostlivosť dohodnite s odborníkom.",
+        "ĎALŠIA POMOC",
+        "Ak sa pomoc nepodarilo zabezpečiť, skúste opäť uvedené kontakty cez voľbu „späť na prvý kontakt pomoci“. Ak sa stav zvieraťa zmení, aktualizujte hlásenie."
+      ],
+      "helped": [
+        "Obec / mesto alebo osoba schválená na odchyt",
+        "Obecná / mestská polícia",
+        "Dobrovoľník Zverolinky",
+        "Majiteľ / chovateľ",
+        "Iná osoba",
+        "Pomohol/pomohla som sám/sama"
+      ],
+      "failureReasons": [
+        "Obec/mesto alebo zmluvný odchyt nezdvihli",
+        "Obec/mesto alebo zmluvný odchyt odmietli pomôcť alebo prísť",
+        "Obecná/mestská polícia nebola dostupná alebo nemohla pomôcť",
+        "Dobrovoľníci neboli k dispozícii",
+        "Zviera utieklo alebo sa skrylo",
+        "Manipulácia nebola bezpečná",
+        "Nemal/a som potrebné pomôcky alebo dopravu",
+        "Situáciu vyriešil niekto iný",
+        "Iné"
+      ],
+      "completion": "W39a"
+    },
+    "domestic_rabbit": {
+      "symptoms": [
+        "Zviera je zranené alebo pôsobí choré",
+        "Zviera sa pohybuje po ceste alebo je na inom nebezpečnom mieste",
+        "Zviera je uviaznuté alebo sa nevie dostať von",
+        "Mám podozrenie na týranie",
+        "Zviera má obojok, známku, krúžok alebo iné označenie"
+      ],
+      "otherPrompt": "Stručne opíšte okolnosti nálezu a stav zvieraťa.",
+      "askJuvenile": false,
+      "injuredWhen": ["Zviera je zranené alebo pôsobí choré"],
+      "warning": "W14",
+      "avoid": [
+        "Nenaháňajte ho ani nesprávne nedvíhajte",
+        "Nenaháňajte ho a nedvíhajte za uši ani kožu na zátylku.",
+        "Nezabúdajte na oporu zadných nôh",
+        "Nenechajte ho visieť so zadnými nohami bez opory."
+      ],
+      "do": [
+        "Nalákajte ho do prepravky",
+        "Skúste ho nalákať do prepravky na seno.",
+        "Pri zdvíhaní podoprite telo",
+        "Ak ho potrebujete zdvihnúť a bezpečne to zvládnete, podoprite hrudník aj zadnú časť tela a držte ho nízko nad zemou."
+      ],
+      "first": "W15",
+      "police": "W15e",
+      "volunteers": true,
+      "selfHelp": "W22a",
+      "help": [
+        "BEZPEČNÝ POSTUP",
+        "Skúste ho nalákať do prepravky na seno. Ak ho potrebujete zdvihnúť a bezpečne to zvládnete, podoprite hrudník aj zadnú časť tela a držte ho nízko nad zemou.",
+        "NA ČO SI DAŤ POZOR",
+        "Nenaháňajte ho a nedvíhajte za uši ani kožu na zátylku. Nenechajte ho visieť so zadnými nohami bez opory.",
+        "DOČASNÉ UMIESTNENIE",
+        "Použite pevnú uzatvorenú prepravku s vetracími otvormi a mäkkou podložkou. Umiestnite ju do ticha, mimo priameho slnka a oddelene od detí a domácich zvierat. Skontrolujte zabezpečenie proti úniku.",
+        "ĎALŠIA POMOC",
+        "Ak sa pomoc nepodarilo zabezpečiť, skúste opäť uvedené kontakty cez voľbu „späť na prvý kontakt pomoci“. Ak sa stav zvieraťa zmení, aktualizujte hlásenie."
+      ],
+      "helped": [
+        "Obec / mesto alebo osoba schválená na odchyt",
+        "Obecná / mestská polícia",
+        "Dobrovoľník Zverolinky",
+        "Majiteľ / chovateľ",
+        "Iná osoba",
+        "Pomohol/pomohla som sám/sama"
+      ],
+      "failureReasons": [
+        "Obec/mesto alebo zmluvný odchyt nezdvihli",
+        "Obec/mesto alebo zmluvný odchyt odmietli pomôcť alebo prísť",
+        "Obecná/mestská polícia nebola dostupná alebo nemohla pomôcť",
+        "Dobrovoľníci neboli k dispozícii",
+        "Zviera utieklo alebo sa skrylo",
+        "Manipulácia nebola bezpečná",
+        "Nemal/a som potrebné pomôcky alebo dopravu",
+        "Situáciu vyriešil niekto iný",
+        "Iné"
+      ],
+      "completion": "W39a"
+    },
+    "domestic_guinea_pig": {
+      "symptoms": [
+        "Zviera je zranené alebo pôsobí choré",
+        "Zviera sa pohybuje po ceste alebo je na inom nebezpečnom mieste",
+        "Zviera je uviaznuté alebo sa nevie dostať von",
+        "Mám podozrenie na týranie",
+        "Zviera má obojok, známku, krúžok alebo iné označenie"
+      ],
+      "otherPrompt": "Stručne opíšte okolnosti nálezu a stav zvieraťa.",
+      "askJuvenile": false,
+      "injuredWhen": ["Zviera je zranené alebo pôsobí choré"],
+      "warning": "W14",
+      "avoid": [
+        "Pozor na nesprávnu manipuláciu",
+        "Nenaháňajte ho, nestláčajte a nechytajte za nohy ani srsť.",
+        "Nedávajte ho k vlastným zvieratám",
+        "Nedávajte ho k vlastným zvieratám."
+      ],
+      "do": [
+        "Podoprite celé telo",
+        "Ak to bezpečne zvládnete, podoberte ho oboma rukami s oporou celého tela.",
+        "Zabezpečte vhodnú prepravku",
+        "Umiestnite ho do uzatvorenej vetranej prepravky s mäkkou podložkou, do ticha a mimo priameho slnka."
+      ],
+      "first": "W15",
+      "police": "W15e",
+      "volunteers": true,
+      "selfHelp": "W22a",
+      "help": [
+        "BEZPEČNÝ POSTUP",
+        "Ak to bezpečne zvládnete, podoberte ho oboma rukami s oporou celého tela. Umiestnite ho do uzatvorenej vetranej prepravky s mäkkou podložkou, do ticha a mimo priameho slnka.",
+        "NA ČO SI DAŤ POZOR",
+        "Nenaháňajte ho, nestláčajte a nechytajte za nohy ani srsť. Nedávajte ho k vlastným zvieratám.",
+        "DOČASNÉ UMIESTNENIE",
+        "Použite pevnú uzatvorenú prepravku s vetracími otvormi a mäkkou podložkou. Umiestnite ju do ticha, mimo priameho slnka a oddelene od detí a domácich zvierat. Skontrolujte zabezpečenie proti úniku.",
+        "ĎALŠIA POMOC",
+        "Ak sa pomoc nepodarilo zabezpečiť, skúste opäť uvedené kontakty cez voľbu „späť na prvý kontakt pomoci“. Ak sa stav zvieraťa zmení, aktualizujte hlásenie."
+      ],
+      "helped": [
+        "Obec / mesto alebo osoba schválená na odchyt",
+        "Obecná / mestská polícia",
+        "Dobrovoľník Zverolinky",
+        "Majiteľ / chovateľ",
+        "Iná osoba",
+        "Pomohol/pomohla som sám/sama"
+      ],
+      "failureReasons": [
+        "Obec/mesto alebo zmluvný odchyt nezdvihli",
+        "Obec/mesto alebo zmluvný odchyt odmietli pomôcť alebo prísť",
+        "Obecná/mestská polícia nebola dostupná alebo nemohla pomôcť",
+        "Dobrovoľníci neboli k dispozícii",
+        "Zviera utieklo alebo sa skrylo",
+        "Manipulácia nebola bezpečná",
+        "Nemal/a som potrebné pomôcky alebo dopravu",
+        "Situáciu vyriešil niekto iný",
+        "Iné"
+      ],
+      "completion": "W39a"
+    },
+    "domestic_parrot": {
+      "symptoms": [
+        "Zviera je zranené alebo pôsobí choré",
+        "Zviera sa pohybuje po ceste alebo je na inom nebezpečnom mieste",
+        "Zviera je uviaznuté alebo sa nevie dostať von",
+        "Mám podozrenie na týranie",
+        "Zviera má obojok, známku, krúžok alebo iné označenie"
+      ],
+      "otherPrompt": "Stručne opíšte okolnosti nálezu a stav zvieraťa.",
+      "askJuvenile": false,
+      "injuredWhen": ["Zviera je zranené alebo pôsobí choré"],
+      "warning": "W14",
+      "avoid": [
+        "Nenaháňajte papagája",
+        "Nenaháňajte ho a nesnažte sa ho zhodiť z konára.",
+        "Nechytajte ho za krídla ani chvost",
+        "Nechytajte ho za krídla ani chvost."
+      ],
+      "do": [
+        "Prilákajte ho ku klietke",
+        "Skúste ho prilákať k otvorenej klietke s vodou a krmivom pre papagáje.",
+        "Zabezpečte miestnosť",
+        "Ak je vo vnútri, zatvorte okná a dvere a odveďte ostatné zvieratá.",
+        "Zaznamenajte smer odletu",
+        "Ak odletí, skúste zaznamenať ktorým smerom. Exotické vtáky vo voľnej prírode na Slovensku samé neprežijú."
+      ],
+      "first": "W15",
+      "police": "W15e",
+      "volunteers": true,
+      "selfHelp": "W22a",
+      "help": [
+        "BEZPEČNÝ POSTUP",
+        "Skúste ho prilákať k otvorenej klietke s vodou a krmivom pre papagáje. Ak je vo vnútri, zatvorte okná a dvere a odveďte ostatné zvieratá. Ak odletí, skúste zaznamenať ktorým smerom. Exotické vtáky vo voľnej prírode na Slovensku samé neprežijú.",
+        "NA ČO SI DAŤ POZOR",
+        "Nenaháňajte ho a nesnažte sa ho zhodiť z konára. Nechytajte ho za krídla ani chvost.",
+        "DOČASNÉ UMIESTNENIE",
+        "Ak sa papagáj už nachádza v bezpečne uzavretej klietke alebo prepravke, umiestnite ho do tichej miestnosti bez prievanu a mimo priameho slnka. Oddeľte ho od ostatných zvierat. Nenechávajte ho v aute voľne.",
+        "ĎALŠIA POMOC",
+        "Ak sa pomoc nepodarilo zabezpečiť, skúste opäť uvedené kontakty cez voľbu „späť na prvý kontakt pomoci“. Ak sa stav zvieraťa zmení, aktualizujte hlásenie."
+      ],
+      "helped": [
+        "Obec / mesto alebo osoba schválená na odchyt",
+        "Obecná / mestská polícia",
+        "Dobrovoľník Zverolinky",
+        "Majiteľ / chovateľ",
+        "Iná osoba",
+        "Pomohol/pomohla som sám/sama"
+      ],
+      "failureReasons": [
+        "Obec/mesto alebo zmluvný odchyt nezdvihli",
+        "Obec/mesto alebo zmluvný odchyt odmietli pomôcť alebo prísť",
+        "Obecná/mestská polícia nebola dostupná alebo nemohla pomôcť",
+        "Dobrovoľníci neboli k dispozícii",
+        "Zviera utieklo alebo sa skrylo",
+        "Manipulácia nebola bezpečná",
+        "Nemal/a som potrebné pomôcky alebo dopravu",
+        "Situáciu vyriešil niekto iný",
+        "Iné"
+      ],
+      "completion": "W39a"
+    },
+    "domestic_chinchilla": {
+      "symptoms": [
+        "Zviera je zranené alebo pôsobí choré",
+        "Zviera sa pohybuje po ceste alebo je na inom nebezpečnom mieste",
+        "Zviera je uviaznuté alebo sa nevie dostať von",
+        "Mám podozrenie na týranie",
+        "Zviera má obojok, známku, krúžok alebo iné označenie"
+      ],
+      "otherPrompt": "Stručne opíšte okolnosti nálezu a stav zvieraťa.",
+      "askJuvenile": false,
+      "injuredWhen": ["Zviera je zranené alebo pôsobí choré"],
+      "warning": "W14",
+      "avoid": ["Pozor na nesprávnu manipuláciu", "Nechytajte ju za chvost ani srsť a nestláčajte ju."],
+      "do": [
+        "Nalákajte ju do prepravky",
+        "Skúste ju pokojne nalákať do prepravky.",
+        "Zabezpečte ju proti úniku",
+        "Zabezpečte ju proti úniku a umiestnite na tiché, neprehriate miesto, oddelene od ostatných zvierat."
+      ],
+      "first": "W15",
+      "police": "W15e",
+      "volunteers": true,
+      "selfHelp": "W22a",
+      "help": [
+        "BEZPEČNÝ POSTUP",
+        "Skúste ju pokojne nalákať do prepravky. Zabezpečte ju proti úniku a umiestnite na tiché, neprehriate miesto, oddelene od ostatných zvierat.",
+        "NA ČO SI DAŤ POZOR",
+        "Nechytajte ju za chvost ani srsť a nestláčajte ju.",
+        "DOČASNÉ UMIESTNENIE",
+        "Zabezpečenú prepravku umiestnite do ticha, mimo priameho slnka a zdrojov tepla. Činčilu držte oddelene od detí a ostatných zvierat.",
+        "ĎALŠIA POMOC",
+        "Ak sa pomoc nepodarilo zabezpečiť, skúste opäť uvedené kontakty cez voľbu „späť na prvý kontakt pomoci“. Ak sa stav zvieraťa zmení, aktualizujte hlásenie."
+      ],
+      "helped": [
+        "Obec / mesto alebo osoba schválená na odchyt",
+        "Obecná / mestská polícia",
+        "Dobrovoľník Zverolinky",
+        "Majiteľ / chovateľ",
+        "Iná osoba",
+        "Pomohol/pomohla som sám/sama"
+      ],
+      "failureReasons": [
+        "Obec/mesto alebo zmluvný odchyt nezdvihli",
+        "Obec/mesto alebo zmluvný odchyt odmietli pomôcť alebo prísť",
+        "Obecná/mestská polícia nebola dostupná alebo nemohla pomôcť",
+        "Dobrovoľníci neboli k dispozícii",
+        "Zviera utieklo alebo sa skrylo",
+        "Manipulácia nebola bezpečná",
+        "Nemal/a som potrebné pomôcky alebo dopravu",
+        "Situáciu vyriešil niekto iný",
+        "Iné"
+      ],
+      "completion": "W39a"
+    },
+    "domestic_hamster": {
+      "symptoms": [
+        "Zviera je zranené alebo pôsobí choré",
+        "Zviera sa pohybuje po ceste alebo je na inom nebezpečnom mieste",
+        "Zviera je uviaznuté alebo sa nevie dostať von",
+        "Mám podozrenie na týranie",
+        "Zviera má obojok, známku, krúžok alebo iné označenie"
+      ],
+      "otherPrompt": "Stručne opíšte okolnosti nálezu a stav zvieraťa.",
+      "askJuvenile": false,
+      "injuredWhen": ["Zviera je zranené alebo pôsobí choré"],
+      "warning": "W14",
+      "avoid": ["Pozor na nesprávnu manipuláciu", "Nenaháňajte ho, nestláčajte a nedvíhajte vysoko nad zem."],
+      "do": [
+        "Premiestnite ho do prepravky",
+        "Nechajte ho vojsť do malej krabičky alebo tunela a premiestnite ho do uzatvorenej vetranej prepravky.",
+        "Zabezpečte prepravku proti úniku",
+        "Skontrolujte, či sa nepretiahne cez otvory."
+      ],
+      "first": "W15",
+      "police": "W15e",
+      "volunteers": true,
+      "selfHelp": "W22a",
+      "help": [
+        "BEZPEČNÝ POSTUP",
+        "Nechajte ho vojsť do malej krabičky alebo tunela a premiestnite ho do uzatvorenej vetranej prepravky. Skontrolujte, či sa nepretiahne cez otvory.",
+        "NA ČO SI DAŤ POZOR",
+        "Nenaháňajte ho, nestláčajte a nedvíhajte vysoko nad zem.",
+        "DOČASNÉ UMIESTNENIE",
+        "Použite pevnú uzatvorenú prepravku s vetracími otvormi a mäkkou podložkou. Umiestnite ju do ticha, mimo priameho slnka a oddelene od detí a domácich zvierat. Skontrolujte zabezpečenie proti úniku.",
+        "ĎALŠIA POMOC",
+        "Ak sa pomoc nepodarilo zabezpečiť, skúste opäť uvedené kontakty cez voľbu „späť na prvý kontakt pomoci“. Ak sa stav zvieraťa zmení, aktualizujte hlásenie."
+      ],
+      "helped": [
+        "Obec / mesto alebo osoba schválená na odchyt",
+        "Obecná / mestská polícia",
+        "Dobrovoľník Zverolinky",
+        "Majiteľ / chovateľ",
+        "Iná osoba",
+        "Pomohol/pomohla som sám/sama"
+      ],
+      "failureReasons": [
+        "Obec/mesto alebo zmluvný odchyt nezdvihli",
+        "Obec/mesto alebo zmluvný odchyt odmietli pomôcť alebo prísť",
+        "Obecná/mestská polícia nebola dostupná alebo nemohla pomôcť",
+        "Dobrovoľníci neboli k dispozícii",
+        "Zviera utieklo alebo sa skrylo",
+        "Manipulácia nebola bezpečná",
+        "Nemal/a som potrebné pomôcky alebo dopravu",
+        "Situáciu vyriešil niekto iný",
+        "Iné"
+      ],
+      "completion": "W39a"
+    },
+    "domestic_cat": {
+      "symptoms": [
+        "Zviera je zranené alebo pôsobí choré",
+        "Zviera sa pohybuje po ceste alebo je na inom nebezpečnom mieste",
+        "Zviera je uviaznuté alebo sa nevie dostať von",
+        "Mám podozrenie na týranie",
+        "Zviera má obojok, známku, krúžok alebo iné označenie"
+      ],
+      "otherPrompt": "Stručne opíšte okolnosti nálezu a stav zvieraťa.",
+      "askJuvenile": true,
+      "injuredWhen": [
+        "Zviera je zranené alebo pôsobí choré",
+        "Zviera sa pohybuje po ceste alebo je na inom nebezpečnom mieste",
+        "Zviera je uviaznuté alebo sa nevie dostať von",
+        "Zviera má obojok, známku, krúžok alebo iné označenie"
+      ],
+      "warning": "W14",
+      "avoid": [
+        "Zdravú mačku automaticky neodnášajte",
+        "Mačku, ktorá nie je zranená alebo v zlom stave automaticky neodnášajte – môže mať domov alebo ľudí, ktorí sa o ňu v okolí starajú.",
+        "Nenaháňajte ju ani nechytajte nasilu",
+        "Nenaháňajte ju a nechytajte nasilu."
+      ],
+      "do": [
+        "Overte, či mačka niekomu patrí",
+        "Najprv sa opýtajte miestnych, či mačku poznajú, a odfoťte ju.",
+        "Zdravú mačku na bezpečnom mieste ponechajte",
+        "Ak je na bezpečnom mieste a pôsobí zdravo, nechajte ju zatiaľ tam.",
+        "Myslite na možné mačiatka",
+        "Pri dojčiacej mačke myslite na to, že môže mať nablízku mačiatka."
+      ],
+      "first": null,
+      "police": null,
+      "volunteers": false,
+      "selfHelp": "W22a",
+      "help": [
+        "Pomoc zdravým túlavým mačkám dnes naráža na nedostatočné kapacity zo strany štátu. Útulky, občianske združenia aj dobrovoľníci fungujú na hranici svojich možností. Pri zdravej túlavej mačke, ktorá nie je v ohrození, preto cez Zverolinku aktuálne nesprostredkúvame kontakt na obec ani občianske združenie na zabezpečenie jej odchytu alebo umiestnenia. Obec je však aj v tomto prípade zo zákona povinná zabezpečiť odchyt túlavého zvieraťa a jeho umiestnenie do karanténnej stanice alebo útulku.",
+        "Vaše hlásenie má napriek tomu význam. Výskyt túlavých mačiek monitorujeme, aby sme vedeli, kde a v akom rozsahu je pomoc potrebná. So získanými údajmi budeme ďalej pracovať pri hľadaní riešení a presadzovaní lepšieho systému pomoci.",
+        "Ak máte možnosť, môžete mačke pomôcť aj sami. Najprv overte, či nemá majiteľa alebo niekoho, kto sa o ňu v okolí stará. V tejto časti „Pomôžte sami“ nájdete rady, ako postupovať bezpečne a ako jej v prípade potreby poskytnúť dočasnú starostlivosť.",
+        "AKO MAČKU BEZPEČNE ZABEZPEČIŤ",
+        "Najprv preverte, či mačka nemá majiteľa alebo niekoho, kto sa o ňu v okolí stará. Ak jej chcete poskytnúť dočasné útočisko, skúste ju nalákať malým množstvom mokrého mačacieho krmiva do pevnej prepravky. Nenaháňajte ju a nechajte ju vojsť samu. Ak je pokojná, prijíma dotyk a dovolí vám zdvihnúť ju, podoprite hrudník aj zadnú časť tela. Nechytajte ju za kožu na krku, nohy ani chvost. Ak sa bráni, nepokračujte nasilu. Odchyt plachej mačky bez skúseností a vhodného vybavenia neskúšajte.",
+        "PRENOS",
+        "Použite pevnú, dobre uzatvorenú prepravku s dostatočným vetraním. Na dno položte uterák alebo inú mäkkú podložku a skontrolujte zaistenie dvierok. Prepravku v aute zabezpečte proti posunu. Mačku neprevážajte voľne a nenechávajte ju bez dozoru v zaparkovanom aute.",
+        "DOČASNÉ UMIESTNENIE",
+        "Pripravte mačke samostatnú tichú miestnosť so zabezpečenými oknami a dverami. Poskytnite jej úkryt, miesto na odpočinok a mačaciu toaletu. Nechajte ju upokojiť sa a nenúťte ju do kontaktu.",
+        "Držte ju oddelene od vlastných zvierat až do veterinárneho vyšetrenia – aj zdravo vyzerajúca mačka môže mať parazity alebo prenosné ochorenie. Používajte samostatné misky a toaletu. Po kontakte s mačkou a čistení jej vybavenia si umyte ruky.",
+        "VODA A JEDLO",
+        "Mačke, ktorú máte v dočasnej starostlivosti, zabezpečte čerstvú vodu a primerané porcie mačacieho krmiva. Ak ho nemáte, núdzovo môžete ponúknuť malé množstvo vareného kuracieho mäsa alebo ryby bez kostí, soli a korenia, prípadne tuniaka vo vode bez pridanej soli – nie v slanom náleve ani v oleji. Ide iba o krátkodobú náhradu plnohodnotného mačacieho krmiva. Nedávajte mlieko, mliečne výrobky, kosti ani solené či korenené zvyšky jedla, môžu spôsobiť vážne tráviace ťažkosti vyžadujúce si veterinárnu starostlivosť.",
+        "HĽADANIE MAJITEĽA",
+        "Opýtajte sa susedov a ľudí v okolí, či mačku poznajú. Prezrite miestne oznamy o stratených zvieratách a zverejnite fotografiu s miestom a dátumom nálezu v miestnych skupinách. Ak je mačka bezpečne zabezpečená, môžete si s veterinárnym pracoviskom dohodnúť kontrolu mikročipu, ktorý môže pomôcť nájsť majiteľa.",
+        "DOČASNÁ STAROSTLIVOSŤ",
+        "Zdravá mačka môže núdzovo prenocovať v bezpečnej miestnosti s vodou, krmivom, toaletou a možnosťou ukryť sa. Priebežne kontrolujte, ako sa jej darí, a doprajte jej pokoj. Dočasné umiestnenie využite na preverenie majiteľa a hľadanie ďalšieho riešenia. Ak jej vhodné zázemie poskytnúť nemôžete, zdravú mačku na bezpečnom mieste neodnášajte bez premysleného ďalšieho postupu."
+      ],
+      "helped": [],
+      "failureReasons": [],
+      "completion": "W24",
+      "juvenile": {
+        "warning": "W14",
+        "avoid": [
+          "Neodnášajte ho automaticky",
+          "Ak je suché, teplé a v bezpečí, z odstupu overte, či sa oň nestará matka. Vaša blízkosť ju môže rušiť.",
+          "Zatiaľ nekŕmte",
+          "Zatiaľ mačiatko nekŕmte, obzvlášť dôležité je to pri studenom mačiatku alebo mačiatku v polohe na chrbte. Nepodávajte samotné kravské ani kozie mlieko.",
+          "Studené mačiatko zohrievajte opatrne",
+          "Nenechávajte ho na zdroji tepla. Nezohrievajte fénom ani horúcim kúpeľom.",
+          "Nezdvíhajte za kožu na krku."
+        ],
+        "do": [
+          "Ak hrozí bezprostredné nebezpečenstvo",
+          "Manipulujte s oporou celého tela",
+          "Ak je to potrebné, mačiatko chytajte s oporou celého tela."
+        ],
+        "first": "W15",
+        "police": "W15e",
+        "volunteers": true,
+        "selfHelp": "W22a",
+        "help": [
+          "KEDY POMÔCŤ",
+          "Suché, teplé mačiatka v bezpečnom úkryte sledujte z odstupu, matka môže byť nablízku. Mokré, studené či slabé mačiatko alebo mačiatko ohrozené inými zvieratami či dopravou zabezpečte ihneď. V mraze na návrat matky nečakajte niekoľko hodín. Snažte sa však neodlúčiť matku od mláďat.",
+          "AKO HO ZABEZPEČIŤ",
+          "Mačiatko uchopte jemne oboma rukami s oporou hrudníka a panvy, prípadne pomocou mäkkého uteráka. Nezdvíhajte ho za kožu, nohy ani chvost. Brániace sa staršie mačiatko nenaháňajte, odchyt riešte so skúsenou osobou.",
+          "KAM HO UMIESTNIŤ",
+          "Umiestnite do vetranej zabezpečenej prepravky so suchou látkou v tichom prostredí, oddelene od iných zvierat. Mokré mačiatko jemne osušte. K jednej strane umiestnite fľašu s teplou, nie horúcou vodou, obalenú uterákom. Kontrolujte teplotu aj mláďa. Mačiatko neumiestňujte priamo na radiátor.",
+          "NAJPRV SKONTROLUJTE, ČI JE V PORIADKU",
+          "Zdravé mačiatko je na dotyk teplé, hýbe sa a reaguje. Ak je studené, mokré, ochabnuté, zranené alebo neprehĺta:",
+          "•\tzohrievajte ho v uteráku pri fľaši s teplou vodou,",
+          "•\tkým nie je teplé a čulé, nedávajte mu jesť ani piť, jedlo si zatiaľ pripravte,",
+          "•\topätovne volajte na poskytnuté kontakty, aj v noci (ku kontaktom sa vrátite pomocou „späť na prvý kontakt pomoci“).",
+          "IDE O NEODSTAVENÉ MAČIATKO?",
+          "O neodstavené mačiatko ide vtedy, ak platí aspoň jedno z tohto:",
+          "•\tmá zatvorené alebo len pootvorené oči (viečka mu násilne neotvárajte),",
+          "•\tmá sklopené alebo malé zaoblené uši,",
+          "•\tnechodí, len sa plazí, alebo sa pri chôdzi potáca,",
+          "•\tzmestí sa vám do dlane,",
+          "•\tnevie samo lízať z tanierika.",
+          "Ak si nie ste istí, starajte sa oň ako o neodstavené mláďa.",
+          "NEODSTAVENÉ MAČIATKO: POMOC KAŽDÉ 2 – 3 HODINY, AJ V NOCI",
+          "Takéto mačiatko sa ešte nevie samo najesť, zohriať ani vyprázdniť a bez pomoci môže uhynúť. Starostlivosť je veľmi náročná, preto hneď hľadajte pomoc z kontaktov a nečakajte do rána (ku kontaktom sa vrátite pomocou „späť na prvý kontakt pomoci“). Sami poskytnite pomoc len kým zoženiete odborníka. Postupujte takto:",
+          "•\tTeplo: neodstavenému mačiatku poskytnite zdroj tepla, a to aj v teplom byte. Fľašu s teplou, nie horúcou vodou zabaľte do uteráka a dajte ju len na jednu stranu, aby sa od nej mohlo odplaziť, keď to bude potrebovať.",
+          "•\tJedlo: kŕmte ho, len keď je teplé a čulé. Kŕmte ho na brušku mliečnou náhradou (postup je uvedený nižšie) pre mačiatka z fľaštičky alebo striekačky. Nechajte ho piť len pokým má záujem prijímať potravu. Nikdy nekŕmte nasilu, hrozí vdýchnutie. Keď prestane alebo odvracia hlávu, je sýte. Nenúťte ho piť ďalej. Kŕmte každé 2 – 3 hodiny, aj v noci. Samostatnú vodu mu nedávajte.",
+          "•\tVyprázdňovanie: po každom kŕmení mu pomôžte vyprázdniť sa (pozrite si časť POMOC S VYPRÁZDŇOVANÍM nižšie). Močiť by malo pri každom kŕmení, stolicu by malo mať raz za deň až dva.",
+          "•\tUrgentne hľadajte pomoc, ak nechce sať, zostáva studené, slabne alebo má tvrdé, nafúknuté bruško.",
+          "AKO KŔMIŤ NEODSTAVENÉ MAČIATKO",
+          "Pri drobnom neodstavenom mačiatku použite čistú striekačku bez ihly. Zahriate a bdelé mačiatko nechajte na brušku s hlavou v prirodzenej polohe. Podajte jednu kvapku na jazyk a počkajte, kým ju samo prehltne. Mlieko nevstrekujte do hrdla.",
+          "ČÍM KŔMIŤ NEODSTAVENÉ MAČIATKO",
+          "Prvou voľbou je kompletná mliečna náhrada pre mačiatka. Bežné kozie alebo kravské mlieko nie je nutrične rovnocenné a bez úpravy môže spôsobiť hnačku. Ak teplé, bdelé mláďa aktívne saje a nikde nezískate náhradu pre mačiatka, využite núdzovú náhradu. Použite ju len na preklenutie času, kým zabezpečíte druhovo vhodnú výživu.",
+          "Ak nemáte prístup k náhrade mlieka pre mačiatka, použite zmes 240 ml plnotučného kravského mlieka, 3 žĺtkov a 1 polievkovej lyžice (15 ml) rastlinného oleja, dobre rozmixovanú. Porciu ohrievajte približne na 35 až 38 stupňov Celzia. Uvedené množstvá sú recept na zásobu, nie jedna dávka pre mláďa. Zmes uchovávajte v chladničke a po 24 hodinách vylejte. Núdzovú náhradu podávajte len dovtedy, kým nezoženiete náhradu pre mačiatka, ideálne nie dlhšie ako jeden deň.",
+          "POMOC S VYPRÁZDŇOVANÍM",
+          "Mláďa držte s oporou tela, v teple, na brušku alebo vo vzpriamenej prirodzenej polohe. Mäkký tampón či handričku navlhčite teplou vodou. Jemne prechádzajte po okolí močového otvoru a konečníka, podobne ako pri olizovaní matkou. Netlačte na brucho ani močový mechúr, nič nevkladajte dovnútra. Po vylúčení očistite a osušte. Pokračujte jemne, kým močenie prestane. Zdravé mláďa močí pri väčšine stimulácií, stolica nemusí byť po každom jedle.",
+          "STARŠIE MAČIATKO: MÔŽE PRENOCOVAŤ BEZ OHROZENIA",
+          "Chodí istejšie, hrá sa a samo líže alebo je z tanierika.",
+          "•\tDajte mu mokré krmivo pre mačiatka (kapsičku alebo konzervu). Menšiemu ho rozmiešajte s trochou teplej vody na kašu. Jedlo pri ňom nechajte aj cez noc.",
+          "•\tVodu mu dajte do plytkej stabilnej misky. Mlieko z obchodu mu nedávajte.",
+          "•\tPripravte mu nízku krabicu s podstielkou alebo natrhaným papierom ako toaletu.",
+          "•\tAk ste ho nevideli samo sa vymočiť, po jedle mu pomôžte ako neodstavenému mačiatku.",
+          "•\tAk neje, dokŕmte ho mliečnou náhradou z fľaštičky.",
+          "•\tNechajte ho v teple a v tichu, pod dohľadom. Ráno čo najskôr hľadajte pomoc.",
+          "Pri úraze alebo zhoršení stavu opäť volajte cez „späť na prvý kontakt pomoci“.",
+          "DOČASNÁ STAROSTLIVOSŤ",
+          "Týmito inštrukciami sa riaďte len počas doby, kým zoženiete odbornú pomoc. Opätovne volajte na uvedené kontakty. Vrátite sa k nim pomocou voľby “späť na prvý kontakt pomoci”, ktorá je v hornej časti obrazovky."
+        ],
+        "helped": [
+          "Obec / mesto alebo osoba schválená na odchyt",
+          "Obecná / mestská polícia",
+          "Dobrovoľník Zverolinky",
+          "Majiteľ / chovateľ",
+          "Iná osoba",
+          "Pomohol/pomohla som sám/sama"
+        ],
+        "failureReasons": [
+          "Obec/mesto alebo zmluvný odchyt nezdvihli",
+          "Obec/mesto alebo zmluvný odchyt odmietli pomôcť alebo prísť",
+          "Obecná/mestská polícia nebola dostupná alebo nemohla pomôcť",
+          "Dobrovoľníci neboli k dispozícii",
+          "Zviera utieklo alebo sa skrylo",
+          "Manipulácia nebola bezpečná",
+          "Nemal/a som potrebné pomôcky alebo dopravu",
+          "Situáciu vyriešil niekto iný",
+          "Iné"
+        ],
+        "completion": "W39a"
+      }
+    },
+    "domestic_dog": {
+      "symptoms": [
+        "Zviera je zranené alebo pôsobí choré",
+        "Zviera sa pohybuje po ceste alebo je na inom nebezpečnom mieste",
+        "Zviera je uviaznuté alebo sa nevie dostať von",
+        "Mám podozrenie na týranie",
+        "Zviera má obojok, známku, krúžok alebo iné označenie"
+      ],
+      "otherPrompt": "Stručne opíšte okolnosti nálezu a stav zvieraťa.",
+      "askJuvenile": true,
+      "injuredWhen": ["Zviera je zranené alebo pôsobí choré"],
+      "warning": "W14",
+      "avoid": [
+        "Nepribližujte sa k agresívnemu psovi (vrčí, je naježený, cerí zuby, olizuje sa), buďte opatrní",
+        "Nekričte, nezaháňajte ho do kúta. Nesiahajte mu nad hlavu ani do papule.",
+        "Nepokúšajte sa psa liečiť sami",
+        "Nepodávajte žádné ľudské lieky (často majú na zvieratá iné účinky a môžu byť pre psa jedovaté). Nevyvolávajte zvracanie ani nevyťahujte predmety z rany bez pokynu veterinára.",
+        "Zraneného psa zbytočne nedvíhajte",
+        "Prudký pohyb alebo nepodopretá chrbtica môžu zhoršiť poranenie. Ležiaceho psa nepresúvajte, ak mu nehrozí ďalšie zranenie."
+      ],
+      "do": [
+        "Ak psovi hrozí nebezpečenstvo:",
+        "Najprv chráňte seba a okolie",
+        "Držte deti a zvieratá bokom.",
+        "Zaistite ho iba ak je to bezpečné",
+        "Nevstupujte do premávky."
+      ],
+      "first": "W15",
+      "police": "W15e",
+      "volunteers": true,
+      "selfHelp": "W22a",
+      "help": [
+        "KEDY POTREBUJE POMOC?",
+        "Veterinára riešte ihneď po zrážke autom či páde, aj bez viditeľného poranenia. Urgentné stavy sú krvácanie, otvorená rana, zlomenina, neschopnosť stáť, silná bolesť, ťažké dýchanie, bledé či modrasté ďasná, kolaps, kŕče, dezorientácia, príznaky otravy, opakované vracanie, krvavá hnačka či nafúknuté bolestivé brucho.",
+        "Veľmi nebezpečný je aj stav, keď sa pes pokúša zvracať alebo vyprázdniť, ale bezvýsledne. Tieto stavy si vyžadujú okamžitý zásah veterinára, pretože zviera by sa nemuselo dožiť ani rána.",
+        "Pomoc potrebuje aj podchladený, prehriaty, dehydrovaný či vychudnutý pes, pes s opuchom, poškodeným okom, zapáchajúcou ranou alebo mnohými parazitmi a šteňa, gravidná či dojčiaca sučka alebo starý pes v zlom stave. Znovu volajte na kontakty pomocou voľby “späť na prvý kontakt pomoci”, ktorá je v hornej časti obrazovky.",
+        "AKO POSTUPOVAŤ",
+        "Ak je priblíženie bezpečné, skontrolujte kontakt na obojku. Čip majú psy pod kožou (ak sú začipované) – načítať ho môže veterinár alebo mestská polícia. Ak je potrebná manipulácia, postavte sa bokom, hovorte pokojne, psa nenaháňajte a nechajte ho prísť. Ak bez odporu prijme dotyk, pripnite vôdzku k obojku. Nikdy ju prudko neuťahujte. Nedávajte tvár k jeho papuli. Pri vrčaní, olizovaní či stuhnutí ustúpte.",
+        "PRENOS",
+        "Ak je potrebný prevoz, použite pevnú prepravku alebo priestor oddelený mrežou. Pes sa nesmie dostať k vodičovi. Pri podozrení na poranenie chrbtice nemanipulujte a znovu volajte na kontakty pomocou voľby “späť na prvý kontakt pomoci”, ktorá je v hornej časti obrazovky.",
+        "DOČASNÉ UMIESTNENIE",
+        "Psa umiestnite do tichej, suchej miestnosti bez únikových ciest alebo koterca oddelene od detí a zvierat. Môžete mu dať deku, mokrú srsť jemne osušte. Zohrievajte postupne, nie horúcim kúpeľom či priamo pri ohrievači. Odstráňte káble, toxické potraviny a predmety, ktoré môže prehltnúť. So psom zaobchádzajte ako keby bol infekčný – po každom kontakte si umyte ruky a nenechajte ho prísť do kontaktu s inými zvieratami v domácnosti!.",
+        "KŔMENIE",
+        "Bdelému psovi, ktorý normálne prehĺta, ponúknite vodu a pri dlhšom čakaní malú porciu psieho krmiva (hrsť granulí, dve polievkové lyžice konzervy). Ak nemáte psie krmivo k dispozícii, rozvarte ryžu na kašu a pridajte malé množstvo duseých kuracích pŕs (všetko je potrebné variť bez soli a korenia!). Nedávajte žiadne “ľudské” jedlo! Žiadne údeniny, čokoládu, cibuľu, cesnak, korenené jedlá, kosti, mlieko ani zvyšky. Vychudnutého neprekŕmte. Pri poruche vedomia, vracaní alebo ťažkom dýchaní nepodávajte nič a okamžite sa pokúste znovu kontaktovať veterinára. Po vážnom úraze jedlo odložte do pokynu veterinára.",
+        "POHRYZENIE",
+        "Ak pes pohrýzol človeka, vyhľadajte lekára a informujte ho o pohryzení. Informujte tiež veterinára.",
+        "DOČASNÁ STAROSTLIVOSŤ",
+        "Zdravý zabezpečený pes môže s dohľadom, vodou a venčením na vôdzke núdzovo počkať aj cez noc. Nález a kontrolu čipu riešte čím skôr, v prípade ochorenia, zranenia či podchladenia je situácia vážna.",
+        "ZABEZPEČTE ODBORNÚ POMOC",
+        "Po dočasnom zabezpečení zvieraťa je potrebné opätovne volať na poskytnuté kontakty. Ku kontaktom sa vrátite pomocou voľby “späť na prvý kontakt pomoci”, ktorá je v hornej časti obrazovky."
+      ],
+      "helped": [
+        "Obec / mesto alebo osoba schválená na odchyt",
+        "Obecná / mestská polícia",
+        "Dobrovoľník Zverolinky",
+        "Majiteľ / chovateľ",
+        "Iná osoba",
+        "Pomohol/pomohla som sám/sama"
+      ],
+      "failureReasons": [
+        "Obec/mesto alebo zmluvný odchyt nezdvihli",
+        "Obec/mesto alebo zmluvný odchyt odmietli pomôcť alebo prísť",
+        "Obecná/mestská polícia nebola dostupná alebo nemohla pomôcť",
+        "Dobrovoľníci neboli k dispozícii",
+        "Zviera utieklo alebo sa skrylo",
+        "Manipulácia nebola bezpečná",
+        "Nemal/a som potrebné pomôcky alebo dopravu",
+        "Situáciu vyriešil niekto iný",
+        "Iné"
+      ],
+      "completion": "W39a"
+    },
+    "farm_goat": {
+      "symptoms": [
+        "Zviera je zranené alebo pôsobí choré",
+        "Zviera sa pohybuje po ceste alebo je na inom nebezpečnom mieste",
+        "Zviera je uviaznuté alebo sa nevie dostať von",
+        "Mám podozrenie na týranie",
+        "Zviera má obojok, známku, krúžok alebo iné označenie"
+      ],
+      "otherPrompt": "Stručne opíšte okolnosti nálezu a stav zvieraťa.",
+      "askJuvenile": true,
+      "injuredWhen": ["Zviera je zranené alebo pôsobí choré"],
+      "warning": "W14",
+      "avoid": [
+        "Nenaháňajte kozu ani ju nechytajte nasilu",
+        "Nenaháňajte ju, neťahajte za rohy ani ju nepriväzujte improvizovaným povrazom.",
+        "Pozor na úder hlavou",
+        "Pozor na úder hlavou, najmä pri capovi."
+      ],
+      "do": [
+        "Chráňte deti a psy",
+        "Držte deti a psy bokom.",
+        "Zabezpečte ju len bez rizika",
+        "Ak koza sama vojde do bezpečného ohradeného priestoru, môžete za ňou zavrieť bránku, pokiaľ sa k nej nemusíte nebezpečne priblížiť."
+      ],
+      "first": "W15a",
+      "police": "W15f",
+      "volunteers": true,
+      "selfHelp": "W22a",
+      "help": [
+        "BEZPEČNÝ POSTUP",
+        "Držte deti a psy bokom. Ak koza sama vojde do bezpečného ohradeného priestoru, môžete za ňou zavrieť bránku, pokiaľ sa k nej nemusíte nebezpečne priblížiť.",
+        "NA ČO SI DAŤ POZOR",
+        "Nenaháňajte ju, neťahajte za rohy ani ju nepriväzujte improvizovaným povrazom. Pozor na úder hlavou, najmä pri capovi.",
+        "DO PRÍCHODU POMOCI",
+        "Zostaňte na bezpečnom mieste a sledujte polohu zvieraťa. Ak už je v bezpečnom ohradenom priestore, nevstupujte k nemu a držte deti aj psy bokom. Bez skúseností a vhodného vybavenia sa nepokúšajte o jeho prevoz.",
+        "ĎALŠIA POMOC",
+        "Ak sa pomoc nepodarilo zabezpečiť, skúste opäť uvedené kontakty cez voľbu „späť na prvý kontakt pomoci“. Ak sa stav zvieraťa zmení, aktualizujte hlásenie."
+      ],
+      "helped": [
+        "Obec / mesto alebo osoba schválená na odchyt",
+        "Obecná / mestská polícia",
+        "Dobrovoľník Zverolinky",
+        "Majiteľ / chovateľ",
+        "Iná osoba",
+        "Pomohol/pomohla som sám/sama"
+      ],
+      "failureReasons": [
+        "Obec/mesto alebo zmluvný odchyt nezdvihli",
+        "Obec/mesto alebo zmluvný odchyt odmietli pomôcť alebo prísť",
+        "Obecná/mestská polícia nebola dostupná alebo nemohla pomôcť",
+        "Dobrovoľníci neboli k dispozícii",
+        "Zviera utieklo alebo sa skrylo",
+        "Manipulácia nebola bezpečná",
+        "Nemal/a som potrebné pomôcky alebo dopravu",
+        "Situáciu vyriešil niekto iný",
+        "Iné"
+      ],
+      "completion": "W39a"
+    },
+    "farm_cow": {
+      "symptoms": [
+        "Zviera je zranené alebo pôsobí choré",
+        "Zviera sa pohybuje po ceste alebo je na inom nebezpečnom mieste",
+        "Zviera je uviaznuté alebo sa nevie dostať von",
+        "Mám podozrenie na týranie",
+        "Zviera má obojok, známku, krúžok alebo iné označenie"
+      ],
+      "otherPrompt": "Stručne opíšte okolnosti nálezu a stav zvieraťa.",
+      "askJuvenile": true,
+      "injuredWhen": ["Zviera je zranené alebo pôsobí choré"],
+      "warning": "W14",
+      "avoid": [
+        "Nepribližujte sa k zvieraťu",
+        "Ku krave ani býkovi sa nepribližujte a nesnažte sa ich chytiť či viesť.",
+        "Nevstupujte medzi kravu a teľa",
+        "Nevstupujte medzi kravu a teľa."
+      ],
+      "do": [
+        "Sledujte zviera z bezpečnej vzdialenosti",
+        "Sledujte zviera z bezpečného miesta a odveďte deti aj psy.",
+        "Zaznamenajte polohu a smer pohybu",
+        "Zaznamenajte presnú polohu a smer pohybu.",
+        "Nepribližujte sa kvôli fotografii či značke",
+        "Kvôli fotografii ani číslu ušnej značky sa nepribližujte."
+      ],
+      "first": "W15a",
+      "police": "W15f",
+      "volunteers": true,
+      "selfHelp": "W22a",
+      "help": [
+        "BEZPEČNÝ POSTUP",
+        "Sledujte zviera z bezpečného miesta a odveďte deti aj psy. Zaznamenajte presnú polohu a smer pohybu. Kvôli fotografii ani číslu ušnej značky sa nepribližujte.",
+        "NA ČO SI DAŤ POZOR",
+        "Ku krave ani býkovi sa nepribližujte a nesnažte sa ich chytiť či viesť. Nevstupujte medzi kravu a teľa.",
+        "DO PRÍCHODU POMOCI",
+        "Zostaňte na bezpečnom mieste a sledujte polohu zvieraťa. Ak už je v bezpečnom ohradenom priestore, nevstupujte k nemu a držte deti aj psy bokom. Bez skúseností a vhodného vybavenia sa nepokúšajte o jeho prevoz.",
+        "ĎALŠIA POMOC",
+        "Ak sa pomoc nepodarilo zabezpečiť, skúste opäť uvedené kontakty cez voľbu „späť na prvý kontakt pomoci“. Ak sa stav zvieraťa zmení, aktualizujte hlásenie."
+      ],
+      "helped": [
+        "Obec / mesto alebo osoba schválená na odchyt",
+        "Obecná / mestská polícia",
+        "Dobrovoľník Zverolinky",
+        "Majiteľ / chovateľ",
+        "Iná osoba",
+        "Pomohol/pomohla som sám/sama"
+      ],
+      "failureReasons": [
+        "Obec/mesto alebo zmluvný odchyt nezdvihli",
+        "Obec/mesto alebo zmluvný odchyt odmietli pomôcť alebo prísť",
+        "Obecná/mestská polícia nebola dostupná alebo nemohla pomôcť",
+        "Dobrovoľníci neboli k dispozícii",
+        "Zviera utieklo alebo sa skrylo",
+        "Manipulácia nebola bezpečná",
+        "Nemal/a som potrebné pomôcky alebo dopravu",
+        "Situáciu vyriešil niekto iný",
+        "Iné"
+      ],
+      "completion": "W39a"
+    },
+    "farm_rabbit": {
+      "symptoms": [
+        "Zviera je zranené alebo pôsobí choré",
+        "Zviera sa pohybuje po ceste alebo je na inom nebezpečnom mieste",
+        "Zviera je uviaznuté alebo sa nevie dostať von",
+        "Mám podozrenie na týranie",
+        "Zviera má obojok, známku, krúžok alebo iné označenie"
+      ],
+      "otherPrompt": "Stručne opíšte okolnosti nálezu a stav zvieraťa.",
+      "askJuvenile": true,
+      "injuredWhen": ["Zviera je zranené alebo pôsobí choré"],
+      "warning": "W14",
+      "avoid": [
+        "Nenaháňajte ho ani nesprávne nedvíhajte",
+        "Nenaháňajte ho a nedvíhajte za uši ani kožu na zátylku.",
+        "Nezabúdajte na oporu zadných nôh",
+        "Nenechajte ho visieť so zadnými nohami bez opory."
+      ],
+      "do": [
+        "Nalákajte ho do prepravky",
+        "Skúste ho nalákať do prepravky na seno.",
+        "Pri zdvíhaní podoprite telo",
+        "Ak ho potrebujete zdvihnúť a bezpečne to zvládnete, podoprite hrudník aj zadnú časť tela a držte ho nízko nad zemou."
+      ],
+      "first": "W15a",
+      "police": "W15f",
+      "volunteers": true,
+      "selfHelp": "W22a",
+      "help": [
+        "BEZPEČNÝ POSTUP",
+        "Skúste ho nalákať do prepravky na seno. Ak ho potrebujete zdvihnúť a bezpečne to zvládnete, podoprite hrudník aj zadnú časť tela a držte ho nízko nad zemou.",
+        "NA ČO SI DAŤ POZOR",
+        "Nenaháňajte ho a nedvíhajte za uši ani kožu na zátylku. Nenechajte ho visieť so zadnými nohami bez opory.",
+        "DOČASNÉ UMIESTNENIE",
+        "Použite pevnú uzatvorenú prepravku s vetracími otvormi a mäkkou podložkou. Umiestnite ju do ticha, mimo priameho slnka a oddelene od detí a domácich zvierat. Skontrolujte zabezpečenie proti úniku.",
+        "ĎALŠIA POMOC",
+        "Ak sa pomoc nepodarilo zabezpečiť, skúste opäť uvedené kontakty cez voľbu „späť na prvý kontakt pomoci“. Ak sa stav zvieraťa zmení, aktualizujte hlásenie."
+      ],
+      "helped": [
+        "Obec / mesto alebo osoba schválená na odchyt",
+        "Obecná / mestská polícia",
+        "Dobrovoľník Zverolinky",
+        "Majiteľ / chovateľ",
+        "Iná osoba",
+        "Pomohol/pomohla som sám/sama"
+      ],
+      "failureReasons": [
+        "Obec/mesto alebo zmluvný odchyt nezdvihli",
+        "Obec/mesto alebo zmluvný odchyt odmietli pomôcť alebo prísť",
+        "Obecná/mestská polícia nebola dostupná alebo nemohla pomôcť",
+        "Dobrovoľníci neboli k dispozícii",
+        "Zviera utieklo alebo sa skrylo",
+        "Manipulácia nebola bezpečná",
+        "Nemal/a som potrebné pomôcky alebo dopravu",
+        "Situáciu vyriešil niekto iný",
+        "Iné"
+      ],
+      "completion": "W39a"
+    },
+    "farm_horse": {
+      "symptoms": [
+        "Zviera je zranené alebo pôsobí choré",
+        "Zviera sa pohybuje po ceste alebo je na inom nebezpečnom mieste",
+        "Zviera je uviaznuté alebo sa nevie dostať von",
+        "Mám podozrenie na týranie",
+        "Zviera má obojok, známku, krúžok alebo iné označenie"
+      ],
+      "otherPrompt": "Stručne opíšte okolnosti nálezu a stav zvieraťa.",
+      "askJuvenile": true,
+      "injuredWhen": ["Zviera je zranené alebo pôsobí choré"],
+      "warning": "W14",
+      "avoid": [
+        "Nenaháňajte koňa ani mu neblokujte cestu",
+        "Nenaháňajte ho, nepribližujte sa zozadu a nesnažte sa ho zastaviť vlastným telom.",
+        "Bez skúseností ho nechytajte",
+        "Bez skúseností ho nechytajte ani nepriväzujte."
+      ],
+      "do": [
+        "Doprajte mu priestor a pokoj",
+        "Doprajte mu priestor a pokoj, psy držte bokom.",
+        "Zabezpečte ho len bez rizika",
+        "Ak sám vojde do bezpečného ohradeného priestoru, zavrite bránku iba vtedy, keď to zvládnete bez rizika."
+      ],
+      "first": "W15a",
+      "police": "W15f",
+      "volunteers": true,
+      "selfHelp": "W22a",
+      "help": [
+        "BEZPEČNÝ POSTUP",
+        "Doprajte mu priestor a pokoj, psy držte bokom. Ak sám vojde do bezpečného ohradeného priestoru, zavrite bránku iba vtedy, keď to zvládnete bez rizika.",
+        "NA ČO SI DAŤ POZOR",
+        "Nenaháňajte ho, nepribližujte sa zozadu a nesnažte sa ho zastaviť vlastným telom. Bez skúseností ho nechytajte ani nepriväzujte.",
+        "DO PRÍCHODU POMOCI",
+        "Zostaňte na bezpečnom mieste a sledujte polohu zvieraťa. Ak už je v bezpečnom ohradenom priestore, nevstupujte k nemu a držte deti aj psy bokom. Bez skúseností a vhodného vybavenia sa nepokúšajte o jeho prevoz.",
+        "ĎALŠIA POMOC",
+        "Ak sa pomoc nepodarilo zabezpečiť, skúste opäť uvedené kontakty cez voľbu „späť na prvý kontakt pomoci“. Ak sa stav zvieraťa zmení, aktualizujte hlásenie."
+      ],
+      "helped": [
+        "Obec / mesto alebo osoba schválená na odchyt",
+        "Obecná / mestská polícia",
+        "Dobrovoľník Zverolinky",
+        "Majiteľ / chovateľ",
+        "Iná osoba",
+        "Pomohol/pomohla som sám/sama"
+      ],
+      "failureReasons": [
+        "Obec/mesto alebo zmluvný odchyt nezdvihli",
+        "Obec/mesto alebo zmluvný odchyt odmietli pomôcť alebo prísť",
+        "Obecná/mestská polícia nebola dostupná alebo nemohla pomôcť",
+        "Dobrovoľníci neboli k dispozícii",
+        "Zviera utieklo alebo sa skrylo",
+        "Manipulácia nebola bezpečná",
+        "Nemal/a som potrebné pomôcky alebo dopravu",
+        "Situáciu vyriešil niekto iný",
+        "Iné"
+      ],
+      "completion": "W39a"
+    },
+    "farm_sheep": {
+      "symptoms": [
+        "Zviera je zranené alebo pôsobí choré",
+        "Zviera sa pohybuje po ceste alebo je na inom nebezpečnom mieste",
+        "Zviera je uviaznuté alebo sa nevie dostať von",
+        "Mám podozrenie na týranie",
+        "Zviera má obojok, známku, krúžok alebo iné označenie"
+      ],
+      "otherPrompt": "Stručne opíšte okolnosti nálezu a stav zvieraťa.",
+      "askJuvenile": true,
+      "injuredWhen": ["Zviera je zranené alebo pôsobí choré"],
+      "warning": "W14",
+      "avoid": [
+        "Nenaháňajte ovcu ani ju nesprávne nechytajte",
+        "Nenaháňajte ju a nechytajte za vlnu, rohy ani nohy.",
+        "Neoddeľujte zvieratá od seba",
+        "Ak je zvierat viac, nesnažte sa ich od seba oddeliť."
+      ],
+      "do": [
+        "Zachovajte pokoj a držte psy bokom",
+        "Udržujte pokoj a psy držte ďalej.",
+        "Zabezpečte ju len bez rizika",
+        "Ak ovca sama vojde do bezpečného ohradeného priestoru, môžete ho bezpečne uzavrieť. Inak ju sledujte z odstupu."
+      ],
+      "first": "W15a",
+      "police": "W15f",
+      "volunteers": true,
+      "selfHelp": "W22a",
+      "help": [
+        "BEZPEČNÝ POSTUP",
+        "Udržujte pokoj a psy držte ďalej. Ak ovca sama vojde do bezpečného ohradeného priestoru, môžete ho bezpečne uzavrieť. Inak ju sledujte z odstupu.",
+        "NA ČO SI DAŤ POZOR",
+        "Nenaháňajte ju a nechytajte za vlnu, rohy ani nohy. Ak je zvierat viac, nesnažte sa ich od seba oddeliť.",
+        "DO PRÍCHODU POMOCI",
+        "Zostaňte na bezpečnom mieste a sledujte polohu zvieraťa. Ak už je v bezpečnom ohradenom priestore, nevstupujte k nemu a držte deti aj psy bokom. Bez skúseností a vhodného vybavenia sa nepokúšajte o jeho prevoz.",
+        "ĎALŠIA POMOC",
+        "Ak sa pomoc nepodarilo zabezpečiť, skúste opäť uvedené kontakty cez voľbu „späť na prvý kontakt pomoci“. Ak sa stav zvieraťa zmení, aktualizujte hlásenie."
+      ],
+      "helped": [
+        "Obec / mesto alebo osoba schválená na odchyt",
+        "Obecná / mestská polícia",
+        "Dobrovoľník Zverolinky",
+        "Majiteľ / chovateľ",
+        "Iná osoba",
+        "Pomohol/pomohla som sám/sama"
+      ],
+      "failureReasons": [
+        "Obec/mesto alebo zmluvný odchyt nezdvihli",
+        "Obec/mesto alebo zmluvný odchyt odmietli pomôcť alebo prísť",
+        "Obecná/mestská polícia nebola dostupná alebo nemohla pomôcť",
+        "Dobrovoľníci neboli k dispozícii",
+        "Zviera utieklo alebo sa skrylo",
+        "Manipulácia nebola bezpečná",
+        "Nemal/a som potrebné pomôcky alebo dopravu",
+        "Situáciu vyriešil niekto iný",
+        "Iné"
+      ],
+      "completion": "W39a"
+    },
+    "farm_pig": {
+      "symptoms": [
+        "Zviera je zranené alebo pôsobí choré",
+        "Zviera sa pohybuje po ceste alebo je na inom nebezpečnom mieste",
+        "Zviera je uviaznuté alebo sa nevie dostať von",
+        "Mám podozrenie na týranie",
+        "Zviera má obojok, známku, krúžok alebo iné označenie"
+      ],
+      "otherPrompt": "Stručne opíšte okolnosti nálezu a stav zvieraťa.",
+      "askJuvenile": true,
+      "injuredWhen": ["Zviera je zranené alebo pôsobí choré"],
+      "warning": "W14",
+      "avoid": [
+        "Nezaháňajte zviera do kúta",
+        "Nezaháňajte ho do kúta, nesnažte sa ho chytiť ani zdvihnúť.",
+        "Nepribližujte sa k prasnici s mláďatami",
+        "Nepribližujte sa k prasnici s mláďatami."
+      ],
+      "do": [
+        "Chráňte seba a okolie",
+        "Odveďte deti a psy a ponechajte si voľnú cestu na ústup.",
+        "Sledujte jeho polohu z odstupu",
+        "Sledujte jeho polohu z odstupu.",
+        "Zabezpečte ho len bez rizika",
+        "Ak samo vojde do ohradeného priestoru, uzavrite ho len vtedy, keď je to bezpečné."
+      ],
+      "first": "W15a",
+      "police": "W15f",
+      "volunteers": true,
+      "selfHelp": "W22a",
+      "help": [
+        "BEZPEČNÝ POSTUP",
+        "Odveďte deti a psy a ponechajte si voľnú cestu na ústup. Sledujte jeho polohu z odstupu. Ak samo vojde do ohradeného priestoru, uzavrite ho len vtedy, keď je to bezpečné.",
+        "NA ČO SI DAŤ POZOR",
+        "Nezaháňajte ho do kúta, nesnažte sa ho chytiť ani zdvihnúť. Nepribližujte sa k prasnici s mláďatami.",
+        "DO PRÍCHODU POMOCI",
+        "Zostaňte na bezpečnom mieste a sledujte polohu zvieraťa. Ak už je v bezpečnom ohradenom priestore, nevstupujte k nemu a držte deti aj psy bokom. Bez skúseností a vhodného vybavenia sa nepokúšajte o jeho prevoz.",
+        "ĎALŠIA POMOC",
+        "Ak sa pomoc nepodarilo zabezpečiť, skúste opäť uvedené kontakty cez voľbu „späť na prvý kontakt pomoci“. Ak sa stav zvieraťa zmení, aktualizujte hlásenie."
+      ],
+      "helped": [
+        "Obec / mesto alebo osoba schválená na odchyt",
+        "Obecná / mestská polícia",
+        "Dobrovoľník Zverolinky",
+        "Majiteľ / chovateľ",
+        "Iná osoba",
+        "Pomohol/pomohla som sám/sama"
+      ],
+      "failureReasons": [
+        "Obec/mesto alebo zmluvný odchyt nezdvihli",
+        "Obec/mesto alebo zmluvný odchyt odmietli pomôcť alebo prísť",
+        "Obecná/mestská polícia nebola dostupná alebo nemohla pomôcť",
+        "Dobrovoľníci neboli k dispozícii",
+        "Zviera utieklo alebo sa skrylo",
+        "Manipulácia nebola bezpečná",
+        "Nemal/a som potrebné pomôcky alebo dopravu",
+        "Situáciu vyriešil niekto iný",
+        "Iné"
+      ],
+      "completion": "W39a"
+    },
+    "farm_donkey": {
+      "symptoms": [
+        "Zviera je zranené alebo pôsobí choré",
+        "Zviera sa pohybuje po ceste alebo je na inom nebezpečnom mieste",
+        "Zviera je uviaznuté alebo sa nevie dostať von",
+        "Mám podozrenie na týranie",
+        "Zviera má obojok, známku, krúžok alebo iné označenie"
+      ],
+      "otherPrompt": "Stručne opíšte okolnosti nálezu a stav zvieraťa.",
+      "askJuvenile": true,
+      "injuredWhen": ["Zviera je zranené alebo pôsobí choré"],
+      "warning": "W14",
+      "avoid": [
+        "Nepribližujte sa zozadu ani ho nenúťte k pohybu",
+        "Nepribližujte sa zozadu, neťahajte ho a nenúťte k pohybu.",
+        "Pozor na kopnutie a uhryznutie",
+        "Aj pokojne pôsobiaci somár môže kopnúť alebo uhryznúť."
+      ],
+      "do": [
+        "Udržujte odstup a pokoj",
+        "Zostaňte v odstupe a obmedzte ruch v okolí.",
+        "Bezpečne uzavrite ohradený priestor",
+        "Ak sám vojde do bezpečného ohradeného priestoru, môžete bezpečne zavrieť bránku."
+      ],
+      "first": "W15a",
+      "police": "W15f",
+      "volunteers": true,
+      "selfHelp": "W22a",
+      "help": [
+        "BEZPEČNÝ POSTUP",
+        "Zostaňte v odstupe a obmedzte ruch v okolí. Ak sám vojde do bezpečného ohradeného priestoru, môžete bezpečne zavrieť bránku.",
+        "NA ČO SI DAŤ POZOR",
+        "Nepribližujte sa zozadu, neťahajte ho a nenúťte k pohybu. Aj pokojne pôsobiaci somár môže kopnúť alebo uhryznúť.",
+        "DO PRÍCHODU POMOCI",
+        "Zostaňte na bezpečnom mieste a sledujte polohu zvieraťa. Ak už je v bezpečnom ohradenom priestore, nevstupujte k nemu a držte deti aj psy bokom. Bez skúseností a vhodného vybavenia sa nepokúšajte o jeho prevoz.",
+        "ĎALŠIA POMOC",
+        "Ak sa pomoc nepodarilo zabezpečiť, skúste opäť uvedené kontakty cez voľbu „späť na prvý kontakt pomoci“. Ak sa stav zvieraťa zmení, aktualizujte hlásenie."
+      ],
+      "helped": [
+        "Obec / mesto alebo osoba schválená na odchyt",
+        "Obecná / mestská polícia",
+        "Dobrovoľník Zverolinky",
+        "Majiteľ / chovateľ",
+        "Iná osoba",
+        "Pomohol/pomohla som sám/sama"
+      ],
+      "failureReasons": [
+        "Obec/mesto alebo zmluvný odchyt nezdvihli",
+        "Obec/mesto alebo zmluvný odchyt odmietli pomôcť alebo prísť",
+        "Obecná/mestská polícia nebola dostupná alebo nemohla pomôcť",
+        "Dobrovoľníci neboli k dispozícii",
+        "Zviera utieklo alebo sa skrylo",
+        "Manipulácia nebola bezpečná",
+        "Nemal/a som potrebné pomôcky alebo dopravu",
+        "Situáciu vyriešil niekto iný",
+        "Iné"
+      ],
+      "completion": "W39a"
+    },
+    "farm_pigeon": {
+      "symptoms": [
+        "Zviera je zranené alebo pôsobí choré",
+        "Zviera sa pohybuje po ceste alebo je na inom nebezpečnom mieste",
+        "Zviera je uviaznuté alebo sa nevie dostať von",
+        "Mám podozrenie na týranie",
+        "Zviera má obojok, známku, krúžok alebo iné označenie"
+      ],
+      "otherPrompt": "Stručne opíšte okolnosti nálezu a stav zvieraťa.",
+      "askJuvenile": false,
+      "injuredWhen": ["Zviera je zranené alebo pôsobí choré"],
+      "warning": "W14",
+      "avoid": [
+        "Zdravého holuba automaticky nechytajte",
+        "Zdravého holuba automaticky nechytajte – môže iba odpočívať."
+      ],
+      "do": [
+        "Pozorujte ho a ponúknite mu vodu",
+        "Pozorujte ho z odstupu a môžete mu ponúknuť vodu v miske.",
+        "Zaznamenajte údaje z krúžku",
+        "Ak má krúžok a jeho údaje viete bezpečne prečítať alebo odfotiť, zaznamenajte ich – pomôžu nájsť chovateľa."
+      ],
+      "first": "W15a",
+      "police": "W15f",
+      "volunteers": true,
+      "selfHelp": "W22a",
+      "help": [
+        "BEZPEČNÝ POSTUP",
+        "Pozorujte ho z odstupu a môžete mu ponúknuť vodu v miske. Ak má krúžok a jeho údaje viete bezpečne prečítať alebo odfotiť, zaznamenajte ich – pomôžu nájsť chovateľa.",
+        "NA ČO SI DAŤ POZOR",
+        "Zdravého holuba automaticky nechytajte – môže iba odpočívať.",
+        "OZNAČENIE A BEZPEČIE",
+        "Ak sa dajú údaje z krúžku bezpečne prečítať, zaznamenajte všetky písmená a čísla. Krúžok ponechajte na nohe. Ak je holub už bezpečne zabezpečený, držte ho v pokojnom vetranom priestore, oddelene od domácich zvierat.",
+        "ĎALŠIA POMOC",
+        "Ak sa pomoc nepodarilo zabezpečiť, skúste opäť uvedené kontakty cez voľbu „späť na prvý kontakt pomoci“. Ak sa stav zvieraťa zmení, aktualizujte hlásenie."
+      ],
+      "helped": [
+        "Obec / mesto alebo osoba schválená na odchyt",
+        "Obecná / mestská polícia",
+        "Dobrovoľník Zverolinky",
+        "Majiteľ / chovateľ",
+        "Iná osoba",
+        "Pomohol/pomohla som sám/sama"
+      ],
+      "failureReasons": [
+        "Obec/mesto alebo zmluvný odchyt nezdvihli",
+        "Obec/mesto alebo zmluvný odchyt odmietli pomôcť alebo prísť",
+        "Obecná/mestská polícia nebola dostupná alebo nemohla pomôcť",
+        "Dobrovoľníci neboli k dispozícii",
+        "Zviera utieklo alebo sa skrylo",
+        "Manipulácia nebola bezpečná",
+        "Nemal/a som potrebné pomôcky alebo dopravu",
+        "Situáciu vyriešil niekto iný",
+        "Iné"
+      ],
+      "completion": "W39a"
+    },
+    "farm_goose": {
+      "symptoms": [
+        "Zviera je zranené alebo pôsobí choré",
+        "Zviera sa pohybuje po ceste alebo je na inom nebezpečnom mieste",
+        "Zviera je uviaznuté alebo sa nevie dostať von",
+        "Mám podozrenie na týranie",
+        "Zviera má obojok, známku, krúžok alebo iné označenie"
+      ],
+      "otherPrompt": "Stručne opíšte okolnosti nálezu a stav zvieraťa.",
+      "askJuvenile": true,
+      "injuredWhen": ["Zviera je zranené alebo pôsobí choré"],
+      "warning": "W14",
+      "avoid": [
+        "Pozor na nesprávnu manipuláciu",
+        "Nenaháňajte ju a nechytajte za krk, krídla ani nohy.",
+        "Ustúpte, ak sa bráni",
+        "Ak syčí alebo sa bráni, ustúpte – môže uhryznúť a udrieť krídlami."
+      ],
+      "do": [
+        "Chráňte deti a psy",
+        "Držte deti a psy bokom.",
+        "Uzavrite bezpečný ohradený priestor",
+        "Ak sama vojde do bezpečného ohradeného priestoru, môžete ho uzavrieť.",
+        "Odchyt brániacej sa husi prenechajte odborníkovi",
+        "Odchyt brániacej sa husi nechajte na odborníka."
+      ],
+      "first": "W15a",
+      "police": "W15f",
+      "volunteers": true,
+      "selfHelp": "W22a",
+      "help": [
+        "BEZPEČNÝ POSTUP",
+        "Držte deti a psy bokom. Ak sama vojde do bezpečného ohradeného priestoru, môžete ho uzavrieť. Odchyt brániacej sa husi nechajte na odborníka.",
+        "NA ČO SI DAŤ POZOR",
+        "Nenaháňajte ju a nechytajte za krk, krídla ani nohy. Ak syčí alebo sa bráni, ustúpte – môže uhryznúť a udrieť krídlami.",
+        "DOČASNÉ UMIESTNENIE",
+        "Už zabezpečené zviera držte v pokojnom, bezpečne uzavretom a vetranom priestore. Oddeľte ho od vlastnej hydiny a ostatných zvierat. Po kontakte si umyte ruky.",
+        "ĎALŠIA POMOC",
+        "Ak sa pomoc nepodarilo zabezpečiť, skúste opäť uvedené kontakty cez voľbu „späť na prvý kontakt pomoci“. Ak sa stav zvieraťa zmení, aktualizujte hlásenie."
+      ],
+      "helped": [
+        "Obec / mesto alebo osoba schválená na odchyt",
+        "Obecná / mestská polícia",
+        "Dobrovoľník Zverolinky",
+        "Majiteľ / chovateľ",
+        "Iná osoba",
+        "Pomohol/pomohla som sám/sama"
+      ],
+      "failureReasons": [
+        "Obec/mesto alebo zmluvný odchyt nezdvihli",
+        "Obec/mesto alebo zmluvný odchyt odmietli pomôcť alebo prísť",
+        "Obecná/mestská polícia nebola dostupná alebo nemohla pomôcť",
+        "Dobrovoľníci neboli k dispozícii",
+        "Zviera utieklo alebo sa skrylo",
+        "Manipulácia nebola bezpečná",
+        "Nemal/a som potrebné pomôcky alebo dopravu",
+        "Situáciu vyriešil niekto iný",
+        "Iné"
+      ],
+      "completion": "W39a"
+    },
+    "farm_duck": {
+      "symptoms": [
+        "Zviera je zranené alebo pôsobí choré",
+        "Zviera sa pohybuje po ceste alebo je na inom nebezpečnom mieste",
+        "Zviera je uviaznuté alebo sa nevie dostať von",
+        "Mám podozrenie na týranie",
+        "Zviera má obojok, známku, krúžok alebo iné označenie"
+      ],
+      "otherPrompt": "Stručne opíšte okolnosti nálezu a stav zvieraťa.",
+      "askJuvenile": true,
+      "injuredWhen": ["Zviera je zranené alebo pôsobí choré"],
+      "warning": "W14",
+      "avoid": [
+        "Nevypúšťajte ju do vodného toku ani rybníka",
+        "Nevypúšťajte ju na rybník ani do potoka.",
+        "Pozor na nesprávnu manipuláciu",
+        "Nenaháňajte ju a nedvíhajte za krídla, nohy alebo krk."
+      ],
+      "do": [
+        "Manipulujte s oporou tela",
+        "Ak ju viete bezpečne chytiť, jemne ju prekryte uterákom, pridržte krídla pri tele a podoprite telo zdola.",
+        "Umiestnite ju do vhodnej prepravky",
+        "Umiestnite ju do vetranej prepravky, oddelene od vlastnej hydiny."
+      ],
+      "first": "W15a",
+      "police": "W15f",
+      "volunteers": true,
+      "selfHelp": "W22a",
+      "help": [
+        "BEZPEČNÝ POSTUP",
+        "Ak ju viete bezpečne chytiť, jemne ju prekryte uterákom, pridržte krídla pri tele a podoprite telo zdola. Umiestnite ju do vetranej prepravky, oddelene od vlastnej hydiny.",
+        "NA ČO SI DAŤ POZOR",
+        "Nevypúšťajte ju na rybník ani do potoka. Nenaháňajte ju a nedvíhajte za krídla, nohy alebo krk.",
+        "DOČASNÉ UMIESTNENIE",
+        "Už zabezpečené zviera držte v pokojnom, bezpečne uzavretom a vetranom priestore. Oddeľte ho od vlastnej hydiny a ostatných zvierat. Po kontakte si umyte ruky.",
+        "ĎALŠIA POMOC",
+        "Ak sa pomoc nepodarilo zabezpečiť, skúste opäť uvedené kontakty cez voľbu „späť na prvý kontakt pomoci“. Ak sa stav zvieraťa zmení, aktualizujte hlásenie."
+      ],
+      "helped": [
+        "Obec / mesto alebo osoba schválená na odchyt",
+        "Obecná / mestská polícia",
+        "Dobrovoľník Zverolinky",
+        "Majiteľ / chovateľ",
+        "Iná osoba",
+        "Pomohol/pomohla som sám/sama"
+      ],
+      "failureReasons": [
+        "Obec/mesto alebo zmluvný odchyt nezdvihli",
+        "Obec/mesto alebo zmluvný odchyt odmietli pomôcť alebo prísť",
+        "Obecná/mestská polícia nebola dostupná alebo nemohla pomôcť",
+        "Dobrovoľníci neboli k dispozícii",
+        "Zviera utieklo alebo sa skrylo",
+        "Manipulácia nebola bezpečná",
+        "Nemal/a som potrebné pomôcky alebo dopravu",
+        "Situáciu vyriešil niekto iný",
+        "Iné"
+      ],
+      "completion": "W39a"
+    },
+    "a0023": {
+      "symptoms": [
+        "Zviera je zranené alebo pôsobí choré",
+        "Zviera sa pohybuje po ceste alebo je na inom nebezpečnom mieste",
+        "Zviera je uviaznuté alebo sa nevie dostať von",
+        "Mám podozrenie na týranie",
+        "Zviera má obojok, známku, krúžok alebo iné označenie"
+      ],
+      "otherPrompt": "Stručne opíšte okolnosti nálezu a stav zvieraťa.",
+      "askJuvenile": true,
+      "injuredWhen": ["Zviera je zranené alebo pôsobí choré"],
+      "warning": "W14",
+      "avoid": [
+        "Pozor na nesprávnu manipuláciu",
+        "Nenaháňajte ju a nechytajte za krídla, nohy ani krk.",
+        "Neriskujte priblíženie",
+        "K veľkému alebo brániacemu sa jedincovi sa nepribližujte."
+      ],
+      "do": [
+        "Chráňte deti a psy",
+        "Odveďte deti a psy.",
+        "Uzavrite bezpečný ohradený priestor",
+        "Ak sama vojde do bezpečného ohradeného priestoru, môžete ho uzavrieť.",
+        "Odchyt brániaceho sa jedinca prenechajte odborníkovi",
+        "Odchyt brániaceho sa jedinca nechajte na odborníka."
+      ],
+      "first": "W15a",
+      "police": "W15f",
+      "volunteers": true,
+      "selfHelp": "W22a",
+      "help": [
+        "BEZPEČNÝ POSTUP",
+        "Odveďte deti a psy. Ak sama vojde do bezpečného ohradeného priestoru, môžete ho uzavrieť. Odchyt brániaceho sa jedinca nechajte na odborníka.",
+        "NA ČO SI DAŤ POZOR",
+        "Nenaháňajte ju a nechytajte za krídla, nohy ani krk. K veľkému alebo brániacemu sa jedincovi sa nepribližujte.",
+        "DOČASNÉ UMIESTNENIE",
+        "Už zabezpečené zviera držte v pokojnom, bezpečne uzavretom a vetranom priestore. Oddeľte ho od vlastnej hydiny a ostatných zvierat. Po kontakte si umyte ruky.",
+        "ĎALŠIA POMOC",
+        "Ak sa pomoc nepodarilo zabezpečiť, skúste opäť uvedené kontakty cez voľbu „späť na prvý kontakt pomoci“. Ak sa stav zvieraťa zmení, aktualizujte hlásenie."
+      ],
+      "helped": [
+        "Obec / mesto alebo osoba schválená na odchyt",
+        "Obecná / mestská polícia",
+        "Dobrovoľník Zverolinky",
+        "Majiteľ / chovateľ",
+        "Iná osoba",
+        "Pomohol/pomohla som sám/sama"
+      ],
+      "failureReasons": [
+        "Obec/mesto alebo zmluvný odchyt nezdvihli",
+        "Obec/mesto alebo zmluvný odchyt odmietli pomôcť alebo prísť",
+        "Obecná/mestská polícia nebola dostupná alebo nemohla pomôcť",
+        "Dobrovoľníci neboli k dispozícii",
+        "Zviera utieklo alebo sa skrylo",
+        "Manipulácia nebola bezpečná",
+        "Nemal/a som potrebné pomôcky alebo dopravu",
+        "Situáciu vyriešil niekto iný",
+        "Iné"
+      ],
+      "completion": "W39a"
+    },
+    "farm_chicken": {
+      "symptoms": [
+        "Zviera je zranené alebo pôsobí choré",
+        "Zviera sa pohybuje po ceste alebo je na inom nebezpečnom mieste",
+        "Zviera je uviaznuté alebo sa nevie dostať von",
+        "Mám podozrenie na týranie",
+        "Zviera má obojok, známku, krúžok alebo iné označenie"
+      ],
+      "otherPrompt": "Stručne opíšte okolnosti nálezu a stav zvieraťa.",
+      "askJuvenile": true,
+      "injuredWhen": ["Zviera je zranené alebo pôsobí choré"],
+      "warning": "W14",
+      "avoid": [
+        "Pozor na nesprávnu manipuláciu",
+        "Nenaháňajte ju a nenoste dolu hlavou ani za krídla.",
+        "Pozor na zobák a ostrohy kohúta",
+        "Pri kohútovi dávajte pozor na zobák a ostrohy."
+      ],
+      "do": [
+        "Manipulujte s oporou tela",
+        "Ak to bezpečne zvládnete, jemne ju prekryte uterákom, pridržte krídla pri tele a podoprite telo zdola. Nestláčajte hrudník.",
+        "Umiestnite ju do vhodnej prepravky",
+        "Vložte ju do vetranej prepravky, oddelene od vlastnej hydiny."
+      ],
+      "first": "W15a",
+      "police": "W15f",
+      "volunteers": true,
+      "selfHelp": "W22a",
+      "help": [
+        "BEZPEČNÝ POSTUP",
+        "Ak to bezpečne zvládnete, jemne ju prekryte uterákom, pridržte krídla pri tele a podoprite telo zdola. Nestláčajte hrudník. Vložte ju do vetranej prepravky, oddelene od vlastnej hydiny.",
+        "NA ČO SI DAŤ POZOR",
+        "Nenaháňajte ju a nenoste dolu hlavou ani za krídla. Pri kohútovi dávajte pozor na zobák a ostrohy.",
+        "DOČASNÉ UMIESTNENIE",
+        "Už zabezpečené zviera držte v pokojnom, bezpečne uzavretom a vetranom priestore. Oddeľte ho od vlastnej hydiny a ostatných zvierat. Po kontakte si umyte ruky.",
+        "ĎALŠIA POMOC",
+        "Ak sa pomoc nepodarilo zabezpečiť, skúste opäť uvedené kontakty cez voľbu „späť na prvý kontakt pomoci“. Ak sa stav zvieraťa zmení, aktualizujte hlásenie."
+      ],
+      "helped": [
+        "Obec / mesto alebo osoba schválená na odchyt",
+        "Obecná / mestská polícia",
+        "Dobrovoľník Zverolinky",
+        "Majiteľ / chovateľ",
+        "Iná osoba",
+        "Pomohol/pomohla som sám/sama"
+      ],
+      "failureReasons": [
+        "Obec/mesto alebo zmluvný odchyt nezdvihli",
+        "Obec/mesto alebo zmluvný odchyt odmietli pomôcť alebo prísť",
+        "Obecná/mestská polícia nebola dostupná alebo nemohla pomôcť",
+        "Dobrovoľníci neboli k dispozícii",
+        "Zviera utieklo alebo sa skrylo",
+        "Manipulácia nebola bezpečná",
+        "Nemal/a som potrebné pomôcky alebo dopravu",
+        "Situáciu vyriešil niekto iný",
+        "Iné"
+      ],
+      "completion": "W39a"
+    },
+    "exotic_parrot": {
+      "symptoms": [
+        "Zviera je zranené alebo pôsobí choré",
+        "Zviera sa pohybuje po ceste alebo je na inom nebezpečnom mieste",
+        "Zviera je uviaznuté alebo sa nevie dostať von",
+        "Mám podozrenie na týranie",
+        "Zviera má obojok, známku, krúžok alebo iné označenie"
+      ],
+      "otherPrompt": "Stručne opíšte okolnosti nálezu a stav zvieraťa.",
+      "askJuvenile": false,
+      "injuredWhen": ["Zviera je zranené alebo pôsobí choré"],
+      "warning": "W14",
+      "avoid": [
+        "Nenaháňajte papagája",
+        "Nenaháňajte ho a nesnažte sa ho zhodiť z konára.",
+        "Nechytajte ho za krídla ani chvost",
+        "Nechytajte ho za krídla ani chvost."
+      ],
+      "do": [
+        "Prilákajte ho ku klietke",
+        "Skúste ho prilákať k otvorenej klietke s vodou a krmivom pre papagáje.",
+        "Zabezpečte miestnosť",
+        "Ak je vo vnútri, zatvorte okná a dvere a odveďte ostatné zvieratá.",
+        "Zaznamenajte smer odletu",
+        "Ak odletí, skúste zaznamenať ktorým smerom. Exotické vtáky vo voľnej prírode na Slovensku samé neprežijú."
+      ],
+      "first": "W15a",
+      "police": "W15f",
+      "volunteers": true,
+      "selfHelp": "W22a",
+      "help": [
+        "BEZPEČNÝ POSTUP",
+        "Skúste ho prilákať k otvorenej klietke s vodou a krmivom pre papagáje. Ak je vo vnútri, zatvorte okná a dvere a odveďte ostatné zvieratá. Ak odletí, skúste zaznamenať ktorým smerom. Exotické vtáky vo voľnej prírode na Slovensku samé neprežijú.",
+        "NA ČO SI DAŤ POZOR",
+        "Nenaháňajte ho a nesnažte sa ho zhodiť z konára. Nechytajte ho za krídla ani chvost.",
+        "DOČASNÉ UMIESTNENIE",
+        "Ak sa papagáj už nachádza v bezpečne uzavretej klietke alebo prepravke, umiestnite ho do tichej miestnosti bez prievanu a mimo priameho slnka. Oddeľte ho od ostatných zvierat. Nenechávajte ho v aute voľne.",
+        "ĎALŠIA POMOC",
+        "Ak sa pomoc nepodarilo zabezpečiť, skúste opäť uvedené kontakty cez voľbu „späť na prvý kontakt pomoci“. Ak sa stav zvieraťa zmení, aktualizujte hlásenie."
+      ],
+      "helped": [
+        "Obec / mesto alebo osoba schválená na odchyt",
+        "Obecná / mestská polícia",
+        "Dobrovoľník Zverolinky",
+        "Majiteľ / chovateľ",
+        "Iná osoba",
+        "Pomohol/pomohla som sám/sama"
+      ],
+      "failureReasons": [
+        "Obec/mesto alebo zmluvný odchyt nezdvihli",
+        "Obec/mesto alebo zmluvný odchyt odmietli pomôcť alebo prísť",
+        "Obecná/mestská polícia nebola dostupná alebo nemohla pomôcť",
+        "Dobrovoľníci neboli k dispozícii",
+        "Zviera utieklo alebo sa skrylo",
+        "Manipulácia nebola bezpečná",
+        "Nemal/a som potrebné pomôcky alebo dopravu",
+        "Situáciu vyriešil niekto iný",
+        "Iné"
+      ],
+      "completion": "W39a"
+    },
+    "a0168": {
+      "symptoms": [
+        "Zviera je zranené alebo pôsobí choré",
+        "Zviera sa pohybuje po ceste alebo je na inom nebezpečnom mieste",
+        "Zviera je uviaznuté alebo sa nevie dostať von",
+        "Mám podozrenie na týranie",
+        "Zviera má obojok, známku, krúžok alebo iné označenie"
+      ],
+      "otherPrompt": "Stručne opíšte okolnosti nálezu a stav zvieraťa.",
+      "askJuvenile": true,
+      "injuredWhen": ["Zviera je zranené alebo pôsobí choré"],
+      "warning": "W14",
+      "avoid": [
+        "Nepribližujte sa ani sa ho nedotýkajte",
+        "Nepribližujte sa, nedotýkajte sa ho a nepokúšajte sa ho chytiť ani kŕmiť z ruky.",
+        "Nepodceňujte riziko manipulácie",
+        "Pokojné správanie neznamená, že je manipulácia bezpečná."
+      ],
+      "do": [
+        "Chráňte deti a domáce zvieratá",
+        "Odveďte deti a domáce zvieratá.",
+        "Zaznamenajte polohu z odstupu",
+        "Z bezpečnej vzdialenosti zaznamenajte polohu a prípadne urobte fotografiu.",
+        "Určenie druhu a odchyt prenechajte odborníkovi",
+        "Určenie druhu a odchyt nechajte na odborníka."
+      ],
+      "first": "W15a",
+      "police": "W15f",
+      "volunteers": true,
+      "selfHelp": null,
+      "help": [],
+      "helped": [
+        "Obec / mesto alebo osoba schválená na odchyt",
+        "Obecná / mestská polícia",
+        "Dobrovoľník Zverolinky",
+        "Majiteľ / chovateľ",
+        "Iná osoba",
+        "Pomohol/pomohla som sám/sama"
+      ],
+      "failureReasons": [
+        "Obec/mesto alebo zmluvný odchyt nezdvihli",
+        "Obec/mesto alebo zmluvný odchyt odmietli pomôcť alebo prísť",
+        "Obecná/mestská polícia nebola dostupná alebo nemohla pomôcť",
+        "Dobrovoľníci neboli k dispozícii",
+        "Zviera utieklo alebo sa skrylo",
+        "Manipulácia nebola bezpečná",
+        "Nemal/a som potrebné pomôcky alebo dopravu",
+        "Situáciu vyriešil niekto iný",
+        "Iné"
+      ],
+      "completion": "W39a"
+    }
+  },
+  "variants": {
+    "g0020:a0004": {
+      "symptoms": [
+        "Zviera je zranené alebo pôsobí choré",
+        "Zviera sa pohybuje po ceste alebo je na inom nebezpečnom mieste",
+        "Zviera je uviaznuté alebo sa nevie dostať von",
+        "Mám podozrenie na týranie",
+        "Zviera má obojok, známku, krúžok alebo iné označenie"
+      ],
+      "otherPrompt": "Stručne opíšte okolnosti nálezu a stav zvieraťa.",
+      "askJuvenile": false,
+      "injuredWhen": ["Zviera je zranené alebo pôsobí choré"],
+      "warning": "W14",
+      "avoid": [
+        "Nevypúšťajte korytnačku do prírody",
+        "Nevypúšťajte ju do rybníka, potoka ani inde do prírody.",
+        "Pozor na nesprávnu manipuláciu",
+        "Nezdvíhajte ju za chvost a nedávajte prsty k hlave."
+      ],
+      "do": [
+        "Uchopte ju bezpečne za pancier",
+        "Ak ju viete bezpečne zdvihnúť, uchopte ju oboma rukami po bokoch panciera.",
+        "Zabezpečte vhodný box",
+        "Na krátke zabezpečenie použite pevný box s vetracími otvormi a zaisteným vekom, mimo priameho slnka."
+      ],
+      "first": "W15a",
+      "police": "W15f",
+      "volunteers": true,
+      "selfHelp": "W22a",
+      "help": [
+        "BEZPEČNÝ POSTUP",
+        "Ak ju viete bezpečne zdvihnúť, uchopte ju oboma rukami po bokoch panciera. Na krátke zabezpečenie použite pevný box s vetracími otvormi a zaisteným vekom, mimo priameho slnka.",
+        "NA ČO SI DAŤ POZOR",
+        "Nevypúšťajte ju do rybníka, potoka ani inde do prírody. Nezdvíhajte ju za chvost a nedávajte prsty k hlave.",
+        "DOČASNÉ UMIESTNENIE",
+        "Použite pevnú vetranú prepravku alebo box so zaisteným vekom. Umiestnite ju na pokojné miesto, mimo priameho slnka. Korytnačku nepremiestňujte do voľnej prírody. Ďalšiu starostlivosť dohodnite s odborníkom.",
+        "ĎALŠIA POMOC",
+        "Ak sa pomoc nepodarilo zabezpečiť, skúste opäť uvedené kontakty cez voľbu „späť na prvý kontakt pomoci“. Ak sa stav zvieraťa zmení, aktualizujte hlásenie."
+      ],
+      "helped": [
+        "Obec / mesto alebo osoba schválená na odchyt",
+        "Obecná / mestská polícia",
+        "Dobrovoľník Zverolinky",
+        "Majiteľ / chovateľ",
+        "Iná osoba",
+        "Pomohol/pomohla som sám/sama"
+      ],
+      "failureReasons": [
+        "Obec/mesto alebo zmluvný odchyt nezdvihli",
+        "Obec/mesto alebo zmluvný odchyt odmietli pomôcť alebo prísť",
+        "Obecná/mestská polícia nebola dostupná alebo nemohla pomôcť",
+        "Dobrovoľníci neboli k dispozícii",
+        "Zviera utieklo alebo sa skrylo",
+        "Manipulácia nebola bezpečná",
+        "Nemal/a som potrebné pomôcky alebo dopravu",
+        "Situáciu vyriešil niekto iný",
+        "Iné"
+      ],
+      "completion": "W39a"
+    }
+  }
+}

@@ -4,6 +4,7 @@
 import { catalogueAnimals, reportedSpeciesId } from '../../animal-catalogue'
 import { previewSession } from '../../preview-flow'
 import { injuredRouteFor, injuredSymptomOptions } from '../../walk/injured-route'
+import { activeStrayBranch, strayRouteFor } from '../../walk/stray-route'
 import { animalDetailsFixture } from './animal-details'
 import { animalGroupsFixture, type AnimalGroupsView } from './animal-groups'
 import type { ContactsView } from './contacts'
@@ -17,6 +18,7 @@ import { mediaFixture } from './media'
 import { roadInstructionsFixture } from './other-situations'
 import { previewDraftDismissed, suspendedPreview } from './preview-session'
 import { selfHelpFixture } from './self-help'
+import { strayAnimalTree } from './stray-animal-tree'
 import type { ThankYouView } from './thank-you'
 
 function isRoadFlow() {
@@ -51,10 +53,30 @@ export function previewDetailsView() {
     previewSession.value?.situation === 'cruelty' && previewSession.value.crueltyReport
       ? acuteCrueltyDetailsFixture
       : scenario().details
-  const species =
-    previewSession.value?.situation === 'injured' && previewSession.value.animalIdentification?.kind === 'species'
-      ? previewSession.value.animalIdentification.speciesId
+  const identification =
+    previewSession.value?.animalIdentification?.kind === 'species'
+      ? previewSession.value.animalIdentification
       : undefined
+  const species = identification?.speciesId
+  if (previewSession.value?.situation === 'stray') {
+    const stray = strayRouteFor(species, identification?.path ?? [])
+    if (!stray) return base
+    const juvenile = animalDetailsFixture.questions.find(question => question.id === 'juvenile')
+    return {
+      ...base,
+      questions: [
+        {
+          id: 'symptoms',
+          label: 'Čo ste si všimli?',
+          kind: 'multiple' as const,
+          required: false,
+          options: injuredSymptomOptions(stray.symptoms)
+        },
+        ...(stray.askJuvenile && juvenile ? [juvenile] : [])
+      ]
+    }
+  }
+  if (previewSession.value?.situation !== 'injured') return base
   const route = injuredRouteFor(species)
   if (!route) return base
   return {
@@ -98,6 +120,7 @@ export function previewAnimalGroupsView(): AnimalGroupsView {
 
 export function previewAnimalCatalogue() {
   const session = previewSession.value
+  if (session?.situation === 'stray' && !session.animalHelpRequested) return strayAnimalTree
   return session && session.situation !== 'injured' && !session.animalHelpRequested
     ? animalGroupsFixture.root
     : injuredAnimalTree
@@ -111,8 +134,11 @@ export function previewPageAdvice(screen: unknown) {
 export function previewThankYouView(view: ThankYouView) {
   const session = previewSession.value
   const species = session?.animalIdentification?.kind === 'species' ? session.animalIdentification.speciesId : undefined
+  const stray =
+    session?.situation === 'stray' ? strayRouteFor(species, session.animalIdentification?.path ?? []) : undefined
+  const strayBranch = stray && activeStrayBranch(stray, session?.animalDetails?.juvenile === 'yes')
   if (view.screen === 'W39a' && view.reasons) {
-    const helped = injuredRouteFor(species)?.helped ?? []
+    const helped = strayBranch?.helped.length ? strayBranch.helped : (injuredRouteFor(species)?.helped ?? [])
     if (helped.length) {
       view = {
         ...view,
@@ -153,12 +179,15 @@ export function previewThankYouView(view: ThankYouView) {
     consents: view.consents.filter(consent => consent.id !== 'share-contact' || showSharing),
     ...(view.screen === 'W25' &&
     view.reasons &&
-    session?.situation === 'injured' &&
-    (injuredRouteFor(species)?.failureReasons.length ?? 0) > 0
+    (strayBranch?.failureReasons.length ||
+      (session?.situation === 'injured' && injuredRouteFor(species)?.failureReasons.length))
       ? {
           reasons: {
             ...view.reasons,
-            options: (injuredRouteFor(species)?.failureReasons ?? []).map(label =>
+            options: (strayBranch?.failureReasons.length
+              ? strayBranch.failureReasons
+              : (injuredRouteFor(species)?.failureReasons ?? [])
+            ).map(label =>
               label === 'Iné'
                 ? {
                     id: 'other',
