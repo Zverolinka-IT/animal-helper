@@ -66,6 +66,24 @@ function sentenceCase(line: string) {
 }
 
 const otherSymptomPrompt = 'Stručne popíšte iné zranenie alebo stav zvieraťa.'
+const closedSentence = /[.!?…]$/u
+
+// The matrix stores each warning as a short heading followed by its explanation.
+// A heading that already ends a sentence stands alone, except the wound warning
+// whose next line explains the consequence.
+export function warningItems(lines: readonly string[]): { title: string; description?: string }[] {
+  const items: { title: string; description?: string }[] = []
+  for (let index = 0; index < lines.length; index++) {
+    const title = lines[index]?.trim()
+    if (!title) continue
+    const next = lines[index + 1]?.trim()
+    if (next && (!closedSentence.test(title) || next.startsWith('Mohli by ste'))) {
+      items.push({ title, description: next })
+      index++
+    } else items.push({ title })
+  }
+  return items
+}
 
 // Column I of the injured matrix. Collision, unknown and other keep stable ids
 // so the later screens and the report snapshot can recognise them.

@@ -34,10 +34,13 @@ const variants = {
         class="py-1"
       )
         h3(class="flex gap-1 text-heading-3")
-          span(aria-hidden="true") {{ index + 1 }}.
+          span(
+            class="w-5 shrink-0",
+            aria-hidden="true"
+          ) {{ index + 1 }}.
           span {{ item.title }}
         p(
           v-if="item.description",
-          class="mt-1"
+          class="mt-1 ps-6"
         ) {{ item.description }}
 </template>

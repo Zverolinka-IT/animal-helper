@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { injuredHelpSections, injuredRouteFor, injuredScreens, nextInjuredScreen } from '../injured-route'
+import { injuredHelpSections, injuredRouteFor, injuredScreens, nextInjuredScreen, warningItems } from '../injured-route'
 
 const none = { collision: false, municipalPolice: false }
 
@@ -30,6 +30,33 @@ it('turns the matrix self-help text into sections and keeps a heading that share
   expect(injured[0]?.paragraphs).toEqual(['Krátkodobo zviera umiestnite do krabičky.'])
   expect(injuredRouteFor('bird_duck')?.gameSpecies).toContain('Kačica divá')
   expect(injuredRouteFor('bird_duck')?.gameWarning[0]).toContain('poľovnú zver')
+})
+
+it('pairs each warning heading with the explanation underneath it', () => {
+  expect(warningItems(injuredRouteFor('domestic_dog')!.avoid)).toEqual([
+    {
+      title: 'Nepribližujte sa k agresívnemu psovi, buďte opatrní',
+      description: 'Nekričte, nezaháňajte ho do kúta. Nesiahajte mu nad hlavu ani do papule.'
+    },
+    {
+      title: 'Nepokúšajte sa psa liečiť sami',
+      description:
+        'Nepodávajte ľudské lieky. Nevyvolávajte zvracanie ani nevyťahujte predmety z rany bez pokynu veterinára.'
+    },
+    {
+      title: 'Zraneného psa zbytočne nedvíhajte',
+      description:
+        'Prudký pohyb alebo nepodopretá chrbtica môžu zhoršiť poranenie. Ležiaceho psa nepresúvajte, ak mu nehrozí ďalšie zranenie.'
+    }
+  ])
+  expect(warningItems(injuredRouteFor('domestic_dog')!.do)).toEqual([
+    { title: 'Najprv chráňte seba a okolie', description: 'Držte deti a zvieratá bokom.' }
+  ])
+  const goose = warningItems(injuredRouteFor('farm_goose')!.avoid)
+  expect(goose.find(item => item.title === 'Nevyťahujte predmety z rany.')?.description).toContain('Mohli by ste')
+  expect(warningItems(injuredRouteFor('domestic_ferret')!.avoid).at(-1)).toEqual({
+    title: 'Nedvíhajte za chvost a nestláčajte'
+  })
 })
 
 it('sends hunted species to the hunting chamber and keeps volunteers when self-help is absent', () => {

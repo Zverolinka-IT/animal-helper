@@ -43,7 +43,7 @@ import { notify } from '../toasts'
 import { apiBaseUrl } from './api'
 import { createWalkCheckpoint, type WalkCheckpoint, type WalkCheckpointStore } from './checkpoint'
 import { clinicGroupsFor } from './clinic-groups'
-import { injuredHelpSections, injuredRouteFor, nextInjuredScreen } from './injured-route'
+import { injuredHelpSections, injuredRouteFor, nextInjuredScreen, warningItems } from './injured-route'
 import {
   presentAdvice,
   presentAdvicePanel,
@@ -569,7 +569,10 @@ export function createWalkActions(dependencies: WalkDependencies) {
                     id: 'avoid',
                     kind: 'avoid' as const,
                     title: 'Pozor, toto nerobte!',
-                    items: strayBranch.avoid.map((title, index) => ({ id: `avoid-${index}`, title }))
+                    items: warningItems(strayBranch.avoid).map((item, index) => ({
+                      id: `avoid-${index}`,
+                      ...item
+                    }))
                   }
                 ]
               : []),
@@ -579,7 +582,7 @@ export function createWalkActions(dependencies: WalkDependencies) {
                     id: 'do',
                     kind: 'do' as const,
                     title: 'Čo môžete urobiť teraz?',
-                    items: strayBranch.do.map((title, index) => ({ id: `do-${index}`, title }))
+                    items: warningItems(strayBranch.do).map((item, index) => ({ id: `do-${index}`, ...item }))
                   }
                 ]
               : [])
@@ -599,7 +602,7 @@ export function createWalkActions(dependencies: WalkDependencies) {
                     id: 'avoid',
                     kind: 'avoid' as const,
                     title: 'Pozor, toto nerobte!',
-                    items: route.avoid.map((title, index) => ({ id: `avoid-${index}`, title }))
+                    items: warningItems(route.avoid).map((item, index) => ({ id: `avoid-${index}`, ...item }))
                   }
                 ]
               : []),
@@ -609,7 +612,7 @@ export function createWalkActions(dependencies: WalkDependencies) {
                     id: 'do',
                     kind: 'do' as const,
                     title: 'Je zviera v ohrození?',
-                    items: route.do.map((title, index) => ({ id: `do-${index}`, title }))
+                    items: warningItems(route.do).map((item, index) => ({ id: `do-${index}`, ...item }))
                   }
                 ]
               : [])
