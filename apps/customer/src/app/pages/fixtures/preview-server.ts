@@ -13,6 +13,7 @@ import { acuteCrueltyDetailsFixture } from './cruelty'
 import { flowPolicy, flowScenarios } from './flow-scenarios'
 import { homeDraftFixture, homeFixture } from './home'
 import { injuredAnimalTree } from './injured-animal-tree'
+import { listedAnimalTree } from './listed-animal-tree'
 import { locationFixture } from './location'
 import { mediaFixture } from './media'
 import { roadInstructionsFixture } from './other-situations'
@@ -121,6 +122,8 @@ export function previewAnimalGroupsView(): AnimalGroupsView {
 export function previewAnimalCatalogue() {
   const session = previewSession.value
   if (session?.situation === 'stray' && !session.animalHelpRequested) return strayAnimalTree
+  if (session && (session.situation === 'cruelty' || session.situation === 'other') && !session.animalHelpRequested)
+    return listedAnimalTree
   return session && session.situation !== 'injured' && !session.animalHelpRequested
     ? animalGroupsFixture.root
     : injuredAnimalTree

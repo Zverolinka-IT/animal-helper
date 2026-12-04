@@ -17,6 +17,19 @@ test('fills desktop width, centers content and keeps mobile overflow-free', asyn
   await page.setViewportSize({ width: 1280, height: 800 })
   await page.goto('/')
   await expect(page.getByRole('button', { name: 'Otvoriť menu' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Často kladené otázky' })).toHaveCount(0)
+  await expect(page.getByRole('link', { name: 'Facebook' })).toHaveAttribute(
+    'href',
+    'https://www.facebook.com/Zverolinka/'
+  )
+  await expect(page.getByRole('link', { name: 'Instagram' })).toHaveAttribute(
+    'href',
+    'https://www.instagram.com/zverolinka/'
+  )
+  await expect(page.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute(
+    'href',
+    'https://www.linkedin.com/company/zverolinka'
+  )
   const shell = page.locator('.customer-app')
   await expect(shell).toHaveCSS('width', '1280px')
   const content = page.getByRole('main')
@@ -40,7 +53,7 @@ test('fills desktop width, centers content and keeps mobile overflow-free', asyn
   await expect(page.locator('.customer-home__about header')).toHaveCSS('border-top-left-radius', '0px')
   await expect(page.locator('.customer-home__sections')).toHaveCSS('border-bottom-left-radius', '0px')
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
-  await expect(page.locator("symbol[id^='icon-']")).toHaveCount(57)
+  await expect(page.locator("symbol[id^='icon-']")).toHaveCount(58)
   await expect(page.getByText('Hlásenie ešte nie je možné odoslať.', { exact: false })).toHaveCount(0)
 })
 
@@ -57,7 +70,7 @@ test('opens an accessible drawer, traps focus and restores the trigger', async (
   await expect(trigger).toHaveAttribute('aria-expanded', 'true')
   await expect(dialog.getByRole('button', { name: 'Zatvoriť menu' })).toBeFocused()
   await page.keyboard.press('Shift+Tab')
-  await expect(dialog.getByRole('button', { name: 'TikTok' })).toBeFocused()
+  await expect(dialog.getByRole('link', { name: 'LinkedIn' })).toBeFocused()
   await page.keyboard.press('Tab')
   await expect(dialog.getByRole('button', { name: 'Zatvoriť menu' })).toBeFocused()
   await page.keyboard.press('Escape')
@@ -79,10 +92,23 @@ test('supports direct routes and honest unfinished menu actions', async ({ page 
   await expect(page).toHaveURL(/\/$/)
   await expect(page.getByRole('heading', { name: 'Čo sa stalo?' })).toBeVisible()
   await page.getByRole('button', { name: 'Otvoriť menu' }).click()
-  await expect(page.getByRole('button', { name: 'Časté otázky a návody' })).toBeDisabled()
-  await expect(page.getByRole('button', { name: 'Staň sa dobrovoľníkom' })).toBeDisabled()
-  await expect(page.getByRole('button', { name: 'Podpor Zverolinku' })).toBeDisabled()
-  await page.getByRole('link', { name: 'Moje prípady' }).click()
+  const dialog = page.getByRole('dialog', { name: 'Hlavné menu' })
+  await expect(page.getByRole('button', { name: 'Návody a príbehy' })).toBeDisabled()
+  await expect(page.getByRole('button', { name: 'Staňte sa dobrovoľníkom' })).toBeDisabled()
+  await expect(page.getByRole('button', { name: 'Podporte Zverolinku' })).toBeDisabled()
+  await expect(dialog.getByRole('link', { name: 'Facebook' })).toHaveAttribute(
+    'href',
+    'https://www.facebook.com/Zverolinka/'
+  )
+  await expect(dialog.getByRole('link', { name: 'Instagram' })).toHaveAttribute(
+    'href',
+    'https://www.instagram.com/zverolinka/'
+  )
+  await expect(dialog.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute(
+    'href',
+    'https://www.linkedin.com/company/zverolinka'
+  )
+  await page.getByRole('link', { name: 'Domov', exact: true }).click()
   await expect(page).toHaveURL(/\/$/)
   await expect(page.getByRole('dialog')).toBeHidden()
 })
@@ -97,8 +123,8 @@ test('keeps drawer navigation scrollable on short screens', async ({ page }, tes
   await page.screenshot({ path: testInfo.outputPath('drawer.png') })
   await page.setViewportSize({ width: 320, height: 320 })
   const dialog = page.getByRole('dialog')
-  await dialog.getByRole('button', { name: 'Podpor Zverolinku' }).scrollIntoViewIfNeeded()
-  await expect(dialog.getByRole('button', { name: 'Podpor Zverolinku' })).toBeInViewport()
+  await dialog.getByRole('button', { name: 'Podporte Zverolinku' }).scrollIntoViewIfNeeded()
+  await expect(dialog.getByRole('button', { name: 'Podporte Zverolinku' })).toBeInViewport()
   await dialog.getByRole('button', { name: 'Zatvoriť menu' }).click()
   await expect(dialog).toBeHidden()
 })

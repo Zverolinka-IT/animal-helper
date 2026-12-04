@@ -105,7 +105,11 @@ export function guidancePreview(input: Input): GuidancePreview {
   add("details", "/w09", "Údaje o zvierati a okolnostiach");
 
   if (input.situation === "cruelty") {
-    add("acute", "/w27", "Prebieha útok práve teraz?");
+    add(
+      "acute",
+      "/w27",
+      "Je zviera práve teraz týrané alebo je následkom týrania v bezprostrednom ohrození života?",
+    );
     add("police", "/w28", "Výsledok kontaktovania polície");
     add("police-reported", "/w29", "Prípad bol nahlásený");
     add(

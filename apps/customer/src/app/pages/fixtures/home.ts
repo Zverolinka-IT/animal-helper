@@ -1,5 +1,20 @@
 import type { HomeView } from '../home-view'
 
+// Hidden until approved FAQ copy exists. Set this to true to show the section again.
+const showFaq = false
+const faqSection: HomeView['props']['sections'][number] = {
+  id: 'faq',
+  title: 'Často kladené otázky',
+  expanded: true,
+  paragraphs: [],
+  items: [
+    { id: 'capture', label: 'Ako bezpečne odchytiť zranené zviera?', icon: 'faq-forward', action: 'faq-capture' },
+    { id: 'cost', label: 'Kto platí ošetrenie voľne žijúceho zvieraťa?', icon: 'faq-forward', action: 'faq-cost' },
+    { id: 'bird', label: 'Čo robiť, ak nájdem vypadnuté vtáča?', icon: 'faq-forward', action: 'faq-bird' },
+    { id: 'all', label: 'Prečítajte si viac', action: 'faq-all', accent: true }
+  ]
+}
+
 // FIXTURE ONLY: Slovak copy from Figma; action IDs are provisional, not API commands.
 export const homeFixture: HomeView = {
   screen: 'W01',
@@ -10,10 +25,7 @@ export const homeFixture: HomeView = {
     'start-stray',
     'start-cruelty',
     'start-other',
-    'faq-capture',
-    'faq-cost',
-    'faq-bird',
-    'faq-all',
+    ...(showFaq ? ['faq-capture', 'faq-cost', 'faq-bird', 'faq-all'] : []),
     'legal-privacy',
     'legal-terms'
   ],
@@ -47,25 +59,8 @@ export const homeFixture: HomeView = {
     ],
     anonymousNotice: 'Hlásenie môžete podať plne anonymne.',
     about: { title: 'Zverolinka', description: 'Sprievodca pri záchrane zvierat.' },
-    // Expanded content is deliberately labelled until approved copy is available.
     sections: [
-      {
-        id: 'faq',
-        title: 'Často kladené otázky',
-        expanded: true,
-        paragraphs: [],
-        items: [
-          { id: 'capture', label: 'Ako bezpečne odchytiť zranené zviera?', icon: 'faq-forward', action: 'faq-capture' },
-          {
-            id: 'cost',
-            label: 'Kto platí ošetrenie voľne žijúceho zvieraťa?',
-            icon: 'faq-forward',
-            action: 'faq-cost'
-          },
-          { id: 'bird', label: 'Čo robiť, ak nájdem vypadnuté vtáča?', icon: 'faq-forward', action: 'faq-bird' },
-          { id: 'all', label: 'Prečítajte si viac', action: 'faq-all', accent: true }
-        ]
-      },
+      ...(showFaq ? [faqSection] : []),
       {
         id: 'contact',
         title: 'Kontakt',
@@ -89,9 +84,19 @@ export const homeFixture: HomeView = {
       }
     ],
     socials: [
-      { label: 'Facebook', icon: 'facebook', action: 'social-facebook' },
-      { label: 'Instagram', icon: 'instagram', action: 'social-instagram' },
-      { label: 'LinkedIn', icon: 'linkedin', action: 'social-linkedin' }
+      { label: 'Facebook', icon: 'facebook', action: 'social-facebook', href: 'https://www.facebook.com/Zverolinka/' },
+      {
+        label: 'Instagram',
+        icon: 'instagram',
+        action: 'social-instagram',
+        href: 'https://www.instagram.com/zverolinka/'
+      },
+      {
+        label: 'LinkedIn',
+        icon: 'linkedin',
+        action: 'social-linkedin',
+        href: 'https://www.linkedin.com/company/zverolinka'
+      }
     ],
     copyright: '© 2026 Aliancia združení na ochranu zvierat. Všetky práva vyhradené.',
     previewNotice: 'Ukážka s fixture dátami. Hlásenie ešte nie je možné odoslať.',

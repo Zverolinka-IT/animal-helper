@@ -46,6 +46,44 @@ it('offers the injured spreadsheet tree and keeps a known animal on its catalogu
   expect(findAnimalKind('a0036')?.labelSk).toBe('Daniel škvrnitý')
 })
 
+it('shows the cruelty and other workbook menu with its illustrations', async () => {
+  const { listedAnimalTree } = await import('../pages/fixtures/listed-animal-tree')
+  const { beginPreview, finishPreview } = await import('../pages/fixtures/preview-session')
+  const { previewAnimalCatalogue } = await import('../pages/fixtures/preview-server')
+  const animals = catalogueAnimals(listedAnimalTree)
+  expect(listedAnimalTree.children.map(node => node.label)).toEqual([
+    'Domáce',
+    'Hospodárske',
+    'Vodné',
+    'Obojživelníky a plazy',
+    'Divožijúce cicavce',
+    'Netopiere',
+    'Vtáky',
+    'Exotické, uniknuté alebo nepôvodné zvieratá'
+  ])
+  expect(animals.find(animal => animal.label === 'Mačka')).toMatchObject({
+    id: 'domestic_cat',
+    imageUrl: '/illustrations/A0011.webp'
+  })
+  expect(animals.find(animal => animal.label === 'Tiger')).toMatchObject({
+    id: 'exotic_tiger',
+    imageUrl: '/illustrations/A0154.webp'
+  })
+  expect(animals.find(animal => animal.label === 'Potkan')).toMatchObject({
+    id: 'domestic_rat',
+    imageUrl: '/illustrations/A0008.webp'
+  })
+  expect(listedAnimalTree.children.find(node => node.label === 'Domáce')?.imageUrl).toBe('/illustrations/G0001.webp')
+  expect(animals.find(animal => animal.label === 'Norok')?.imageUrl).toBeUndefined()
+  beginPreview('cruelty')
+  expect(previewAnimalCatalogue()).toBe(listedAnimalTree)
+  beginPreview('other')
+  expect(previewAnimalCatalogue()).toBe(listedAnimalTree)
+  beginPreview('injured')
+  expect(previewAnimalCatalogue()).not.toBe(listedAnimalTree)
+  finishPreview()
+})
+
 it('includes every shared catalogue identity exactly once with a navigable path', async () => {
   const { animalKinds } = await import('@animal-helper/guidance/catalog')
   const legacy = animalKinds.filter(

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import FlowNavigation from '../components/flow-navigation.vue'
+import HelpText from '../components/help-text.vue'
 import PageActions from '../components/page-actions.vue'
 import { flowActions } from '../flow-client'
 import { useRouter } from 'vue-router'
@@ -33,12 +34,15 @@ function proceed() {
     @back="goBack"
   )
   header(class="px-5 pt-5 pb-3")
-    h1(class="mb-1 text-heading-1") {{ view.copy.title }}
-    p
-      | {{ view.copy.description }}
-      | {{ ' ' }}
-      span(class="text-danger") {{ view.copy.urgent }}
+    h1(class="text-heading-1") {{ view.copy.title }}
   div(class="flex flex-col gap-4 p-4")
+    section(class="rounded-control border border-warning bg-warning-light px-5 py-4")
+      div(class="mb-2 flex items-center gap-2")
+        base-icon(name="important")
+        h2(class="text-heading-3") {{ view.whenToCall.title }}
+      p
+        HelpText(:content="view.whenToCall.lead")
+      p(class="mt-4") {{ view.whenToCall.example }}
     section(class="rounded-control border border-accent bg-accent-light px-5 py-4")
       div(class="mb-2 flex items-center gap-2 text-accent")
         base-icon(name="warning")
@@ -64,7 +68,7 @@ function proceed() {
     ) {{ view.actions.call.label }}
     button(
       type="button",
-      class="ui-button w-full rounded-control border border-primary bg-surface p-4 text-button text-primary disabled:opacity-40",
+      class="ui-button w-full rounded-control bg-accent-gradient p-4 text-button text-white shadow-brand disabled:opacity-40",
       :disabled="!view.allowedActions.includes('continue')",
       @click="proceed"
     ) {{ view.actions.continue.label }}

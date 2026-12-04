@@ -30,6 +30,12 @@ async function identify(page: Page) {
   await page.getByRole('button', { name: 'Potvrdiť voľbu' }).click()
 }
 async function submit(page: Page) {
+  const email = page.locator('input[type=email]')
+  if ((await email.inputValue()) === '') await email.fill('synthetic@example.invalid')
+  const phone = page.locator('input[name=phone]')
+  if ((await phone.inputValue()) === '') await phone.fill('+421900000000')
+  const privacy = page.locator('input[name=privacy-notice]')
+  if (!(await privacy.isChecked())) await privacy.check()
   await page.getByRole('button', { name: 'Odoslať a ukončiť', exact: true }).click()
   await expect(page).toHaveURL(/\/$/)
 }
@@ -40,7 +46,7 @@ test('acute cruelty resumes police results and final contact choices across relo
   const { forms, cases } = await capture(page)
   await page.goto('/?fixture=clean')
   await page.getByRole('button', { name: 'Týranie/zanedbávanie zvieraťa', exact: true }).click()
-  await page.getByRole('button', { name: 'Volať na políciu – 158' }).click()
+  await page.getByRole('button', { name: 'Volať na políciu - 158' }).click()
   await page.getByRole('button', { name: 'Nepodarilo sa nahlásiť', exact: true }).click()
   await page.getByLabel('Polícia odmietla prípad riešiť').check()
   await page.getByLabel('Iné', { exact: true }).check()

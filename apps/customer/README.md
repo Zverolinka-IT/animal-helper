@@ -175,12 +175,12 @@ and homepage footer, renders Back and progress from its fixture, and permits ent
 prepared. Reload/direct entry returns Home; this is a preview guard, not backend authorization. All five choices share
 this temporary transition, which is not a specification of the eventual server flow.
 
-The map is the Figma illustration from `2127:15214`, clearly marked as a mock. Clicking it selects the named fixture
-location, not coordinates corresponding to the clicked pixel. Search filters three local samples with accent-insensitive
-matching. Device geolocation runs only on explicit request; denial/timeouts are handled, and no coordinates are sent to
-Google or the API. Confirm stores the selection only in memory and opens the local media step. No Google credentials or
-B2B keys are reused. B2B's `vue3-google-map` and `@googlemaps/js-api-loader` can be integrated once project credentials
-are available; neither unused dependency is installed in this preview.
+Without `VITE_GOOGLE_MAPS_API_KEY`, the map stays the Figma illustration from `2127:15214`. Clicking it selects the
+named fixture location, not coordinates corresponding to the clicked pixel, and search filters three local samples. With
+that key set at build time, the same screen loads Google Maps for Slovakia: place search, a click on the map, and device
+location all resolve to an address. The address text still has to contain the municipality name, because the office and
+district lookup matches that name. Device geolocation runs only on explicit request; denial and timeouts are handled.
+Browser tests force the key empty so they keep the sample map.
 
 ### Media preview
 

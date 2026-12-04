@@ -14,6 +14,7 @@ async function identify(page: Page) {
   await page.getByRole('button', { name: 'Nemám fotografiu' }).click()
   await page.getByRole('combobox').fill('mac')
   await page.getByRole('option', { name: 'Mačka', exact: true }).click()
+  await expect(page.locator('img[src="/illustrations/A0011.webp"]')).toBeVisible()
   await page.getByRole('button', { name: 'Potvrdiť voľbu' }).click()
   await expect(page).toHaveURL(/\/w09$/)
 }

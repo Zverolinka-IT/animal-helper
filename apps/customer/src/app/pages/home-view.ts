@@ -30,7 +30,7 @@ export type HomeView = {
       paragraphs: string[]
       items?: { id: string; label: string; icon?: string; action?: string; accent?: boolean }[]
     }[]
-    socials: { label: string; icon: string; action: string }[]
+    socials: { label: string; icon: string; action: string; href?: string }[]
     copyright: string
     previewNotice: string
     actionNotice: string

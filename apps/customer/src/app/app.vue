@@ -115,7 +115,6 @@ const menuTrigger = ref<HTMLButtonElement>()
 const menuOpen = ref(false)
 const menuClosing = ref(false)
 let menuCloseTimer: ReturnType<typeof setTimeout> | undefined
-const notice = ref('')
 const body = ref<HTMLElement | null>(null)
 const scrollLocked = useScrollLock(body)
 let splashTimer: ReturnType<typeof setTimeout> | undefined
@@ -156,12 +155,6 @@ function onMenuClosed() {
   menuOpen.value = false
   scrollLocked.value = false
   menuTrigger.value?.focus({ preventScroll: true })
-}
-async function showUnavailable(label: string) {
-  closeMenu()
-  notice.value = ''
-  await nextTick()
-  notice.value = shell.props.unavailable.replace('{label}', label)
 }
 onMounted(() => {
   body.value = document.body
@@ -266,11 +259,6 @@ onUnmounted(() => {
             v-bind="route.name === 'W01' ? { view: homeView } : {}",
             @action="handlePageAction"
           )
-    p.customer-app__notice(
-      class="px-5 text-body text-primary empty:hidden",
-      role="status",
-      aria-live="polite"
-    ) {{ notice }}
   dialog#app-menu.customer-app__menu(
     ref="menu",
     class="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden border-0 bg-transparent p-0 text-ink",
@@ -331,13 +319,15 @@ onUnmounted(() => {
       .customer-app__drawer-footer(
         class="relative flex shrink-0 justify-center gap-2 rounded-br-control border-t border-primary-light bg-canvas px-4 pt-3 pb-[max(16px,env(safe-area-inset-bottom))] text-primary"
       )
-        button(
+        a(
           v-for="social in shell.socials",
           :key="social.icon",
-          class="flex size-11 cursor-pointer items-center justify-center rounded-lg hover:bg-primary-light",
-          type="button",
+          class="flex size-11 items-center justify-center rounded-lg hover:bg-primary-light",
+          :href="social.href",
+          target="_blank",
+          rel="noopener noreferrer",
           :aria-label="social.name",
-          @click="showUnavailable(social.name)"
+          @click="closeMenu"
         )
           base-icon(
             :name="social.icon",

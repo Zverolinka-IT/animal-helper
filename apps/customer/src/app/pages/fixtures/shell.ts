@@ -20,8 +20,8 @@ export const shellFixture = {
     { label: 'Podporte Zverolinku', icon: 'donation', target: null }
   ],
   socials: [
-    { name: 'Facebook', icon: 'facebook' },
-    { name: 'Instagram', icon: 'instagram' },
-    { name: 'LinkedIn', icon: 'linkedin' }
+    { name: 'Facebook', icon: 'facebook', href: 'https://www.facebook.com/Zverolinka/' },
+    { name: 'Instagram', icon: 'instagram', href: 'https://www.instagram.com/zverolinka/' },
+    { name: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/company/zverolinka' }
   ]
 }

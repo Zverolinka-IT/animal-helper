@@ -10,6 +10,7 @@ test('documented cruelty ends at thanks without another advice stage', async ({ 
   await page.getByRole('button', { name: 'Nemám fotografiu' }).click()
   await page.getByRole('combobox').fill('mac')
   await page.getByRole('option', { name: 'Mačka', exact: true }).click()
+  await expect(page.locator('img[src="/illustrations/A0011.webp"]')).toBeVisible()
   await page.getByRole('button', { name: 'Potvrdiť voľbu' }).click()
   await page.getByRole('checkbox', { name: 'Bité zviera', exact: true }).check()
   await page.getByRole('textbox', { name: 'Vlastný opis situácie' }).fill('Synthetic description')
@@ -19,11 +20,20 @@ test('documented cruelty ends at thanks without another advice stage', async ({ 
   await expect(page).toHaveURL(/\/w39$/)
 })
 
-test('non-acute cruelty precedes location and media without a back loop', async ({ page }) => {
+test('non-acute cruelty precedes location and media without a back loop', async ({ page }, testInfo) => {
   await page.goto('/w27')
   await expect(page).toHaveURL(/\/$/)
   await page.getByRole('button', { name: 'Týranie/zanedbávanie zvieraťa', exact: true }).click()
   await expect(page).toHaveURL(/\/w27$/)
+  await expect(
+    page.getByRole('heading', {
+      name: 'Je zviera práve teraz týrané alebo je následkom týrania v bezprostrednom ohrození života?'
+    })
+  ).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Kedy volať na políciu' })).toBeVisible()
+  await page.setViewportSize({ width: 402, height: 874 })
+  await page.screenshot({ path: testInfo.outputPath('w27-mobile.png'), fullPage: true })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(402)
   await page.getByRole('button', { name: 'Nejde o akútny prípad' }).click()
   await expect(page).toHaveURL(/\/w03$/)
   await page.getByRole('button', { name: 'Ukážková mapa — vybrať Dolné Orešany' }).click()
@@ -40,7 +50,7 @@ test('successful police report leads to documentation', async ({ page }, testInf
   await page.goto('/')
   await page.getByRole('button', { name: 'Týranie/zanedbávanie zvieraťa', exact: true }).click()
   await expect(page.locator('a[href^="tel:"]')).toHaveCount(0)
-  await page.getByRole('button', { name: 'Volať na políciu – 158' }).click()
+  await page.getByRole('button', { name: 'Volať na políciu - 158' }).click()
   await expect(page).toHaveURL(/\/w28$/)
   await page.getByRole('button', { name: 'Podarilo sa nahlásiť', exact: true }).click()
   const destination = /\/w29$/
@@ -65,7 +75,7 @@ test('failed police report leads to documentation and preserves reasons', async 
   await page.goto('/')
   await page.getByRole('button', { name: 'Týranie/zanedbávanie zvieraťa', exact: true }).click()
   await expect(page.locator('a[href^="tel:"]')).toHaveCount(0)
-  await page.getByRole('button', { name: 'Volať na políciu – 158' }).click()
+  await page.getByRole('button', { name: 'Volať na políciu - 158' }).click()
   await expect(page).toHaveURL(/\/w28$/)
   await page.getByRole('button', { name: 'Nepodarilo sa nahlásiť', exact: true }).click()
   const destination = /\/w30$/

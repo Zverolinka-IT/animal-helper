@@ -162,14 +162,14 @@ async function requestAction(id: string) {
                   span {{ item.label }}
   footer.customer-home__footer(class="mt-auto px-4 pt-6 pb-[max(24px,env(safe-area-inset-bottom))] text-center text-primary")
     .customer-home__socials(class="mb-4 flex justify-center gap-2")
-      button(
+      a(
         v-for="social in view.props.socials",
         :key="social.action",
-        class="flex size-11 items-center justify-center rounded-lg disabled:cursor-not-allowed",
-        type="button",
-        :aria-label="social.label",
-        :disabled="!view.allowedActions.includes(social.action)",
-        @click="requestAction(social.action)"
+        class="flex size-11 items-center justify-center rounded-lg",
+        :href="social.href",
+        target="_blank",
+        rel="noopener noreferrer",
+        :aria-label="social.label"
       )
         base-icon(
           :name="social.icon",

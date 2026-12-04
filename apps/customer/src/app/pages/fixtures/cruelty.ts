@@ -1,4 +1,5 @@
 import { animalDetailsFixture, type AnimalDetailsView } from './animal-details'
+import type { HelpText } from './self-help'
 
 // Working server presentation contract. Mobile calling uses the OS; submission remains local.
 export type CrueltyView = {
@@ -7,7 +8,8 @@ export type CrueltyView = {
   layout: { showMenu: boolean }
   backTarget: 'W01'
   allowedActions: ('back' | 'call' | 'continue')[]
-  copy: { back: string; title: string; description: string; urgent: string; preview: string }
+  copy: { back: string; title: string; preview: string }
+  whenToCall: { title: string; lead: HelpText; example: string }
   safety: { title: string; paragraphs: string[] }
   instructions: { title: string; items: { id: string; text: string }[] }
   actions: {
@@ -23,31 +25,47 @@ export const crueltyFixture: CrueltyView = {
   allowedActions: ['back', 'call', 'continue'],
   copy: {
     back: 'Späť',
-    title: 'Prebieha útok na zviera práve teraz?',
-    description: 'Ak niekto pred vami zviera násilne bije, dusí, kope, ťahá za autom alebo naň aktívne útočí,',
-    urgent: 'okamžite volajte políciu na číslo 158!',
+    title: 'Je zviera práve teraz týrané alebo je následkom týrania v bezprostrednom ohrození života?',
     preview:
       'Na mobile tlačidlo otvorí systémové volanie. Na desktope pokračuje na ďalšiu obrazovku. Hlásenie sa zatiaľ neodosiela.'
+  },
+  whenToCall: {
+    title: 'Kedy volať na políciu',
+    lead: [
+      {
+        text: 'Na políciu (158) volajte iba vtedy, ak niekto zviera práve týra alebo mu vážne ubližuje',
+        emphasis: 'strong'
+      },
+      { text: ',' },
+      { text: ' alebo ak je zviera', emphasis: 'strong' },
+      { text: ' následkom takého týrania či zanedbávania starostlivosti v ' },
+      { text: 'kritickom stave a potrebuje okamžitú pomoc.', emphasis: 'strong' }
+    ],
+    example:
+      'Napríklad: zviera, ktoré krváca alebo je vážne zranené, zviera s reťazou hlboko zarezanou do krku, prípadne extrémne vychudnuté zviera, ktoré už nedokáže vstať.'
   },
   safety: {
     title: 'BEZPEČNOSŤ:',
     paragraphs: [
-      'Nepokúšajte sa útočníka sami fyzicky zastaviť. Neohrozujte svoje zdravie!',
-      'Bezpečne z diaľky urobte fotografiu alebo video.'
+      'Neohrozujte svoje zdravie ani sa nepokúšajte útočníka sami zastaviť.',
+      'Ak je to bezpečné, urobte fotografiu alebo video.'
     ]
   },
   instructions: {
     title: 'Polícii nadiktujte:',
     items: [
       { id: 'location', text: 'Presnú adresu alebo opis miesta' },
-      { id: 'situation', text: 'Čo sa deje a o aké zviera ide' },
-      { id: 'ongoing', text: 'Či útok stále pokračuje' },
-      { id: 'description', text: 'Opis páchateľa' }
+      { id: 'situation', text: 'Čo sa deje, o aké zviera ide a v akom je stave' },
+      { id: 'ongoing', text: 'Prečo je potrebný okamžitý zásah' },
+      {
+        id: 'description',
+        text: 'Opis páchateľa týrania zvieraťa, alebo vlastníka zvieraťa, ktorý hrubo zanedbal starostlivosť'
+      }
     ]
   },
   actions: {
     call: {
-      label: 'Volať na políciu – 158',
+      label: 'Volať na políciu - 158',
       href: 'tel:158',
       target: 'W28'
     },

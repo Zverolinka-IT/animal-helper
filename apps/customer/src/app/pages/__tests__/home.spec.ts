@@ -11,6 +11,14 @@ describe('fixture-driven homepage', () => {
     view.props.title = 'What happened?'
     view.props.situations = [view.props.situations[0]!]
     const wrapper = mount(PageHome, { props: { view }, global: { components: { BaseIcon } } })
+    expect(wrapper.text().includes('Často kladené otázky')).toBe(
+      view.props.sections.some(section => section.id === 'faq')
+    )
+    expect(wrapper.get('a[aria-label="Facebook"]').attributes('href')).toBe('https://www.facebook.com/Zverolinka/')
+    expect(wrapper.get('a[aria-label="Instagram"]').attributes('href')).toBe('https://www.instagram.com/zverolinka/')
+    expect(wrapper.get('a[aria-label="LinkedIn"]').attributes('href')).toBe(
+      'https://www.linkedin.com/company/zverolinka'
+    )
     expect(wrapper.get('h1').text()).toBe('What happened?')
     expect(wrapper.attributes('lang')).toBe('en')
     expect(wrapper.findAll('.customer-home__choice')).toHaveLength(1)

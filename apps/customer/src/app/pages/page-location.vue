@@ -3,6 +3,9 @@ import { flowRoute } from '../flow-route'
 import { useFlowDraft } from '../use-flow-draft'
 import PageActions from '../components/page-actions.vue'
 import PageIntro from '../components/page-intro.vue'
+import GoogleLocationMap from '../maps/google-location-map.vue'
+import { googleMapsApiKey } from '../maps/google-maps-key'
+import { placeAt, placeById, suggestPlaces, type ResolvedPlace } from '../maps/google-places'
 import { computed, onUnmounted, ref, watch, useId } from 'vue'
 import { useAutocomplete } from '@/libs/use-autocomplete'
 import { useRouter } from 'vue-router'
@@ -15,19 +18,28 @@ const props = defineProps<{ view: LocationView }>()
 const router = useRouter()
 const query = ref('')
 const resultsId = useId()
+const mapsKey = googleMapsApiKey() ?? ''
+const liveMaps = ref(mapsKey.length > 0)
+const remote = ref<SearchHit[]>([])
+const searchSettled = ref(false)
+let searchTimer: ReturnType<typeof setTimeout> | undefined
 
 const selected = ref<LocationPoint | undefined>(previewSession.value?.location)
 const locating = ref(false)
 const message = ref('')
 let requestId = 0
+type SearchHit = LocationPoint & { title: string; detail: string; placeId?: string }
 const normalized = (value: string) =>
   value
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
-const matches = computed(() =>
-  props.view.places.filter(place => normalized(place.title + ' ' + place.detail).includes(normalized(query.value)))
+const matches = computed((): SearchHit[] =>
+  liveMaps.value
+    ? remote.value
+    : props.view.places.filter(place => normalized(place.title + ' ' + place.detail).includes(normalized(query.value)))
 )
+const emptyResults = computed(() => (liveMaps.value ? 'Nenašla sa žiadna lokalita.' : props.view.props.empty))
 const {
   setAnchor,
   setResults,
@@ -39,8 +51,10 @@ const {
 } = useAutocomplete({
   query,
   matches,
-  enabled: () => !selected.value,
-  select: selectPlace
+  enabled: () => !selected.value && (!liveMaps.value || searchSettled.value),
+  select: hit => {
+    void chooseHit(hit)
+  }
 })
 function titleParts(title: string) {
   const needle = normalized(query.value)
@@ -54,11 +68,42 @@ function titleParts(title: string) {
 }
 watch(
   query,
-  () => {
+  value => {
     selected.value = undefined
     message.value = ''
     requestId++
     locating.value = false
+    if (!liveMaps.value) return
+    clearTimeout(searchTimer)
+    searchSettled.value = false
+    const token = requestId
+    const text = value.trim()
+    if (text.length < 2) {
+      remote.value = []
+      return
+    }
+    searchTimer = setTimeout(() => {
+      void suggestPlaces(text, mapsKey)
+        .then(hits => {
+          if (token !== requestId) return
+          remote.value = hits.map(hit => ({
+            label: hit.title,
+            title: hit.title,
+            detail: hit.detail,
+            lat: 0,
+            lng: 0,
+            source: 'place',
+            placeId: hit.placeId
+          }))
+          searchSettled.value = true
+        })
+        .catch(() => {
+          if (token !== requestId) return
+          remote.value = []
+          searchSettled.value = true
+          message.value = props.view.props.unavailable
+        })
+    }, 250)
   },
   { flush: 'sync' }
 )
@@ -68,6 +113,27 @@ function selectPlace(place: LocationPoint) {
   locating.value = false
   selected.value = place
   message.value = ''
+}
+function selectResolved(place: ResolvedPlace) {
+  selectPlace(placePoint(place))
+}
+function placePoint(place: ResolvedPlace): LocationPoint {
+  return { label: place.label, lat: place.lat, lng: place.lng, source: 'place' }
+}
+async function chooseHit(hit: SearchHit) {
+  if (!hit.placeId) {
+    selectPlace(hit)
+    return
+  }
+  const token = requestId
+  try {
+    const place = await placeById(hit.placeId, mapsKey)
+    if (token !== requestId) return
+    selectPlace(placePoint(place))
+  } catch {
+    if (token !== requestId) return
+    message.value = props.view.props.unavailable
+  }
 }
 function locate() {
   const token = ++requestId
@@ -80,13 +146,24 @@ function locate() {
   navigator.geolocation.getCurrentPosition(
     position => {
       if (token !== requestId) return
-      locating.value = false
-      selected.value = {
-        label: props.view.props.deviceLabel,
-        lat: position.coords.latitude,
-        lng: position.coords.longitude,
-        source: 'device'
+      const lat = position.coords.latitude
+      const lng = position.coords.longitude
+      if (!liveMaps.value) {
+        locating.value = false
+        selected.value = { label: props.view.props.deviceLabel, lat, lng, source: 'device' }
+        return
       }
+      void placeAt(lat, lng, mapsKey)
+        .then(place => {
+          if (token !== requestId) return
+          locating.value = false
+          selected.value = placePoint(place)
+        })
+        .catch(() => {
+          if (token !== requestId) return
+          locating.value = false
+          selected.value = { label: props.view.props.deviceLabel, lat, lng, source: 'device' }
+        })
     },
     error => {
       if (token !== requestId) return
@@ -112,6 +189,7 @@ function goBack() {
 }
 onUnmounted(() => {
   requestId++
+  clearTimeout(searchTimer)
 })
 useFlowDraft({ query, selected })
 </script>
@@ -177,7 +255,7 @@ useFlowDraft({ query, selected })
         li(
           v-for="(place, index) in matches",
           :id="resultsId + '-' + index",
-          :key="place.label",
+          :key="place.placeId ?? place.label",
           role="option",
           :aria-label="place.label",
           :aria-describedby="resultsId + '-detail-' + index",
@@ -185,7 +263,7 @@ useFlowDraft({ query, selected })
           class="min-h-11 shrink-0 cursor-pointer rounded-control px-3 py-2 text-left transition-colors duration-150 hover:bg-canvas motion-reduce:transition-none",
           :class="{ 'bg-primary-light': activeIndex === index }",
           @mousedown.prevent,
-          @click="selectPlace(place)"
+          @click="chooseHit(place)"
         )
           .customer-location__result-title(class="flex items-center gap-1 text-body-strong")
             base-icon(
@@ -203,12 +281,20 @@ useFlowDraft({ query, selected })
         li(
           v-if="!matches.length",
           class="p-3"
-        ) {{ view.props.empty }}
+        ) {{ emptyResults }}
     p(
       v-if="locating",
       role="status"
     ) {{ view.props.locating }}
+    GoogleLocationMap(
+      v-if="liveMaps",
+      :api-key="mapsKey",
+      :point="selected",
+      @select="selectResolved",
+      @failed="liveMaps = false"
+    )
     button.customer-location__map(
+      v-else,
       type="button",
       class="relative flex h-[400px] w-full items-center justify-center overflow-hidden rounded-[20px]",
       :aria-label="view.props.mapLabel",

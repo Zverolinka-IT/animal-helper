@@ -11,7 +11,7 @@ export type DetailQuestion = {
   options: { id: string; label: string; exclusive?: boolean; description?: string; disabled?: boolean }[]
 }
 
-export type LocationPoint = { label: string; lat: number; lng: number; source: 'fixture' | 'device' }
+export type LocationPoint = { label: string; lat: number; lng: number; source: 'fixture' | 'device' | 'place' }
 export type LocationView = {
   screen: string
   locale: string

@@ -2,6 +2,8 @@
 // eslint-disable-next-line @typescript-eslint/consistent-type-definitions
 interface ImportMetaEnv {
   readonly VITE_API_BASE_URL?: string
+  // Inlined at build time. Empty keeps the sample map.
+  readonly VITE_GOOGLE_MAPS_API_KEY?: string
 }
 
 declare module '*.vue' {
