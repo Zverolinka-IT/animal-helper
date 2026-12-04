@@ -74,7 +74,10 @@ it('shows the cruelty and other workbook menu with its illustrations', async () 
     imageUrl: '/illustrations/A0008.webp'
   })
   expect(listedAnimalTree.children.find(node => node.label === 'Domáce')?.imageUrl).toBe('/illustrations/G0001.webp')
-  expect(animals.find(animal => animal.label === 'Norok')?.imageUrl).toBeUndefined()
+  expect(animals.find(animal => animal.label === 'Norok')).toMatchObject({
+    id: 'g0020-a0152',
+    imageUrl: '/illustrations/A0071.webp'
+  })
   beginPreview('cruelty')
   expect(previewAnimalCatalogue()).toBe(listedAnimalTree)
   beginPreview('other')
