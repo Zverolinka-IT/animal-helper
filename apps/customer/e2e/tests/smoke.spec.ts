@@ -10,6 +10,7 @@ test('shows the branded splash then the home shell', async ({ page }) => {
   await page.clock.runFor(1700)
   await expect(splash).toHaveCount(0)
   await expect(page.getByRole('heading', { name: 'Čo sa stalo?' })).toBeVisible()
+  await expect(page.locator('.customer-home__about h2')).toHaveText('Zvierací ombudsman')
 })
 
 test('fills desktop width, centers content and keeps mobile overflow-free', async ({ page }) => {

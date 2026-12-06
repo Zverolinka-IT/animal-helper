@@ -58,7 +58,7 @@ export const homeFixture: HomeView = {
       { id: 'other', label: 'Iné', icon: 'other-cases', action: 'start-other', appearance: 'secondary' }
     ],
     anonymousNotice: 'Hlásenie môžete podať plne anonymne.',
-    about: { title: 'Zverolinka', description: 'Sprievodca pri záchrane zvierat.' },
+    about: { title: 'Zvierací ombudsman', description: 'Sprievodca pri záchrane zvierat.' },
     sections: [
       ...(showFaq ? [faqSection] : []),
       {

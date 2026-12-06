@@ -24,7 +24,7 @@ test('homepage showcase renders data-driven footer sections and draft by default
   await page.setViewportSize({ width: 402, height: 874 })
   await page.goto('/')
   await expect(page.getByRole('progressbar')).toBeVisible()
-  await expect(page.getByText('Zverolinka o.z.', { exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Zvierací ombudsman', exact: true }).first()).toBeVisible()
   await page.getByRole('button', { name: 'Prejsť na všetky FAQs', exact: true }).click()
   await expect(page.getByRole('status')).toContainText('Ukážkový režim')
   await page.getByRole('button', { name: 'Právne informácie', exact: true }).click()
