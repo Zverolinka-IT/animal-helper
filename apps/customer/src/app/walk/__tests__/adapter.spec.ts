@@ -568,3 +568,100 @@ it('repairs old self-referential closure checkpoints with a valid report destina
   expect(previewSession.value?.closureReturnTarget).toBe('W09')
   expect(restored.actions.cancelDraftClosure()).toBe('W09')
 })
+
+it('finishes an injured report reopened from the clinic step', async () => {
+  const { adviceFixture } = await import('../../pages/fixtures/advice')
+  const { municipalityFixture } = await import('../../pages/fixtures/contacts')
+  const { homeDraftFixture } = await import('../../pages/fixtures/home')
+  const { selfHelpFixture } = await import('../../pages/fixtures/self-help')
+  const checkpoint = memoryCheckpoint()
+  const started = harness(undefined, createMemoryCaseStore(), checkpoint)
+  await started.actions.start(homeFixture, 'start-injured')
+  await started.actions.location(place, 'W04')
+  started.actions.identify({ kind: 'species', speciesId: 'domestic_cat', path: ['domestic'] }, 'W09')
+  expect(
+    await started.actions.details({ symptoms: ['bleeding'], conscious: 'yes', juvenile: 'no' }, 'animalDetails', 'W14')
+  ).toBe('W14')
+  expect(await started.actions.acknowledgeAdvice(adviceFixture)).toBe('W15')
+  const municipality = started.actions.contactView(municipalityFixture)
+  const toClinic = municipality.footerActions.find(action => action.id === 'alternatives')
+  if (!toClinic) throw new Error('missing alternative')
+  expect(await started.actions.instruction(municipality, toClinic)).toBe('W18')
+
+  const reloaded = harness(undefined, started.caseStore, checkpoint)
+  await reloaded.actions.restore()
+  expect(suspendedPreview.value?.screen).toBe('W18')
+  expect(reloaded.actions.status().situationType).toBe('injured')
+  expect(await reloaded.actions.start(homeDraftFixture, 'draft-resume')).toBe('W18')
+  const clinic = reloaded.actions.contactView({ ...municipalityFixture, screen: 'W18' })
+  const toVolunteers = clinic.footerActions.find(action => action.id === 'alternatives')
+  if (!toVolunteers) throw new Error('missing alternative')
+  expect(await reloaded.actions.instruction(clinic, toVolunteers)).toBe('W21')
+  const volunteers = reloaded.actions.contactView({ ...municipalityFixture, screen: 'W21' })
+  const toHelp = volunteers.footerActions.find(action => action.id === 'alternatives')
+  if (!toHelp) throw new Error('missing alternative')
+  expect(await reloaded.actions.instruction(volunteers, toHelp)).toBe('W22a')
+  const help = reloaded.actions.selfHelpView({ ...selfHelpFixture, screen: 'W22a' })
+  const resolved = help.footerActions.find(action => action.id === 'resolved')
+  if (!resolved) throw new Error('missing resolved')
+  expect(await reloaded.actions.instruction(help, resolved)).toBe('W39a')
+  expect(
+    await reloaded.actions.submitReport({
+      email: 'reopened@example.invalid',
+      phone: '+421900000000',
+      shareWithAuthorities: false,
+      newsletter: false
+    })
+  ).toBe(true)
+  expect(started.failures).toEqual([])
+  expect(reloaded.failures).toEqual([])
+})
+
+it('accepts a command again when the phone closed after the server had already stored it', async () => {
+  const seen = new Map<string, number>()
+  const sent: { commandId: string; expectedVersion: number; type: string }[] = []
+  let locationCommand: Parameters<ApiTransport['sendCommand']>[0]['command'] | undefined
+  const transport: ApiTransport = {
+    async sendCommand({ command }) {
+      sent.push({ commandId: command.commandId, expectedVersion: command.expectedVersion, type: command.type })
+      if (command.type === 'attach_private_data' && 'kind' in command && command.kind === 'location')
+        locationCommand = command
+      const committed = seen.get(command.commandId)
+      if (committed === undefined) seen.set(command.commandId, command.expectedVersion + 1)
+      return {
+        status: 200,
+        body: {
+          ok: true,
+          value: {
+            outcome: committed === undefined ? 'applied' : 'duplicate',
+            committedVersion: committed ?? command.expectedVersion + 1,
+            publicState: 'draft'
+          }
+        }
+      }
+    },
+    async getStatus() {
+      return { status: 404, body: undefined }
+    }
+  }
+  const checkpoint = memoryCheckpoint()
+  const started = harness(transport, createMemoryCaseStore(), checkpoint)
+  await started.actions.start(homeFixture, 'start-injured')
+  await started.actions.location(place, 'W04')
+  const record = await started.caseStore.load()
+  const location = sent.at(-1)
+  if (!record || !locationCommand || !location || location.type !== 'attach_private_data')
+    throw new Error('missing stored location')
+  await started.caseStore.save({
+    ...record,
+    expectedVersion: location.expectedVersion,
+    acknowledgedCommandIds: record.acknowledgedCommandIds.filter(id => id !== location.commandId),
+    queue: [locationCommand]
+  })
+
+  const reloaded = harness(transport, started.caseStore, checkpoint)
+  await reloaded.actions.restore()
+  expect(await reloaded.actions.location({ ...place, label: 'Hlavná 1, Dolné Orešany' }, 'W04')).toBe('W04')
+  expect(reloaded.failures).toEqual([])
+  expect(sent.filter(command => command.commandId === location.commandId)).toHaveLength(2)
+})

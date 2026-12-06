@@ -43,12 +43,15 @@ const animalLabel = computed(
       ? identification.value.description || props.view.copy.other
       : props.view.copy.unknown)
 )
+const submittedQuestions = ref<DetailQuestion[]>()
+const questions = computed(() => submittedQuestions.value ?? props.view.questions)
 const answers = ref(
   reconcileDetailAnswers(props.view.questions, previewSession.value?.[props.answerScope] ?? {}, props.view.values)
 )
 watch(
   () => JSON.stringify(props.view.questions),
   (_, previous) => {
+    if (submittedQuestions.value) return
     const oldQuestions = JSON.parse(previous) as DetailQuestion[]
     answers.value = reconcileDetailAnswers(props.view.questions, answers.value, props.view.values, oldQuestions)
     for (const old of oldQuestions) {
@@ -94,7 +97,7 @@ function choose(question: DetailQuestion, id: string) {
     }
 }
 const valid = computed(() =>
-  props.view.questions.every(
+  questions.value.every(
     question =>
       question.disabled ||
       !question.required ||
@@ -109,8 +112,10 @@ async function confirm() {
     validation.focusFirstError(form.value)
     return
   }
+  submittedQuestions.value = props.view.questions
   const pending = flowActions.details(answers.value, props.answerScope, props.view.confirmTarget)
   const target = pending instanceof Promise ? await pending : pending
+  if (!target) submittedQuestions.value = undefined
   if (target) void router.push(flowRoute(target))
 }
 function edit() {
@@ -186,7 +191,7 @@ function edit() {
           style="width: 64px; height: 64px"
         )
     h2(
-      v-if="view.questions.length && view.copy.details",
+      v-if="questions.length && view.copy.details",
       class="px-5 py-2 text-heading-3"
     ) {{ view.copy.details }}
     form#animal-details-form(
@@ -199,7 +204,7 @@ function edit() {
         summary
       )
       fieldset(
-        v-for="question in view.questions",
+        v-for="question in questions",
         :key="question.id",
         :disabled="question.disabled",
         v-bind="validation.attrs(question.id)",

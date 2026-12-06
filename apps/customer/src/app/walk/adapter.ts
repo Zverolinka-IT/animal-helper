@@ -43,7 +43,7 @@ import { notify } from '../toasts'
 import { apiBaseUrl } from './api'
 import { createWalkCheckpoint, type WalkCheckpoint, type WalkCheckpointStore } from './checkpoint'
 import { clinicGroupsFor } from './clinic-groups'
-import { injuredHelpSections, injuredRouteFor, nextInjuredScreen, warningItems } from './injured-route'
+import { injuredHelpSections, injuredRouteFor, injuredScreens, nextInjuredScreen, warningItems } from './injured-route'
 import {
   presentAdvice,
   presentAdvicePanel,
@@ -54,7 +54,7 @@ import {
   presentVeterinaryClinics
 } from './presentation'
 import { reportSnapshot } from './report-snapshot'
-import { activeStrayBranch, nextStrayScreen, strayFollowsInjured, strayRouteFor } from './stray-route'
+import { activeStrayBranch, nextStrayScreen, strayFollowsInjured, strayRouteFor, strayScreens } from './stray-route'
 
 type ServerSituation = FormSnapshotV1['situationType']
 type DetailAnswers = Record<string, string | string[]>
@@ -387,6 +387,36 @@ export function createWalkActions(dependencies: WalkDependencies) {
     }
   }
 
+  function flowBackTarget(current: string) {
+    const juvenile = previewSession.value?.animalDetails?.juvenile === 'yes'
+    const options = injuredOptions()
+    const screens =
+      facts.situationType === 'stray'
+        ? (() => {
+            const route = strayRouteFor(facts.kindKey, animalPath())
+            return route ? strayScreens(route, { juvenile, municipalPolice: options.municipalPolice }) : []
+          })()
+        : facts.situationType === 'injured'
+          ? (() => {
+              const route = injuredRouteFor(facts.kindKey, animalPath())
+              return route ? injuredScreens(route, options) : []
+            })()
+          : []
+    const index = screens.indexOf(current)
+    return index > 0 ? screens[index - 1] : undefined
+  }
+
+  function withFlowBack<T extends { screen: string; backTarget: string }>(view: T): T {
+    const previous = flowBackTarget(view.screen)
+    return previous ? { ...view, backTarget: previous } : view
+  }
+
+  function rememberOutcome(target: string | undefined, from: string) {
+    if (!previewSession.value || !target) return
+    if (target === 'W39a') previewSession.value.completionOutcome = 'resolved'
+    if (target === 'W24' || target === 'W25' || target === 'W39a') previewSession.value.thankYouReturnTarget = from
+  }
+
   function firstContactTarget() {
     const police = injuredOptions().municipalPolice
     if (facts.situationType === 'stray') {
@@ -696,9 +726,9 @@ export function createWalkActions(dependencies: WalkDependencies) {
               { id: 'unresolved', label: 'Nepodarilo sa pomôcť', appearance: 'secondary', target: 'W25' }
             ]
           }
-          return failed
+          return withFlowBack(failed)
         }
-        return presented
+        return withFlowBack(presented)
       }
       if (view.screen === 'W18' && facts.situationType === 'injured') {
         const published = selectContacts(
@@ -709,7 +739,9 @@ export function createWalkActions(dependencies: WalkDependencies) {
           context.district
         )
         if (!published.length)
-          return presentVeterinaryClinics(view, district, clinicGroupsFor(facts.kindKey), context.now, context.location)
+          return withFlowBack(
+            presentVeterinaryClinics(view, district, clinicGroupsFor(facts.kindKey), context.now, context.location)
+          )
       }
       if (view.screen === 'W36' && profileContext()?.startsWith('road-') && !lastRoadOption)
         return {
@@ -742,14 +774,14 @@ export function createWalkActions(dependencies: WalkDependencies) {
                 description: 'Vráťte sa na predchádzajúci krok.'
               }
             }
-          : presentDirectoryContacts(view, context)
+          : withFlowBack(presentDirectoryContacts(view, context))
     },
     selfHelpView(view: SelfHelpView) {
       const withFirstContact = (presented: SelfHelpView): SelfHelpView => {
         const target = firstContactTarget()
-        return target
-          ? { ...presented, returnToFirstContact: { label: 'Späť na prvý kontakt pomoci', target } }
-          : presented
+        return withFlowBack(
+          target ? { ...presented, returnToFirstContact: { label: 'Späť na prvý kontakt pomoci', target } } : presented
+        )
       }
       if (view.screen === 'W22' && guide('/w22'))
         return withFirstContact(presentSelfHelp(view, guideItems('/w22'), guideBack('/w22')))
@@ -825,17 +857,24 @@ export function createWalkActions(dependencies: WalkDependencies) {
         const branch = activeStrayBranch(strayRoute, previewSession.value?.animalDetails?.juvenile === 'yes')
         if (action.id === 'resolved') {
           const target = branch.completion === 'W24' ? 'W24' : 'W39a'
-          if (target === 'W39a' && previewSession.value) previewSession.value.completionOutcome = 'resolved'
+          rememberOutcome(target, view.screen)
           return rememberScreen(target)
         }
-        if (action.id === 'unresolved') return rememberScreen(branch.failureReasons.length ? 'W25' : branch.completion)
+        if (action.id === 'unresolved') {
+          const target = branch.failureReasons.length ? 'W25' : branch.completion
+          rememberOutcome(target, view.screen)
+          return rememberScreen(target)
+        }
       }
       if (facts.situationType === 'injured' && injuredRouteFor(facts.kindKey, animalPath())) {
         if (action.id === 'resolved') {
-          if (previewSession.value) previewSession.value.completionOutcome = 'resolved'
+          rememberOutcome('W39a', view.screen)
           return rememberScreen('W39a')
         }
-        if (action.id === 'unresolved') return rememberScreen('W25')
+        if (action.id === 'unresolved') {
+          rememberOutcome('W25', view.screen)
+          return rememberScreen('W25')
+        }
       }
       if (action.id === 'alternatives')
         return routeAfter(view.flowPath ?? '/' + view.screen.toLowerCase()).then(target => {
@@ -946,18 +985,20 @@ export function createWalkActions(dependencies: WalkDependencies) {
           session.situation === 'stray'
             ? strayRouteFor(facts.kindKey, session.animalIdentification?.path ?? [])
             : undefined
-        if (
+        const followsInjured = Boolean(
           strayRoute &&
           strayFollowsInjured(strayRoute, Array.isArray(answers.symptoms) ? answers.symptoms.map(String) : [])
-        ) {
-          session.situation = 'injured'
-          facts = { ...facts, situationType: 'injured' }
-        }
-        const payload = reportSnapshot({ ...session, [scope]: answers })
+        )
+        const reporting = followsInjured ? { ...session, situation: 'injured' as const } : session
+        const payload = reportSnapshot({ ...reporting, [scope]: answers })
         const attached = await dependencies.session.attachFormSnapshot(payload)
         if (!attached.ok) {
           report(attached.error)
           return undefined
+        }
+        if (followsInjured) {
+          session.situation = 'injured'
+          facts = { ...facts, situationType: 'injured' }
         }
         const { kindKey: _previous, ...withoutKind } = facts
         facts = withPublicState(

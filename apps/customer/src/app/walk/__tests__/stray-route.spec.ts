@@ -5,8 +5,9 @@ import { catalogueAnimals } from '../../animal-catalogue'
 import { adviceFixture } from '../../pages/fixtures/advice'
 import { municipalityFixture, volunteersFixture } from '../../pages/fixtures/contacts'
 import { homeFixture } from '../../pages/fixtures/home'
-import { previewDetailsView } from '../../pages/fixtures/preview-server'
+import { previewDetailsView, previewThankYouView } from '../../pages/fixtures/preview-server'
 import { selfHelpFixture } from '../../pages/fixtures/self-help'
+import { unsuccessfulThankYouFixture } from '../../pages/fixtures/thank-you'
 import { finishPreview, previewSession } from '../../preview-flow'
 import { createWalkActions } from '../adapter'
 import { reportSnapshot } from '../report-snapshot'
@@ -99,6 +100,7 @@ it('uses the kitten instructions when the cat is a juvenile and the municipality
   )
   expect(strayRouteFor('domestic_dog')?.avoid.join('\n')).toContain('žiadne ľudské lieky')
   expect(strayRouteFor('domestic_dog')?.avoid.join('\n')).not.toContain('žádné')
+  expect(strayRouteFor('domestic_dog')?.do.join('\n')).not.toContain('Ak psovi hrozí nebezpečenstvo')
   const flow = actions()
   await flow.start(homeFixture, 'start-stray')
   await flow.location(place, 'W04')
@@ -137,6 +139,24 @@ it('opens the failure reasons when a stray animal has no self-help', async () =>
   const volunteers = flow.contactView(volunteersFixture)
   expect(volunteers.footerActions.map(action => action.label)).toEqual(['Podarilo sa pomôcť', 'Nepodarilo sa pomôcť'])
   expect(await flow.instruction(volunteers, volunteers.footerActions[1]!)).toBe('W25')
+  expect(previewThankYouView(unsuccessfulThankYouFixture).backTarget).toBe('W21')
+})
+
+it('keeps a collared stray cat on self-help and returns from there to the warning', async () => {
+  const flow = actions()
+  await flow.start(homeFixture, 'start-stray')
+  await flow.location(place, 'W04')
+  flow.identify({ kind: 'species', speciesId: 'domestic_cat', path: ['g0001'] }, 'W09')
+  expect(
+    await flow.details(
+      { symptoms: ['Zviera má obojok, známku, krúžok alebo iné označenie'], juvenile: 'no' },
+      'animalDetails',
+      'W14'
+    )
+  ).toBe('W14')
+  expect(flow.status().situationType).toBe('stray')
+  expect(await flow.acknowledgeAdvice(adviceFixture)).toBe('W22a')
+  expect(flow.selfHelpView({ ...selfHelpFixture, screen: 'W22a' }).backTarget).toBe('W14')
 })
 
 it('uses the exotic injured instructions after a hurt stray animal', async () => {

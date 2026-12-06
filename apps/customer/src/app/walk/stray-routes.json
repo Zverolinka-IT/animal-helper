@@ -531,8 +531,7 @@
       "injuredWhen": [
         "Zviera je zranené alebo pôsobí choré",
         "Zviera sa pohybuje po ceste alebo je na inom nebezpečnom mieste",
-        "Zviera je uviaznuté alebo sa nevie dostať von",
-        "Zviera má obojok, známku, krúžok alebo iné označenie"
+        "Zviera je uviaznuté alebo sa nevie dostať von"
       ],
       "warning": "W14",
       "avoid": [
@@ -682,7 +681,6 @@
         "Prudký pohyb alebo nepodopretá chrbtica môžu zhoršiť poranenie. Ležiaceho psa nepresúvajte, ak mu nehrozí ďalšie zranenie."
       ],
       "do": [
-        "Ak psovi hrozí nebezpečenstvo:",
         "Najprv chráňte seba a okolie",
         "Držte deti a zvieratá bokom.",
         "Zaistite ho iba ak je to bezpečné",

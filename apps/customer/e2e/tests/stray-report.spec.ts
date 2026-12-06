@@ -36,6 +36,8 @@ test('a stray dog keeps the description, both phone links and the return to the 
   await page.getByRole('button', { name: 'Zobraziť možnosti pomoci' }).click()
   await expect(page.getByText('žiadne ľudské lieky')).toBeVisible()
   await expect(page.getByText('žádné')).toHaveCount(0)
+  await expect(page.getByText('Ak psovi hrozí nebezpečenstvo')).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: 'Čo môžete urobiť teraz?' })).toBeVisible()
   await page.getByRole('button', { name: 'Rozumiem', exact: true }).click()
   await expect(page).toHaveURL(/\/w15$/)
   const landline = page.getByRole('link', { name: '033 558 21 01' })
@@ -70,6 +72,24 @@ test('a stray exotic snake without self-help records that help failed', async ({
   await page.getByRole('button', { name: 'Nepodarilo sa pomôcť', exact: true }).click()
   await expect(page).toHaveURL(/\/w25$/)
   await expect(page.getByText('Obec/mesto alebo zmluvný odchyt nezdvihli')).toBeVisible()
+  await page.getByRole('button', { name: 'Späť', exact: true }).click()
+  await expect(page).toHaveURL(/\/w21$/)
+  await expect(page.getByText('Ukážka dôležitého upozornenia')).toHaveCount(0)
+})
+
+test('a collared stray cat stays on self-help and back returns to the warning', async ({ page }) => {
+  await startStray(page)
+  await chooseAnimal(page, 'Domáce', 'Mačka')
+  await page
+    .getByRole('checkbox', { name: 'Zviera má obojok, známku, krúžok alebo iné označenie', exact: true })
+    .check()
+  await page.getByRole('button', { name: 'Zobraziť možnosti pomoci' }).click()
+  await expect(page.getByText('Zdravú mačku automaticky neodnášajte')).toBeVisible()
+  await page.getByRole('button', { name: 'Rozumiem', exact: true }).click()
+  await expect(page).toHaveURL(/\/w22a$/)
+  await page.getByRole('button', { name: 'Späť', exact: true }).click()
+  await expect(page).toHaveURL(/\/w14$/)
+  await expect(page.getByRole('heading', { name: 'Dolné Orešany' })).toHaveCount(0)
 })
 
 test('a hurt exotic parrot and turtle follow their own injured contacts', async ({ page }) => {
