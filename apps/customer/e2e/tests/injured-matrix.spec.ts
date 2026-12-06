@@ -83,6 +83,7 @@ test('a cat in Trnava sees that district’s clinics and today’s hours', async
   await expect(page).toHaveURL(/\/w15$/)
   await expect(page.getByRole('heading', { name: 'Dolné Orešany' })).toBeVisible()
   await expect(page.getByRole('link', { name: '033 558 21 01' })).toHaveAttribute('href', 'tel:0335582101')
+  await expect(page.getByRole('link', { name: '0910 571 826' })).toHaveAttribute('href', 'tel:0910571826')
   await page.getByRole('button', { name: 'Iné možnosti pomoci', exact: true }).click()
   await expect(page).toHaveURL(/\/w18$/)
   await expect(page.getByRole('heading', { name: 'Pozor, nebude to bezplatné' })).toBeVisible()

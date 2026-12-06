@@ -242,6 +242,7 @@ export const formSnapshotV1Schema = withinBudget(
         isJuvenile: ternarySchema.optional(),
         behaviour: z.array(strayBehaviourSchema).max(5).optional(),
         collar: ternarySchema.optional(),
+        note: z.string().trim().min(1).max(2000).optional(),
       }),
       outcome: reportOutcomeSchema.optional(),
       whoHelped: z
@@ -286,13 +287,14 @@ export const formSnapshotV1Schema = withinBudget(
       }
       if (
         snapshot.whoHelped &&
-        (snapshot.situationType !== "injured" ||
+        (!["injured", "stray"].includes(snapshot.situationType) ||
           snapshot.outcome?.status !== "resolved")
       ) {
         context.addIssue({
           code: "custom",
           path: ["whoHelped"],
-          message: "who helped is recorded only for a resolved injured report",
+          message:
+            "who helped is recorded only for a resolved injured or stray report",
         });
       }
       const identified =

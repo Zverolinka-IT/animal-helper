@@ -73,12 +73,21 @@ export function previewDetailsView() {
           required: false,
           options: injuredSymptomOptions(stray.symptoms)
         },
+        {
+          id: 'description',
+          label: stray.otherPrompt,
+          hideLabel: true,
+          kind: 'text' as const,
+          placeholder: stray.otherPrompt,
+          required: false,
+          options: []
+        },
         ...(stray.askJuvenile && juvenile ? [juvenile] : [])
       ]
     }
   }
   if (previewSession.value?.situation !== 'injured') return base
-  const route = injuredRouteFor(species)
+  const route = injuredRouteFor(species, identification?.path ?? [])
   if (!route) return base
   return {
     ...base,
@@ -140,8 +149,11 @@ export function previewThankYouView(view: ThankYouView) {
   const stray =
     session?.situation === 'stray' ? strayRouteFor(species, session.animalIdentification?.path ?? []) : undefined
   const strayBranch = stray && activeStrayBranch(stray, session?.animalDetails?.juvenile === 'yes')
+  const animalPath = session?.animalIdentification?.kind === 'species' ? (session.animalIdentification.path ?? []) : []
   if (view.screen === 'W39a' && view.reasons) {
-    const helped = strayBranch?.helped.length ? strayBranch.helped : (injuredRouteFor(species)?.helped ?? [])
+    const helped = strayBranch?.helped.length
+      ? strayBranch.helped
+      : (injuredRouteFor(species, animalPath)?.helped ?? [])
     if (helped.length) {
       view = {
         ...view,
@@ -183,13 +195,13 @@ export function previewThankYouView(view: ThankYouView) {
     ...(view.screen === 'W25' &&
     view.reasons &&
     (strayBranch?.failureReasons.length ||
-      (session?.situation === 'injured' && injuredRouteFor(species)?.failureReasons.length))
+      (session?.situation === 'injured' && injuredRouteFor(species, animalPath)?.failureReasons.length))
       ? {
           reasons: {
             ...view.reasons,
             options: (strayBranch?.failureReasons.length
               ? strayBranch.failureReasons
-              : (injuredRouteFor(species)?.failureReasons ?? [])
+              : (injuredRouteFor(species, animalPath)?.failureReasons ?? [])
             ).map(label =>
               label === 'Iné'
                 ? {

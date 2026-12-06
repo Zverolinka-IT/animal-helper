@@ -59,6 +59,25 @@ it('pairs each warning heading with the explanation underneath it', () => {
   })
 })
 
+it('keeps the exotic turtle separate from the domestic one and gives the parrot its own injured route', () => {
+  expect(injuredRouteFor('a0004')?.first).toBe('W15')
+  expect(injuredRouteFor('a0004')?.askJuvenile).toBe(false)
+  expect(injuredRouteFor('a0004', ['g0020'])?.first).toBe('W15a')
+  expect(injuredRouteFor('a0004', ['g0020'])?.police).toBe('W15f')
+  expect(injuredRouteFor('a0004', ['g0020'])?.askJuvenile).toBe(true)
+  expect(injuredRouteFor('a0004', ['g0020'])?.do.join(' ')).toContain('Podoprite ju oboma rukami')
+  expect(nextInjuredScreen('exotic_parrot', 'W09', none, ['g0020'])).toBe('W14')
+  expect(nextInjuredScreen('exotic_parrot', 'W14', none, ['g0020'])).toBe('W15a')
+  expect(injuredRouteFor('exotic_parrot')?.avoid.join(' ')).toContain('Nekŕmte a nedávajte vodu do zobáka')
+  expect(injuredScreens(injuredRouteFor('exotic_parrot', ['g0020'])!, none)).toEqual([
+    'W14',
+    'W15a',
+    'W18',
+    'W21',
+    'W22a'
+  ])
+})
+
 it('sends hunted species to the hunting chamber and keeps volunteers when self-help is absent', () => {
   expect(nextInjuredScreen('a0036', 'W14', none)).toBe('W15c')
   expect(nextInjuredScreen('a0036', 'W15c', none)).toBe('W21')

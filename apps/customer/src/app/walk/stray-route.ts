@@ -68,5 +68,8 @@ export function nextStrayScreen(
   if (current === 'W09') return screens[0]
   const index = screens.indexOf(current)
   if (index === -1) return undefined
-  return screens[index + 1] ?? activeStrayBranch(route, options.juvenile).completion
+  const next = screens[index + 1]
+  if (next) return next
+  const branch = activeStrayBranch(route, options.juvenile)
+  return branch.failureReasons.length ? 'W25' : branch.completion
 }

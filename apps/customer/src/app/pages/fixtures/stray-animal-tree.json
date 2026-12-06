@@ -113,11 +113,6 @@
         },
         {
           "kind": "animal",
-          "id": "farm_bees",
-          "label": "Včely"
-        },
-        {
-          "kind": "animal",
           "id": "farm_pigeon",
           "label": "Holub domáci"
         },

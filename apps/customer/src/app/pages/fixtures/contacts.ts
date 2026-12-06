@@ -12,6 +12,7 @@ export type ContactBlock =
       address?: string
       availability?: { label: string; tone: 'open' | 'closing' | 'closed' | 'unknown' }
       phone?: ContactLink
+      phones?: ContactLink[]
       navigation?: ContactLink
       website?: ContactLink
       note?: string

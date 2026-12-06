@@ -10128,5 +10128,133 @@
       "Manipulácia nebola bezpečná",
       "Iné"
     ]
+  },
+  "exotic_parrot": {
+    "warning": "W14",
+    "avoid": [
+      "Nekŕmte a nedávajte vodu do zobáka",
+      "Hrozí vdýchnutie potravy a zadusenie.",
+      "Nestláčajte hrudník",
+      "Vták musí voľne dýchať.",
+      "Nechytajte ho za krídla ani chvost."
+    ],
+    "do": [
+      "Uzavrite priestor",
+      "Vo vnútri zatvorte okná a dvere a odveďte ostatné zvieratá.",
+      "Nalákajte ho do klietky alebo prepravky",
+      "Ak sedí nízko a presun je nevyhnutný, jemne ho prikryte látkou, pridržte krídla pri tele a vložte do vetranej prepravky."
+    ],
+    "askConscious": true,
+    "askJuvenile": true,
+    "collision": true,
+    "first": "W15a",
+    "police": "W15f",
+    "second": "W18",
+    "volunteers": true,
+    "selfHelp": "W22a",
+    "helped": [
+      "Obec / mesto alebo osoba schválená na odchyt",
+      "Veterinár pre exotické zvieratá",
+      "Dobrovoľník Zverolinky",
+      "112 / polícia pri nebezpečnom zvierati",
+      "Iná odborná osoba"
+    ],
+    "help": [
+      "AKO ODCHYTIŤ",
+      "Ak je to možné, nalákajte papagája do klietky alebo prepravky na vhodnú potravu, napríklad proso. Ak sedí na zemi či nízkom konári a hrozí mu nebezpečenstvo, jemne ho prikryte ľahkou látkou a opatrne premiestnite. Chráňte si ruky pred zobákom, nestláčajte hrudník a nechytajte krídla ani chvost.",
+      "AK JE VO VNÚTRI",
+      "Zatvorte okná a dvere, presuňte iné zvieratá a stlmte svetlo. Nenaháňajte ho. Skúste ho pokojne nalákať do klietky alebo prepravky.",
+      "PRENOS A UMIESTNENIE",
+      "Použite bezpečne uzavretú prepravku, prípadne pevnú krabicu s vetracími otvormi. Umiestnite ho do tichej teplej miestnosti bez prievanu, mimo detí a zvierat. Nevystavujte ho priamemu slnku a v aute ho nenechávajte voľne.",
+      "ZABEZPEČTE ODBORNÚ POMOC",
+      "Po dočasnom zabezpečení zvieraťa je potrebné opätovne volať na poskytnuté kontakty. Ku kontaktom sa vrátite pomocou voľby “späť na prvý kontakt pomoci”, ktorá je v hornej časti obrazovky."
+    ],
+    "gameWarning": [],
+    "gameSpecies": [],
+    "symptoms": [
+      "Došlo k zrážke s autom",
+      "Podozrenie na týranie alebo úmyselné zranenie",
+      "Krváca alebo má viditeľnú ranu",
+      "Má ovisnuté krídlo, kríva alebo sa nevie postaviť",
+      "Narazilo do skla",
+      "Napadla ho mačka alebo iné zviera",
+      "Je zamotané do šnúry, vlasca alebo siete",
+      "Neviem",
+      "Iné"
+    ],
+    "failureReasons": [
+      "Obec/mesto alebo zmluvný odchyt nezdvihli",
+      "Obec/mesto alebo zmluvný odchyt odmietli pomôcť",
+      "Veterinár pre exotické zvieratá nebol dostupný alebo zviera neprijal",
+      "Dobrovoľníci so skúsenosťou s druhom neboli k dispozícii",
+      "Druh sa nepodarilo bezpečne určiť",
+      "Zviera sa premiestnilo alebo utieklo",
+      "Manipulácia nebola bezpečná",
+      "Zviera na mieste uhynulo",
+      "Iné"
+    ]
+  },
+  "g0020:a0004": {
+    "warning": "W14",
+    "avoid": [
+      "Pozor na hlavu a pazúry",
+      "Pri nevyhnutnom presune držte korytnačku za boky panciera.",
+      "Nezasahujte do poraneného panciera",
+      "Prasklinu ani ranu neopravujte svojpomocne. Kontaktujte odborníkov."
+    ],
+    "do": [
+      "Presuňte ju len ak je to bezpečné",
+      "Podoprite ju oboma rukami za boky panciera.",
+      "Zabezpečte vetranú prepravku",
+      "Použite pevnú krabicu alebo plastový box."
+    ],
+    "askConscious": true,
+    "askJuvenile": true,
+    "collision": true,
+    "first": "W15a",
+    "police": "W15f",
+    "second": "W18",
+    "volunteers": true,
+    "selfHelp": "W22a",
+    "helped": [
+      "Obec / mesto alebo osoba schválená na odchyt",
+      "Veterinár pre exotické zvieratá",
+      "Dobrovoľník Zverolinky",
+      "112 / polícia pri nebezpečnom zvierati",
+      "Iná odborná osoba"
+    ],
+    "help": [
+      "AKÝ DRUH STE NAŠLI?",
+      "Korytnačku písmenkovú, maľovanú ani neznámy exotický druh nevypúšťajte do prírody.",
+      "AKO PRENIESŤ",
+      "Chyťte oboma rukami za boky panciera mimo dosahu hlavy. Použite pevnú vetranú prepravku alebo krabicu so zaisteným vekom.",
+      "DOČASNÉ UMIESTNENIE",
+      "Držte ju v tichu, mimo prievanu a priameho slnka. Položte na mierne navlhčený uterák. Pri prasknutom pancieri alebo krvácaní použite čistú suchú podložku a do rán nezasahujte. O teplote a ďalšej starostlivosti sa poraďte s odborníkom.",
+      "ZABEZPEČTE ODBORNÚ POMOC",
+      "Po dočasnom zabezpečení zvieraťa je potrebné opätovne volať na poskytnuté kontakty. Ku kontaktom sa vrátite pomocou voľby “späť na prvý kontakt pomoci”, ktorá je v hornej časti obrazovky."
+    ],
+    "gameWarning": [],
+    "gameSpecies": [],
+    "symptoms": [
+      "Došlo k zrážke s autom",
+      "Podozrenie na týranie alebo úmyselné zranenie",
+      "Krváca alebo má viditeľnú ranu",
+      "Má prasknutý alebo rozbitý pancier",
+      "Má poranenú nohu alebo sa nevie pohybovať",
+      "Má v tele háčik alebo je zamotané do vlasca",
+      "Neviem",
+      "Iné"
+    ],
+    "failureReasons": [
+      "Obec/mesto alebo zmluvný odchyt nezdvihli",
+      "Obec/mesto alebo zmluvný odchyt odmietli pomôcť",
+      "Veterinár pre exotické zvieratá nebol dostupný alebo zviera neprijal",
+      "Dobrovoľníci so skúsenosťou s druhom neboli k dispozícii",
+      "Druh sa nepodarilo bezpečne určiť",
+      "Zviera sa premiestnilo alebo utieklo",
+      "Manipulácia nebola bezpečná",
+      "Zviera na mieste uhynulo",
+      "Iné"
+    ]
   }
 }

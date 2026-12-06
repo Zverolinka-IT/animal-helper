@@ -75,6 +75,12 @@ async function act(action: InstructionAction) {
   header(class="px-5 pt-5 pb-3")
     h1(class="mb-1 text-heading-1") {{ view.copy.title }}
     p(class="whitespace-pre-line") {{ view.copy.description }}
+    button(
+      v-if="view.returnToFirstContact",
+      type="button",
+      class="mt-3 text-left text-button text-accent underline",
+      @click="router.push(flowRoute(view.returnToFirstContact.target))"
+    ) {{ view.returnToFirstContact.label }}
   .customer-contacts__blocks(class="flex flex-col gap-4 p-4")
     template(
       v-for="block in blocks",
@@ -119,8 +125,17 @@ async function act(action: InstructionAction) {
           rel="noopener noreferrer",
           class="mx-5 mb-4 inline-flex min-h-11 items-center text-button text-primary underline"
         ) {{ block.website.label }}
+        template(v-if="block.phones?.length")
+          a(
+            v-for="(phone, index) in block.phones",
+            :key="block.id + '-' + index",
+            :href="safeContactHref(phone.href, 'phone')",
+            class="flex min-h-11 items-center gap-1 border-t border-line px-5 py-4 text-button text-primary"
+          )
+            base-icon(name="phone")
+            span {{ phone.label }}
         div(
-          v-if="block.phone || block.navigation",
+          v-else-if="block.phone || block.navigation",
           class="flex items-center justify-between gap-2 border-t border-line px-5 pt-4 pb-5"
         )
           component(

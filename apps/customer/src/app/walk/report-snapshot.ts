@@ -54,7 +54,8 @@ export function reportSnapshot(session: Session, closure?: FormSnapshotV1['closu
           : undefined,
       ...(injury ? { conscious: ternary(answers.conscious) } : {}),
       ...((injury || stray || behaviour) && ternary(answers.juvenile) ? { isJuvenile: ternary(answers.juvenile) } : {}),
-      ...(behaviour ? { behaviour, collar: ternary(answers.collar) } : {})
+      ...(behaviour ? { behaviour, collar: ternary(answers.collar) } : {}),
+      ...((injury || stray) && text(answers.description) ? { note: text(answers.description) } : {})
     },
     ...(session.situation === 'dead'
       ? {

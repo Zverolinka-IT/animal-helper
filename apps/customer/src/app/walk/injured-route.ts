@@ -25,8 +25,10 @@ const table = routes as Record<string, RouteRecord>
 
 export type InjuredRoute = RouteRecord
 
-export function injuredRouteFor(kindKey: string | undefined): InjuredRoute | undefined {
+export function injuredRouteFor(kindKey: string | undefined, path: readonly string[] = []): InjuredRoute | undefined {
   if (!kindKey) return undefined
+  const group = path[0]
+  if (group && table[`${group}:${kindKey}`]) return table[`${group}:${kindKey}`]
   return table[kindKey]
 }
 
@@ -118,9 +120,10 @@ export function injuredHelpSections(lines: string[]): { title: string; paragraph
 export function nextInjuredScreen(
   kindKey: string | undefined,
   current: string,
-  options: { collision: boolean; municipalPolice: boolean }
+  options: { collision: boolean; municipalPolice: boolean },
+  path: readonly string[] = []
 ): string | undefined {
-  const route = injuredRouteFor(kindKey)
+  const route = injuredRouteFor(kindKey, path)
   if (!route) return undefined
   const screens = injuredScreens(route, options)
   if (!screens.length) return undefined

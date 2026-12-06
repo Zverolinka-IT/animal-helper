@@ -66,7 +66,7 @@ describe("injured/stray form snapshot v1", () => {
         parseFormSnapshot({ ...syntheticFormSnapshot, outcome }).success,
       ).toBe(false);
   });
-  it("stores who helped only on a resolved injured report", () => {
+  it("stores who helped on a resolved injured or stray report", () => {
     expect(
       parseFormSnapshot({
         ...syntheticFormSnapshot,
@@ -81,6 +81,22 @@ describe("injured/stray form snapshot v1", () => {
         whoHelped: { choice: "Iné", detail: "Sused" },
       }).success,
     ).toBe(true);
+    expect(
+      parseFormSnapshot({
+        ...syntheticFormSnapshot,
+        situationType: "stray",
+        outcome: { status: "resolved", reasons: [] },
+        whoHelped: { choice: "Obec / mesto alebo osoba schválená na odchyt" },
+      }).success,
+    ).toBe(true);
+    expect(
+      parseFormSnapshot({
+        ...syntheticFormSnapshot,
+        situationType: "cruelty",
+        outcome: { status: "resolved", reasons: [] },
+        whoHelped: { choice: "Veterinár / klinika" },
+      }).success,
+    ).toBe(false);
     expect(
       parseFormSnapshot({
         ...syntheticFormSnapshot,

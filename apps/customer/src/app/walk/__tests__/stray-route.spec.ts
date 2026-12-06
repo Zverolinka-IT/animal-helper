@@ -3,10 +3,13 @@ import { bundledPublicGuidance } from '@animal-helper/guidance'
 import { afterEach, expect, it } from 'vitest'
 import { catalogueAnimals } from '../../animal-catalogue'
 import { adviceFixture } from '../../pages/fixtures/advice'
+import { municipalityFixture, volunteersFixture } from '../../pages/fixtures/contacts'
 import { homeFixture } from '../../pages/fixtures/home'
 import { previewDetailsView } from '../../pages/fixtures/preview-server'
-import { finishPreview } from '../../preview-flow'
+import { selfHelpFixture } from '../../pages/fixtures/self-help'
+import { finishPreview, previewSession } from '../../preview-flow'
 import { createWalkActions } from '../adapter'
+import { reportSnapshot } from '../report-snapshot'
 import { nextStrayScreen, strayRouteFor } from '../stray-route'
 
 afterEach(() => finishPreview())
@@ -45,7 +48,7 @@ it('offers only the domestic, farm and exotic animals from the stray list', asyn
   ])
   const animals = catalogueAnimals(strayAnimalTree)
   expect(animals.some(animal => animal.label === 'Mačka')).toBe(true)
-  expect(animals.some(animal => animal.label === 'Včely')).toBe(true)
+  expect(animals.some(animal => animal.label === 'Včely')).toBe(false)
   expect(animals.some(animal => animal.label === 'Daniel škvrnitý')).toBe(false)
   expect(animals.find(animal => animal.label === 'Kačica domáca' || animal.label === 'Kačka kačka domáca')?.label).toBe(
     'Kačica domáca'
@@ -57,7 +60,11 @@ it('keeps a healthy stray cat on self-help and sends a hurt cat into the injured
   await flow.start(homeFixture, 'start-stray')
   await flow.location(place, 'W04')
   flow.identify({ kind: 'species', speciesId: 'domestic_cat', path: ['g0001'] }, 'W09')
-  expect(previewDetailsView().questions.map(question => question.id)).toEqual(['symptoms', 'juvenile'])
+  expect(previewDetailsView().questions.map(question => question.id)).toEqual(['symptoms', 'description', 'juvenile'])
+  const description = previewDetailsView().questions.find(question => question.id === 'description')
+  expect(description && 'placeholder' in description ? description.placeholder : undefined).toBe(
+    'Stručne opíšte okolnosti nálezu a stav zvieraťa.'
+  )
   expect(previewDetailsView().questions[0]?.options.map(option => option.label)).toContain(
     'Zviera je zranené alebo pôsobí choré'
   )
@@ -87,6 +94,11 @@ it('uses the kitten instructions when the cat is a juvenile and the municipality
   expect(nextStrayScreen('domestic_dog', ['g0001'], 'W14', { juvenile: false, municipalPolice: false })).toBe('W15')
   expect(nextStrayScreen('domestic_dog', ['g0001'], 'W15', { juvenile: false, municipalPolice: false })).toBe('W21')
   expect(nextStrayScreen('domestic_dog', ['g0001'], 'W21', { juvenile: false, municipalPolice: false })).toBe('W22a')
+  expect(nextStrayScreen('exotic_exotic_snake', ['g0020'], 'W21', { juvenile: false, municipalPolice: false })).toBe(
+    'W25'
+  )
+  expect(strayRouteFor('domestic_dog')?.avoid.join('\n')).toContain('žiadne ľudské lieky')
+  expect(strayRouteFor('domestic_dog')?.avoid.join('\n')).not.toContain('žádné')
   const flow = actions()
   await flow.start(homeFixture, 'start-stray')
   await flow.location(place, 'W04')
@@ -94,4 +106,58 @@ it('uses the kitten instructions when the cat is a juvenile and the municipality
   expect(await flow.details({ symptoms: [], juvenile: 'yes' }, 'animalDetails', 'W14')).toBe('W14')
   expect(JSON.stringify(flow.adviceView(adviceFixture).blocks)).toContain('mačiatko')
   expect(flow.status().situationType).toBe('stray')
+})
+
+it('keeps the stray description, both municipality phones and the way back to the first contact', async () => {
+  const flow = actions()
+  await flow.start(homeFixture, 'start-stray')
+  await flow.location(place, 'W04')
+  flow.identify({ kind: 'species', speciesId: 'domestic_dog', path: ['g0001'] }, 'W09')
+  expect(await flow.details({ symptoms: [], description: 'Ležal pri plote.' }, 'animalDetails', 'W14')).toBe('W14')
+  expect(reportSnapshot(previewSession.value!).condition.note).toBe('Ležal pri plote.')
+  expect(await flow.acknowledgeAdvice(adviceFixture)).toBe('W15')
+  const contacts = flow.contactView(municipalityFixture)
+  expect(
+    contacts.blocks.flatMap(block =>
+      block.kind === 'contact' && block.phones ? block.phones.map(phone => phone.label) : []
+    )
+  ).toEqual(['033 558 21 01', '0910 571 826'])
+  expect(flow.selfHelpView({ ...selfHelpFixture, screen: 'W22a' }).returnToFirstContact).toEqual({
+    label: 'Späť na prvý kontakt pomoci',
+    target: 'W15'
+  })
+})
+
+it('opens the failure reasons when a stray animal has no self-help', async () => {
+  const flow = actions()
+  await flow.start(homeFixture, 'start-stray')
+  await flow.location(place, 'W04')
+  flow.identify({ kind: 'species', speciesId: 'exotic_exotic_snake', path: ['g0020'] }, 'W09')
+  expect(await flow.details({ symptoms: [] }, 'animalDetails', 'W14')).toBe('W14')
+  const volunteers = flow.contactView(volunteersFixture)
+  expect(volunteers.footerActions.map(action => action.label)).toEqual(['Podarilo sa pomôcť', 'Nepodarilo sa pomôcť'])
+  expect(await flow.instruction(volunteers, volunteers.footerActions[1]!)).toBe('W25')
+})
+
+it('uses the exotic injured instructions after a hurt stray animal', async () => {
+  const parrot = actions()
+  await parrot.start(homeFixture, 'start-stray')
+  await parrot.location(place, 'W04')
+  parrot.identify({ kind: 'species', speciesId: 'exotic_parrot', path: ['g0020'] }, 'W09')
+  expect(await parrot.details({ symptoms: ['Zviera je zranené alebo pôsobí choré'] }, 'animalDetails', 'W14')).toBe(
+    'W14'
+  )
+  expect(parrot.status().situationType).toBe('injured')
+  expect(JSON.stringify(parrot.adviceView(adviceFixture).blocks)).toContain('Nekŕmte a nedávajte vodu do zobáka')
+  expect(await parrot.acknowledgeAdvice(adviceFixture)).toBe('W15a')
+
+  const turtle = actions()
+  await turtle.start(homeFixture, 'start-stray')
+  await turtle.location(place, 'W04')
+  turtle.identify({ kind: 'species', speciesId: 'a0004', path: ['g0020'] }, 'W09')
+  expect(await turtle.details({ symptoms: ['Zviera je zranené alebo pôsobí choré'] }, 'animalDetails', 'W14')).toBe(
+    'W14'
+  )
+  expect(JSON.stringify(turtle.adviceView(adviceFixture).blocks)).toContain('Pri nevyhnutnom presune')
+  expect(await turtle.acknowledgeAdvice(adviceFixture)).toBe('W15a')
 })

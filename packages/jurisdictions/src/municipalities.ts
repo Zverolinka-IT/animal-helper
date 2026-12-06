@@ -9,7 +9,7 @@ export type MunicipalityOffice = {
   name: string;
   district?: SlovakDistrict;
   phone: string;
-  note: string;
+  phones: readonly string[];
   police: boolean;
 };
 
@@ -116,7 +116,7 @@ export const municipalityOfficeFor = (
   return {
     name: office.name,
     phone: phones[0] ?? "",
-    note: phones.slice(1).join("\n"),
+    phones,
     police: office.police,
     ...(district ? { district } : {}),
   };

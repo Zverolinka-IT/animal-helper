@@ -51,13 +51,15 @@ function authorityBlocks(service: AuthorityService, district: string | undefined
 }
 
 function municipalityCard(office: MunicipalityOffice): ContactBlock {
-  const phone = phoneHref(office.phone)
+  const phones = office.phones.flatMap(label => {
+    const href = phoneHref(label)
+    return href ? [{ label, href }] : []
+  })
   return {
     id: `municipality-${office.district ?? 'mesto'}-${office.name}`,
     kind: 'contact',
     title: office.name,
-    ...(phone ? { phone: { label: office.phone, href: phone } } : {}),
-    ...(office.note ? { note: office.note } : {})
+    ...(phones[0] ? { phone: phones[0], phones } : {})
   }
 }
 

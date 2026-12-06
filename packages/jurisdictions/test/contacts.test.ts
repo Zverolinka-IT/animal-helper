@@ -240,7 +240,7 @@ describe("municipality offices", () => {
       name: "Dolné Orešany",
       district: "Trnava",
       phone: "033 558 21 01",
-      note: "0910 571 826",
+      phones: ["033 558 21 01", "0910 571 826"],
       police: false,
     });
     expect(municipalityOfficeFor("Banská Bystrica")).toMatchObject({

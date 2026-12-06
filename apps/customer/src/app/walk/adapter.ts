@@ -374,6 +374,10 @@ export function createWalkActions(dependencies: WalkDependencies) {
     return target
   }
 
+  function animalPath() {
+    return previewSession.value?.animalIdentification?.path ?? []
+  }
+
   function injuredOptions() {
     const symptoms = previewSession.value?.animalDetails?.symptoms
     const office = municipalityOfficeFor(previewSession.value?.location?.label)
@@ -381,6 +385,23 @@ export function createWalkActions(dependencies: WalkDependencies) {
       collision: Array.isArray(symptoms) && symptoms.includes('collision'),
       municipalPolice: office?.police === true
     }
+  }
+
+  function firstContactTarget() {
+    const police = injuredOptions().municipalPolice
+    if (facts.situationType === 'stray') {
+      const route = strayRouteFor(facts.kindKey, animalPath())
+      if (!route) return undefined
+      const branch = activeStrayBranch(route, previewSession.value?.animalDetails?.juvenile === 'yes')
+      if (!branch.first) return undefined
+      return police && branch.police ? branch.police : branch.first
+    }
+    if (facts.situationType === 'injured') {
+      const route = injuredRouteFor(facts.kindKey, animalPath())
+      if (!route?.first) return undefined
+      return police && route.police ? route.police : route.first
+    }
+    return undefined
   }
 
   async function routeAfter(completedPath: string) {
@@ -396,7 +417,7 @@ export function createWalkActions(dependencies: WalkDependencies) {
     }
     if (facts.situationType === 'injured' && !profileContext()) {
       const current = presentationRoute(completedPath)
-      const next = nextInjuredScreen(facts.kindKey, current ?? '', injuredOptions())
+      const next = nextInjuredScreen(facts.kindKey, current ?? '', injuredOptions(), animalPath())
       if (next) return next
     }
     if (profileContext()) {
@@ -588,7 +609,7 @@ export function createWalkActions(dependencies: WalkDependencies) {
               : [])
           ]
         }
-      const route = facts.situationType === 'injured' ? injuredRouteFor(facts.kindKey) : undefined
+      const route = facts.situationType === 'injured' ? injuredRouteFor(facts.kindKey, animalPath()) : undefined
       // The species matrix is the warning copy for an injured report. Published
       // guidance still supplies contacts, but not a replacement for this text.
       if (route && view.screen === route.warning && (route.avoid.length || route.do.length))
@@ -662,8 +683,23 @@ export function createWalkActions(dependencies: WalkDependencies) {
       if (
         (facts.situationType === 'injured' || facts.situationType === 'stray') &&
         (view.screen === 'W21' || view.screen === 'W43a' || view.screen === 'W43b')
-      )
-        return presentInjuredVolunteers(view, context)
+      ) {
+        const presented = presentInjuredVolunteers(view, context)
+        const stray = facts.situationType === 'stray' ? strayRouteFor(facts.kindKey, animalPath()) : undefined
+        const branch = stray && activeStrayBranch(stray, previewSession.value?.animalDetails?.juvenile === 'yes')
+        if (view.screen === 'W21' && branch && !branch.selfHelp && branch.failureReasons.length) {
+          const failed: InstructionsView = {
+            ...presented,
+            allowedActions: ['back', 'resolved', 'unresolved'],
+            footerActions: [
+              { id: 'resolved', label: 'Podarilo sa pomôcť', appearance: 'primary', target: 'W39a' },
+              { id: 'unresolved', label: 'Nepodarilo sa pomôcť', appearance: 'secondary', target: 'W25' }
+            ]
+          }
+          return failed
+        }
+        return presented
+      }
       if (view.screen === 'W18' && facts.situationType === 'injured') {
         const published = selectContacts(
           context.directory,
@@ -709,7 +745,14 @@ export function createWalkActions(dependencies: WalkDependencies) {
           : presentDirectoryContacts(view, context)
     },
     selfHelpView(view: SelfHelpView) {
-      if (view.screen === 'W22' && guide('/w22')) return presentSelfHelp(view, guideItems('/w22'), guideBack('/w22'))
+      const withFirstContact = (presented: SelfHelpView): SelfHelpView => {
+        const target = firstContactTarget()
+        return target
+          ? { ...presented, returnToFirstContact: { label: 'Späť na prvý kontakt pomoci', target } }
+          : presented
+      }
+      if (view.screen === 'W22' && guide('/w22'))
+        return withFirstContact(presentSelfHelp(view, guideItems('/w22'), guideBack('/w22')))
       const strayRoute =
         persisted() && facts.situationType === 'stray'
           ? strayRouteFor(facts.kindKey, previewSession.value?.animalIdentification?.path ?? [])
@@ -717,7 +760,7 @@ export function createWalkActions(dependencies: WalkDependencies) {
       const strayHelp =
         strayRoute && activeStrayBranch(strayRoute, previewSession.value?.animalDetails?.juvenile === 'yes')
       if (strayHelp?.help.length && strayHelp.selfHelp === view.screen) {
-        return {
+        return withFirstContact({
           ...view,
           copy: { ...view.copy, preview: '' },
           blocks: injuredHelpSections(strayHelp.help).map((section, index) => ({
@@ -726,10 +769,11 @@ export function createWalkActions(dependencies: WalkDependencies) {
             title: section.title,
             paragraphs: section.paragraphs.map(text => [{ text }])
           }))
-        }
+        })
       }
-      const route = persisted() && facts.situationType === 'injured' ? injuredRouteFor(facts.kindKey) : undefined
-      if (!route?.help?.length || route.selfHelp !== view.screen) return view
+      const route =
+        persisted() && facts.situationType === 'injured' ? injuredRouteFor(facts.kindKey, animalPath()) : undefined
+      if (!route?.help?.length || route.selfHelp !== view.screen) return withFirstContact(view)
       const blocks: SelfHelpBlock[] = injuredHelpSections(route.help).map((section, index) => ({
         id: `help-${index}`,
         kind: 'section',
@@ -759,7 +803,7 @@ export function createWalkActions(dependencies: WalkDependencies) {
           })
         })
       }
-      return { ...view, copy: { ...view.copy, preview: '' }, blocks }
+      return withFirstContact({ ...view, copy: { ...view.copy, preview: '' }, blocks })
     },
     advicePanel(panel: (AdvicePanel & { triggerLabel?: string }) | undefined) {
       if (!panel || !persisted() || !activeGuidance) return panel
@@ -786,7 +830,7 @@ export function createWalkActions(dependencies: WalkDependencies) {
         }
         if (action.id === 'unresolved') return rememberScreen(branch.failureReasons.length ? 'W25' : branch.completion)
       }
-      if (facts.situationType === 'injured' && injuredRouteFor(facts.kindKey)) {
+      if (facts.situationType === 'injured' && injuredRouteFor(facts.kindKey, animalPath())) {
         if (action.id === 'resolved') {
           if (previewSession.value) previewSession.value.completionOutcome = 'resolved'
           return rememberScreen('W39a')

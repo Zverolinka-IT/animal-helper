@@ -36,6 +36,7 @@ export type InstructionsView = {
   layout: { showMenu: boolean }
   advice?: AdvicePanel & { triggerLabel: string }
   backTarget: string
+  returnToFirstContact?: { label: string; target: string }
   allowedActions: ('back' | InstructionAction['id'])[]
   footerActions: InstructionAction[]
   copy: { back: string; title: string; description: string; preview: string; unavailable: string }
