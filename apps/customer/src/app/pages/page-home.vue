@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { nextTick, ref, useId } from 'vue'
+import { ref, useId } from 'vue'
 import type { HomeView } from './home-view'
 
 const props = defineProps<{ view: HomeView }>()
@@ -8,12 +8,12 @@ const notice = ref('')
 const sectionId = useId()
 const expandedSections = ref<Record<string, boolean>>({})
 const gradients = ['bg-primary-gradient', 'bg-primary-gradient-1', 'bg-primary-gradient-2', 'bg-primary-gradient-3']
-async function requestAction(id: string) {
+function requestAction(id: string) {
   if (!props.view.allowedActions.includes(id)) return
   emit('action', id)
-  notice.value = ''
-  await nextTick()
-  if (!['draft-complete', 'draft-resume'].includes(id)) notice.value = props.view.props.actionNotice
+  // Starting or resuming a report leaves this screen. The preview notice is only
+  // for actions that stay here, such as an unfinished legal link.
+  notice.value = /^(start-|draft-)/.test(id) ? '' : props.view.props.actionNotice
 }
 </script>
 

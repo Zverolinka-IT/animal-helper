@@ -33,7 +33,7 @@ describe('fixture-driven homepage', () => {
     expect(choices[1]!.attributes('disabled')).toBeDefined()
     await choices[0]!.trigger('click')
     expect(wrapper.emitted('action')).toEqual([['start-injured']])
-    expect(wrapper.get('[role="status"]').text()).toBe(view.props.actionNotice)
+    expect(wrapper.get('[role="status"]').text()).toBe('')
     await choices[1]!.trigger('click')
     expect(wrapper.emitted('action')).toHaveLength(1)
   })
