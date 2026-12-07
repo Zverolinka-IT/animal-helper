@@ -13,6 +13,10 @@ import { serveFetch } from "./fetch-handler.js";
 import { bodyLimit } from "./body-limit.js";
 import { createPostgresGateway } from "./gateway.js";
 import { createApiHandler } from "./handler.js";
+import {
+  createPublicStatsAccess,
+  loadPublicStatsConfig,
+} from "./public-stats.js";
 
 type Serve = (request: Request) => Promise<Response>;
 
@@ -46,12 +50,16 @@ const createRuntime = (): Serve => {
     prepare: false,
   });
   const admin = loadAdminConfig(process.env);
+  const publicStats = loadPublicStatsConfig(process.env);
   const handle = createApiHandler({
     gateway: createPostgresGateway(sql),
     pepper: parseCapabilityPepper(env.capabilityPepper),
     sql,
     ...(env.corsOrigin === undefined ? {} : { corsOrigin: env.corsOrigin }),
     ...(admin === undefined ? {} : { admin: { sql, config: admin } }),
+    ...(publicStats === undefined
+      ? {}
+      : { publicStats: createPublicStatsAccess(sql, publicStats) }),
   });
 
   return (request) => serveFetch(handle, request);

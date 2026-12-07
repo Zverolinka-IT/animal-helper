@@ -72,6 +72,12 @@ export {
   projectCase,
   type StoredPublicStatus,
 } from "./projections.js";
+export {
+  admitPublicStatsRequest,
+  countSubmittedCases,
+  countsFromGroups,
+  type SubmittedCaseCounts,
+} from "./public-stats.js";
 export { rebuildCaseProjections, type RebuildResult } from "./rebuild.js";
 export {
   bootstrapOperator,

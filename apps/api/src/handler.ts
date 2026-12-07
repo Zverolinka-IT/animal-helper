@@ -13,6 +13,11 @@ import type { ApiGateway } from "./gateway.js";
 import { handleCommand } from "./handle-command.js";
 import { handlePublicGuidance } from "./handle-guidance.js";
 import { handleStatus } from "./handle-status.js";
+import {
+  daysInService,
+  normalizeClientAddress,
+  type PublicStatsAccess,
+} from "./public-stats.js";
 
 export type ApiRequest = Readonly<{
   method: string;
@@ -25,6 +30,7 @@ export type ApiRequest = Readonly<{
   host?: string;
   secFetchSite?: string;
   ifNoneMatch?: string;
+  clientAddress?: string;
 }>;
 
 export type ApiResponse = Readonly<{
@@ -41,6 +47,7 @@ export type ApiHandlerOptions = Readonly<{
   corsOrigin?: string;
   admin?: AdminHandlerOptions;
   sql?: Sql;
+  publicStats?: PublicStatsAccess;
 }>;
 
 const securityHeaders = {
@@ -98,6 +105,10 @@ export const createApiHandler = (options: ApiHandlerOptions) => {
 
     if (request.method === "GET" && request.pathname === "/health") {
       return withHeaders(200, { ok: true }, corsOrigin);
+    }
+
+    if (request.pathname === "/public/stats") {
+      return publicStatsResponse(request, options.publicStats, now());
     }
 
     if (request.pathname === "/guidance") {
@@ -168,5 +179,62 @@ export const createApiHandler = (options: ApiHandlerOptions) => {
     }
 
     return errorResponse("NOT_FOUND", corsOrigin);
+  };
+};
+
+const statsHeaders = {
+  "cache-control": "private, no-store",
+  "content-type": "application/json; charset=utf-8",
+  "referrer-policy": "no-referrer",
+  "x-content-type-options": "nosniff",
+} as const;
+
+const publicStatsResponse = async (
+  request: ApiRequest,
+  access: PublicStatsAccess | undefined,
+  now: Date,
+): Promise<ApiResponse> => {
+  if (
+    access === undefined ||
+    request.method !== "GET" ||
+    request.search !== ""
+  ) {
+    return { status: 404, headers: statsHeaders, body: apiError("NOT_FOUND") };
+  }
+
+  const address = normalizeClientAddress(request.clientAddress);
+  if (address === undefined || !access.clients.has(address)) {
+    return {
+      status: 403,
+      headers: statsHeaders,
+      body: { ok: false, error: { code: "FORBIDDEN" } },
+    };
+  }
+
+  const admission = await access.admit(now);
+  if (!admission.ok) {
+    return {
+      status: 429,
+      headers: {
+        ...statsHeaders,
+        "retry-after": String(admission.retryAfterSeconds),
+      },
+      body: { ok: false, error: { code: "RATE_LIMITED" } },
+    };
+  }
+
+  const counts = await access.counts();
+  return {
+    status: 200,
+    headers: statsHeaders,
+    body: {
+      ok: true,
+      value: {
+        daysInService: daysInService(access.since, now),
+        injured: counts.injured,
+        stray: counts.stray,
+        maltreated: counts.maltreated,
+      },
+    },
   };
 };

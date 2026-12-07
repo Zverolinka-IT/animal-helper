@@ -1,5 +1,6 @@
 import { apiError } from "./errors.js";
 import type { ApiRequest, ApiResponse } from "./handler.js";
+import { clientAddressFromHeaders } from "./public-stats.js";
 
 import { bodyLimit } from "./body-limit.js";
 export { MAX_BODY_BYTES } from "./body-limit.js";
@@ -103,6 +104,7 @@ export const apiRequestFromFetch = (
   const host = publicHost(request);
   const secFetchSite = textHeader(request, "sec-fetch-site");
   const ifNoneMatch = textHeader(request, "if-none-match");
+  const clientAddress = clientAddressFromHeaders(request.headers);
 
   return {
     method: request.method,
@@ -115,6 +117,7 @@ export const apiRequestFromFetch = (
     ...(host === undefined ? {} : { host }),
     ...(secFetchSite === undefined ? {} : { secFetchSite }),
     ...(ifNoneMatch === undefined ? {} : { ifNoneMatch }),
+    ...(clientAddress === undefined ? {} : { clientAddress }),
   };
 };
 

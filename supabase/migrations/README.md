@@ -69,6 +69,13 @@ pointers or existing hashes are changed, and no service routing is seeded. The
 migration runner commits SQL and its checksum ledger entry in one transaction; a
 failed migration rolls back and can be retried unchanged.
 
+`20261207080000_public_stats_access.sql` adds an empty timestamp log for the
+public stats rate limit. It stores no address, report, or token. Creating the
+table takes a brief schema lock and does not rewrite case data. Apply it before
+the API that serves `GET /public/stats`. Recovery is a forward migration; an
+older API ignores the table. Rows older than one hour are deleted by the
+endpoint.
+
 Run `pnpm db:check` to inspect checksums and pending filenames without changing
 the database. For production, supply the same protected environment as the
 release build, including `DATABASE_ENVIRONMENT=production` and verified TLS. The

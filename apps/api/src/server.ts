@@ -9,6 +9,7 @@ import type { ApiHandlerOptions, ApiResponse } from "./handler.js";
 import { createApiHandler } from "./handler.js";
 
 import { bodyLimit } from "./body-limit.js";
+import { clientAddressFromHeaders } from "./public-stats.js";
 
 const headerValue = (
   value: string | string[] | undefined,
@@ -64,6 +65,9 @@ export const createHttpServer = (options: ApiHandlerOptions) => {
       const host = headerValue(request.headers.host);
       const secFetchSite = headerValue(request.headers["sec-fetch-site"]);
       const ifNoneMatch = headerValue(request.headers["if-none-match"]);
+      const clientAddress = clientAddressFromHeaders({
+        get: (name) => headerValue(request.headers[name]) ?? null,
+      });
       const result = body.ok
         ? await handle({
             method: request.method ?? "GET",
@@ -76,6 +80,7 @@ export const createHttpServer = (options: ApiHandlerOptions) => {
             ...(host === undefined ? {} : { host }),
             ...(secFetchSite === undefined ? {} : { secFetchSite }),
             ...(ifNoneMatch === undefined ? {} : { ifNoneMatch }),
+            ...(clientAddress === undefined ? {} : { clientAddress }),
           })
         : await handle({
             method: request.method ?? "GET",
@@ -88,6 +93,7 @@ export const createHttpServer = (options: ApiHandlerOptions) => {
             ...(host === undefined ? {} : { host }),
             ...(secFetchSite === undefined ? {} : { secFetchSite }),
             ...(ifNoneMatch === undefined ? {} : { ifNoneMatch }),
+            ...(clientAddress === undefined ? {} : { clientAddress }),
           }).then((parsed): ApiResponse => ({
             status: 400,
             headers: parsed.headers,

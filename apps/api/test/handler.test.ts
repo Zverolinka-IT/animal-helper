@@ -670,3 +670,77 @@ describe("HTTP adapter", () => {
     expect(JSON.stringify(submitted.value)).not.toContain("domestic_cat");
   });
 });
+
+describe("public stats", () => {
+  const stats = {
+    clients: new Set(["203.0.113.8"]),
+    since: new Date("2026-08-01T00:00:00.000Z"),
+    limitPerMinute: 30,
+    admit: () => Promise.resolve({ ok: true as const }),
+    counts: () => Promise.resolve({ injured: 4, stray: 2, maltreated: 1 }),
+  };
+
+  it("stays hidden until the caller list and start date are configured", async () => {
+    const { handle } = createHarness();
+    expect(
+      await request(handle, { method: "GET", pathname: "/public/stats" }),
+    ).toMatchObject({ status: 404 });
+  });
+
+  it("returns only the four totals to an allowed address", async () => {
+    const gateway = createMemoryGateway();
+    const handle = createApiHandler({
+      gateway,
+      pepper,
+      now: () => now,
+      publicStats: stats,
+    });
+    const response = await request(handle, {
+      method: "GET",
+      pathname: "/public/stats",
+      clientAddress: "203.0.113.8",
+    });
+    expect(response.status).toBe(200);
+    expect(response.headers["cache-control"]).toBe("private, no-store");
+    expect(response.headers["access-control-allow-origin"]).toBeUndefined();
+    expect(response.body).toEqual({
+      ok: true,
+      value: { daysInService: 22, injured: 4, stray: 2, maltreated: 1 },
+    });
+    expect(
+      await request(handle, {
+        method: "GET",
+        pathname: "/public/stats",
+        clientAddress: "198.51.100.4",
+      }),
+    ).toMatchObject({ status: 403 });
+    expect(
+      await request(handle, {
+        method: "GET",
+        pathname: "/public/stats?x=1",
+        clientAddress: "203.0.113.8",
+      }),
+    ).toMatchObject({ status: 404 });
+  });
+
+  it("stops the allowed caller after the minute limit", async () => {
+    const gateway = createMemoryGateway();
+    const handle = createApiHandler({
+      gateway,
+      pepper,
+      now: () => now,
+      publicStats: {
+        ...stats,
+        admit: () =>
+          Promise.resolve({ ok: false as const, retryAfterSeconds: 60 }),
+      },
+    });
+    const response = await request(handle, {
+      method: "GET",
+      pathname: "/public/stats",
+      clientAddress: "::ffff:203.0.113.8",
+    });
+    expect(response.status).toBe(429);
+    expect(response.headers["retry-after"]).toBe("60");
+  });
+});

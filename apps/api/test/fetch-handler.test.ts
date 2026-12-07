@@ -82,6 +82,14 @@ describe("fetch adapter", () => {
       secFetchSite: "cross-site",
       ifNoneMatch: '"hash"',
     });
+    expect(
+      apiRequestFromFetch(
+        new Request("https://internal.vercel/public/stats", {
+          headers: { "x-real-ip": "203.0.113.8" },
+        }),
+        undefined,
+      ).clientAddress,
+    ).toBe("203.0.113.8");
   });
 
   it("serves health on the browser path", async () => {
