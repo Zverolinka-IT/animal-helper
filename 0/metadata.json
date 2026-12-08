@@ -1,0 +1,77 @@
+{
+  "cli_version": "0.9.0",
+  "checkpoint_id": "01M9BETZ0A0KVNRBEMGTENNBQ7",
+  "session_id": "01a256e0-31a4-7ce3-b1f1-2e9606997459",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-08T18:32:19.868144Z",
+  "branch": "main",
+  "checkpoints_count": 2,
+  "save_step_count": 1,
+  "files_touched": [
+    "apps/customer/e2e/tests/home-draft.spec.ts",
+    "apps/customer/e2e/tests/report-completion.spec.ts",
+    "apps/customer/src/app/app.vue",
+    "apps/customer/src/app/pages/__tests__/home.spec.ts",
+    "apps/customer/src/app/pages/fixtures/home.ts",
+    "apps/customer/src/app/pages/fixtures/thank-you.ts",
+    "apps/customer/src/app/pages/home-view.ts",
+    "apps/customer/src/app/pages/page-home.vue",
+    "apps/customer/src/app/pages/page-privacy.vue",
+    "apps/customer/src/app/pages/page-thank-you.vue",
+    "apps/customer/src/app/privacy.ts",
+    "apps/customer/src/app/routes/index.ts",
+    "apps/customer/src/assets/privacy/facebook.svg",
+    "apps/customer/src/assets/privacy/footer-divider.svg",
+    "apps/customer/src/assets/privacy/instagram.svg",
+    "apps/customer/src/assets/privacy/linkedin.svg",
+    "apps/customer/src/assets/privacy/row-divider.svg"
+  ],
+  "agent": "Codex",
+  "model": "gpt-6.2-sol",
+  "turn_id": "386b7ab05374",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 88660,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 2231296,
+    "output_tokens": 13633,
+    "api_call_count": 34
+  },
+  "session_metrics": {
+    "turn_count": 2
+  },
+  "initial_attribution": {
+    "calculated_at": "2026-12-08T18:32:19.794549Z",
+    "agent_lines": 827,
+    "agent_removed": 13,
+    "human_added": 0,
+    "human_modified": 0,
+    "human_removed": 0,
+    "total_committed": 827,
+    "total_lines_changed": 840,
+    "agent_percentage": 100,
+    "metric_version": 2
+  },
+  "prompt_attributions": [
+    {
+      "checkpoint_number": 1,
+      "user_lines_added": 16,
+      "user_lines_removed": 0,
+      "agent_lines_added": 0,
+      "agent_lines_removed": 0,
+      "user_added_per_file": {
+        ".cursor/mcp.json": 16
+      }
+    },
+    {
+      "checkpoint_number": 2,
+      "user_lines_added": 16,
+      "user_lines_removed": 0,
+      "agent_lines_added": 827,
+      "agent_lines_removed": 13,
+      "user_added_per_file": {
+        ".cursor/mcp.json": 16
+      }
+    }
+  ]
+}

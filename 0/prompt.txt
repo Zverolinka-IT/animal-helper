@@ -1,0 +1,5 @@
+Let's check Figma for the newest GDRP screen design, here -> https://www.figma.com/design/Y6LY2VRpRoxNKNJEQACH6Y/%F0%9F%90%BB-Zvierac%C3%AD-ombudsman?node-id=3722-864#2037674342 Is it clear how to integrate it into app
+
+---
+
+Let's implement it, with wording as it stands

@@ -1,0 +1,42 @@
+{
+  "cli_version": "0.9.0",
+  "checkpoint_id": "01M9BETZ0A0KVNRBEMGTENNBQ7",
+  "strategy": "manual-commit",
+  "branch": "main",
+  "checkpoints_count": 2,
+  "files_touched": [
+    "apps/customer/e2e/tests/home-draft.spec.ts",
+    "apps/customer/e2e/tests/report-completion.spec.ts",
+    "apps/customer/src/app/app.vue",
+    "apps/customer/src/app/pages/__tests__/home.spec.ts",
+    "apps/customer/src/app/pages/fixtures/home.ts",
+    "apps/customer/src/app/pages/fixtures/thank-you.ts",
+    "apps/customer/src/app/pages/home-view.ts",
+    "apps/customer/src/app/pages/page-home.vue",
+    "apps/customer/src/app/pages/page-privacy.vue",
+    "apps/customer/src/app/pages/page-thank-you.vue",
+    "apps/customer/src/app/privacy.ts",
+    "apps/customer/src/app/routes/index.ts",
+    "apps/customer/src/assets/privacy/facebook.svg",
+    "apps/customer/src/assets/privacy/footer-divider.svg",
+    "apps/customer/src/assets/privacy/instagram.svg",
+    "apps/customer/src/assets/privacy/linkedin.svg",
+    "apps/customer/src/assets/privacy/row-divider.svg"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 88660,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 2231296,
+    "output_tokens": 13633,
+    "api_call_count": 34
+  }
+}
