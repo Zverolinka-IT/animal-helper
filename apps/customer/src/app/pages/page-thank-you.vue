@@ -11,6 +11,7 @@ import { useRouter } from 'vue-router'
 import type { ThankYouView } from './fixtures/thank-you'
 import { completion } from '../completion'
 import { flowActions } from '../flow-client'
+import { privacyPath, privacyTitle } from '../privacy'
 const props = defineProps<{ view: ThankYouView }>()
 const router = useRouter()
 const form = ref<HTMLFormElement>()
@@ -19,6 +20,10 @@ const id = useId()
 const finishing = computed(() => !!completion.value)
 const submitting = ref(false)
 const busy = computed(() => finishing.value || submitting.value)
+const privacyHref = import.meta.env.BASE_URL + privacyPath.slice(1)
+const privacyNoticeParts = computed(() =>
+  props.view.consents.find(consent => consent.id === 'privacy-notice')?.label.split(privacyTitle)
+)
 // No default consent. Outcome and selected reasons are included in the submitted private snapshot.
 const values = ref<Record<string, string>>({ ...props.view.values })
 const consents = ref<Record<string, boolean>>({})
@@ -288,7 +293,17 @@ form.customer-thank-you(
           class="size-5 shrink-0 accent-primary",
           @change="validation.clear('consent:' + consent.id)"
         )
-        span {{ consent.label }}
+        span(v-if="consent.id === 'privacy-notice' && privacyNoticeParts?.length === 2")
+          | {{ privacyNoticeParts[0] }}
+          a(
+            class="font-semibold text-primary underline underline-offset-2",
+            :href="privacyHref",
+            target="_blank",
+            rel="noopener",
+            title="Otvorí sa na novej karte"
+          ) {{ privacyTitle }}
+          | {{ privacyNoticeParts[1] }}
+        span(v-else) {{ consent.label }}
       ValidationMessage(
         :id="validation.errorId('consent:' + consent.id)",
         :messages="validation.messages('consent:' + consent.id)"

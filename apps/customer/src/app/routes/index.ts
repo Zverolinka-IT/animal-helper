@@ -23,8 +23,14 @@ import { mediaFixture } from '../pages/fixtures/media'
 import { otherFailedFixture, otherSituationFixture, roadDetailsFixture } from '../pages/fixtures/other-situations'
 import { selfHelpFixture } from '../pages/fixtures/self-help'
 import { thankYouFixtures } from '../pages/fixtures/thank-you'
+import { privacyPath } from '../privacy'
 import { walkFlowActions } from '../walk/adapter'
 export const routes: RouteRecordRaw[] = [
+  {
+    path: privacyPath,
+    name: 'privacy',
+    component: () => import('../pages/page-privacy.vue')
+  },
   {
     path: '/contacts/:optionId([a-z0-9][a-z0-9-]{0,47})',
     name: 'contact-option',

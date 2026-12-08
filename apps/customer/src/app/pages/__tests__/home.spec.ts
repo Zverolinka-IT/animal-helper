@@ -1,5 +1,5 @@
 import BaseIcon from '@/libs/components/base-icon.vue'
-import { mount } from '@vue/test-utils'
+import { mount, RouterLinkStub } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { homeFixture } from '../fixtures/home'
 import PageHome from '../page-home.vue'
@@ -10,7 +10,10 @@ describe('fixture-driven homepage', () => {
     view.locale = 'en'
     view.props.title = 'What happened?'
     view.props.situations = [view.props.situations[0]!]
-    const wrapper = mount(PageHome, { props: { view }, global: { components: { BaseIcon } } })
+    const wrapper = mount(PageHome, {
+      props: { view },
+      global: { components: { BaseIcon }, stubs: { RouterLink: RouterLinkStub } }
+    })
     expect(wrapper.text().includes('Často kladené otázky')).toBe(
       view.props.sections.some(section => section.id === 'faq')
     )
@@ -28,7 +31,10 @@ describe('fixture-driven homepage', () => {
     expect(homeFixture.allowedActions).not.toContain('start-dead')
     const view = structuredClone(homeFixture)
     view.allowedActions = ['start-injured']
-    const wrapper = mount(PageHome, { props: { view }, global: { components: { BaseIcon } } })
+    const wrapper = mount(PageHome, {
+      props: { view },
+      global: { components: { BaseIcon }, stubs: { RouterLink: RouterLinkStub } }
+    })
     const choices = wrapper.findAll('.customer-home__choice')
     expect(choices[1]!.attributes('disabled')).toBeDefined()
     await choices[0]!.trigger('click')

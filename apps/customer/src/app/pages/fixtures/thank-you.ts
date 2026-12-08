@@ -1,6 +1,7 @@
 import type { ReportOutcome } from '@animal-helper/contracts'
 // Presentation variants; injured and stray reports submit through the command client.
 import type { FormValidation } from '../../contracts/validation'
+import { privacyTitle } from '../../privacy'
 const contactExplanation =
   'Zanechajte nám kontakt, aby sme od vás mohli v prípade potreby získať ďalšie informácie na pomoc zvieraťu. Bez vášho súhlasu ho neposkytneme zasahujúcim orgánom.'
 export type ThankYouView = {
@@ -136,7 +137,7 @@ export const thankYouFixture: ThankYouView = {
     },
     {
       id: 'privacy-notice',
-      label: 'Prečítal/a som si Zásady ochrany osobných údajov a beriem ich na vedomie.',
+      label: `Prečítal/a som si ${privacyTitle} a beriem ich na vedomie.`,
       required: true
     }
   ]

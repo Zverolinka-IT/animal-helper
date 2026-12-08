@@ -28,7 +28,7 @@ export type HomeView = {
       expanded?: boolean
       heading?: string
       paragraphs: string[]
-      items?: { id: string; label: string; icon?: string; action?: string; accent?: boolean }[]
+      items?: { id: string; label: string; icon?: string; action?: string; to?: string; accent?: boolean }[]
     }[]
     socials: { label: string; icon: string; action: string; href?: string }[]
     copyright: string

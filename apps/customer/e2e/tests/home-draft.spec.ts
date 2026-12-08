@@ -19,6 +19,20 @@ test('previews the draft card without changing a real case', async ({ page }, te
   await expect(page.getByRole('progressbar')).toHaveCount(0)
 })
 
+test('opens the public privacy policy from the home page on a phone', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.setViewportSize({ width: 320, height: 720 })
+  await page.goto('/?fixture=clean')
+  await page.getByRole('button', { name: 'Právne informácie', exact: true }).click()
+  await page.getByRole('link', { name: 'Ochrana osobných údajov', exact: true }).click()
+  await expect(page).toHaveURL(/\/privacy$/)
+  await expect(page.getByRole('heading', { level: 1, name: 'Zásady ochrany osobných údajov' })).toBeVisible()
+  await expect(page.getByRole('table')).toHaveCount(3)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+  await page.reload()
+  await expect(page.getByRole('heading', { name: '13. Zmeny zásad' })).toBeVisible()
+})
+
 test('homepage showcase renders data-driven footer sections and draft by default', async ({ page }, testInfo) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.setViewportSize({ width: 402, height: 874 })
@@ -28,7 +42,7 @@ test('homepage showcase renders data-driven footer sections and draft by default
   await page.getByRole('button', { name: 'Prejsť na všetky FAQs', exact: true }).click()
   await expect(page.getByRole('status')).toContainText('Ukážkový režim')
   await page.getByRole('button', { name: 'Právne informácie', exact: true }).click()
-  await expect(page.getByRole('button', { name: 'Ochrana osobných údajov' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Ochrana osobných údajov' })).toBeVisible()
   await page.screenshot({ path: testInfo.outputPath('home-footer.png'), fullPage: true })
   await page.setViewportSize({ width: 320, height: 568 })
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)

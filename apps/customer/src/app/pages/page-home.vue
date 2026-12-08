@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, useId } from 'vue'
+import { RouterLink } from 'vue-router'
 import type { HomeView } from './home-view'
 
 const props = defineProps<{ view: HomeView }>()
@@ -146,7 +147,8 @@ function requestAction(id: string) {
                 :key="item.id"
               )
                 component(
-                  :is="item.action ? 'button' : 'div'",
+                  :is="item.to ? RouterLink : item.action ? 'button' : 'div'",
+                  :to="item.to",
                   :type="item.action ? 'button' : undefined",
                   :disabled="item.action ? !view.allowedActions.includes(item.action) : undefined",
                   class="flex min-h-8 w-full items-center gap-3 text-left text-body",
