@@ -27,6 +27,8 @@ await run("pnpm", [
   "--target=node24",
   "--outfile=dist/vercel-entry.mjs",
   "--external:postgres",
+  "--external:@vercel/blob",
+  "--external:sharp",
   "--external:@simplewebauthn/server",
 ]);
 

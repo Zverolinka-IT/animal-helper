@@ -9,6 +9,7 @@ import {
 } from "@animal-helper/event-store";
 
 import type { ApiRequest, ApiResponse } from "../handler.js";
+import { listReportMedia, viewReportMedia } from "../report-media.js";
 import {
   completeAuthentication,
   completeRegistration,
@@ -259,6 +260,38 @@ export const handleAdminRequest = async (
       return request.method === "GET"
         ? await adminReportGuidance(sql)
         : await adminSaveReportGuidance(sql, request.body, session.email, now);
+    }
+
+    const mediaListMatch = /^\/admin\/cases\/([0-9a-f-]{36})\/media$/.exec(
+      request.pathname,
+    );
+    if (request.method === "GET" && mediaListMatch?.[1]) {
+      const session = await readOperatorSession(sql, sessionToken, now);
+      if (!session) return fail("unauthenticated", 401);
+      return json(200, {
+        files: await listReportMedia(sql, mediaListMatch[1]),
+      });
+    }
+
+    const mediaMatch =
+      /^\/admin\/cases\/([0-9a-f-]{36})\/media\/([0-9a-f-]{36})(\/preview)?$/.exec(
+        request.pathname,
+      );
+    if (request.method === "GET" && mediaMatch?.[1] && mediaMatch[2]) {
+      const session = await readOperatorSession(sql, sessionToken, now);
+      if (!session) return fail("unauthenticated", 401);
+      const url = await viewReportMedia(
+        sql,
+        mediaMatch[1],
+        mediaMatch[2],
+        Boolean(mediaMatch[3]),
+      );
+      if (!url) return fail("not_found", 404);
+      return {
+        status: 302,
+        headers: { ...securityHeaders, location: url },
+        body: null,
+      };
     }
 
     const caseMatch = /^\/admin\/cases\/([0-9a-f-]{36})$/.exec(

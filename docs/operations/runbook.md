@@ -199,3 +199,20 @@ Before broader production:
 - vulnerability-report recipient;
 - backup/restore owner;
 - data-retention exception approver.
+
+## Report media
+
+Connect a private Vercel Blob store in Frankfurt (`fra1`) to the API/admin
+project. Provide `BLOB_STORE_ID` for Vercel OIDC or a server-only
+`BLOB_READ_WRITE_TOKEN`. Configure `CRON_SECRET` on the API for the daily
+`/media/cleanup` job. Apply the report media migration before serving the new
+customer build. Set `REPORT_MEDIA_UPLOAD_DISABLED=1` to pause upload issuance
+and confirmation while preserving administrator access and cleanup.
+
+Use a synthetic report to verify a direct upload, submission and the photo
+thumbnail and download in the authenticated case view. The cleanup job deletes
+unreferenced uploads aged at least 24 hours, including media whose case data was
+purged. Check its most recent successful run when confirming storage deletion.
+Original videos are offered as downloads. The API checks file size and
+signatures but does not perform video codec/duration validation or malware
+scanning.

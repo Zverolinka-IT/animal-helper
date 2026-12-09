@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import CaseMedia from "../components/CaseMedia.vue";
 import ReportFacts from "../components/ReportFacts.vue";
 import { ref } from "vue";
 import { RouterLink, useRoute } from "vue-router";
@@ -119,7 +120,12 @@ const situation = (value: string): string => {
         </template>
       </dd>
       <dt>{{ t("backoffice.case.media") }}</dt>
-      <dd>{{ item.facts.mediaCount }}</dd>
+      <dd>
+        <CaseMedia
+          :stream-id="item.streamId"
+          :legacy-count="item.facts.mediaCount"
+        />
+      </dd>
       <dt>{{ t("backoffice.queue.type") }}</dt>
       <dd>{{ item.facts.symptoms.join(", ") || t("backoffice.case.none") }}</dd>
       <template v-if="item.facts.condition?.behaviour?.length">

@@ -1,7 +1,7 @@
+import { MAX_REPORT_MEDIA_BYTES, REPORT_MEDIA_TYPES } from '@animal-helper/contracts'
 import type { MediaView } from '../../contracts/forms'
-export type { MediaView } from '../../contracts/forms'
-// Temporary presentation contract and local limits, pending backend agreement.
 import { processingFixture } from './processing'
+export type { MediaView } from '../../contracts/forms'
 export const mediaFixture: MediaView = {
   screen: 'W04',
   locale: 'sk',
@@ -12,8 +12,8 @@ export const mediaFixture: MediaView = {
   processing: processingFixture,
   allowedActions: ['back', 'pick', 'remove', 'confirm', 'manual'],
   limits: {
-    bytes: 20 * 1024 * 1024,
-    mimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'video/mp4', 'video/webm', 'video/quicktime']
+    bytes: MAX_REPORT_MEDIA_BYTES,
+    mimeTypes: [...REPORT_MEDIA_TYPES]
   },
   props: {
     back: 'Späť',
@@ -22,7 +22,7 @@ export const mediaFixture: MediaView = {
     title: 'Pridajte fotografiu alebo video',
     description: 'Fotografia alebo video pomôžu určiť druh zvieraťa a potrebné kroky.',
     prompt: 'Nahrajte fotku, video alebo odfoťte zviera.',
-    limit: 'Maximálna veľkosť fotografie alebo videa je 20 MB.',
+    limit: 'Môžete pridať najviac 6 súborov s celkovou veľkosťou do 20 MB.',
     gallery: 'Pridať fotografiu alebo video',
     pickerHint: 'Vyberte súbor alebo použite fotoaparát.',
     add: 'Pridať',

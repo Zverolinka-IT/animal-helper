@@ -19,6 +19,8 @@ import {
   type PublicStatsAccess,
 } from "./public-stats.js";
 
+import { cleanReportMedia, uploadReportMedia } from "./report-media.js";
+
 export type ApiRequest = Readonly<{
   method: string;
   pathname: string;
@@ -109,6 +111,48 @@ export const createApiHandler = (options: ApiHandlerOptions) => {
 
     if (request.pathname === "/public/stats") {
       return publicStatsResponse(request, options.publicStats, now());
+    }
+
+    if (
+      request.method === "GET" &&
+      request.pathname === "/media/cleanup" &&
+      request.search === "" &&
+      options.sql
+    ) {
+      const cleaned = await cleanReportMedia(
+        options.sql,
+        request.authorization,
+      );
+      return cleaned
+        ? withHeaders(200, { ok: true }, undefined)
+        : errorResponse("NOT_FOUND", undefined);
+    }
+
+    if (
+      request.method === "POST" &&
+      request.search === "" &&
+      options.sql &&
+      (request.pathname === "/media/issue" ||
+        request.pathname === "/media/confirm")
+    ) {
+      try {
+        const result = await uploadReportMedia(
+          request,
+          options.sql,
+          options.gateway,
+          options.pepper,
+          now(),
+        );
+        return withHeaders(
+          result.status,
+          result.status === 200
+            ? { ok: true, value: result.value }
+            : { ok: false },
+          corsOrigin,
+        );
+      } catch {
+        return withHeaders(503, { ok: false }, corsOrigin);
+      }
     }
 
     if (request.pathname === "/guidance") {

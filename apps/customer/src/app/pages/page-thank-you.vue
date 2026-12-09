@@ -313,5 +313,5 @@ form.customer-thank-you(
       type="submit",
       class="ui-button w-full rounded-control bg-primary-gradient p-4 text-button text-white shadow-brand disabled:opacity-40",
       :disabled="busy || !view.allowedActions.includes('submit')"
-    ) {{ view.copy.submit }}
+    ) {{ submitting ? 'Odosielam hlásenie…' : view.copy.submit }}
 </template>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { MAX_MEDIA_ATTACHMENTS, MAX_REPORT_MEDIA_BYTES } from '@animal-helper/contracts'
 import PageActions from '../components/page-actions.vue'
 import PageIntro from '../components/page-intro.vue'
 import { computed, nextTick, onUnmounted, ref, watchEffect } from 'vue'
@@ -68,6 +69,8 @@ function pickFiles(event: Event) {
   message.value = ''
   const rejected: string[] = []
   const oversized: string[] = []
+  let reachedLimit = false
+  let totalBytes = items.value.reduce((total, item) => total + item.file.size, 0)
   for (const file of Array.from(input.files ?? [])) {
     if (file.size > props.view.limits.bytes) {
       oversized.push(file.name)
@@ -84,12 +87,22 @@ function pickFiles(event: Event) {
       )
     )
       continue
+    if (items.value.length >= MAX_MEDIA_ATTACHMENTS) {
+      reachedLimit = true
+      break
+    }
+    if (totalBytes + file.size > MAX_REPORT_MEDIA_BYTES) {
+      reachedLimit = true
+      continue
+    }
+    totalBytes += file.size
     items.value.push({ file, url: URL.createObjectURL(file), failed: false })
   }
   input.value = ''
   if (rejected.length) showError(`${rejected.join(', ')}: ${props.view.props.invalid}`)
   if (oversized.length)
     showError(`${oversized.join(', ')}: ${props.view.props.tooLarge}`, props.view.props.tooLargeTitle)
+  if (reachedLimit) showError(props.view.props.limit)
   syncFiles()
 }
 let removalToast: number | undefined
@@ -97,7 +110,9 @@ let removedFiles: { file: File; index: number }[] = []
 function restoreRemoved() {
   if (pending.value) return false
   // Reverse the removals to restore their original positions, even when indices shifted.
+  let totalBytes = items.value.reduce((total, item) => total + item.file.size, 0)
   for (const { file, index } of [...removedFiles].reverse()) {
+    if (items.value.length >= MAX_MEDIA_ATTACHMENTS) break
     if (
       items.value.some(
         existing =>
@@ -107,6 +122,8 @@ function restoreRemoved() {
       )
     )
       continue
+    if (totalBytes + file.size > MAX_REPORT_MEDIA_BYTES) continue
+    totalBytes += file.size
     items.value.splice(Math.min(index, items.value.length), 0, { file, url: URL.createObjectURL(file), failed: false })
   }
   syncFiles()

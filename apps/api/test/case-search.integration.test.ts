@@ -1,7 +1,9 @@
 import { randomBytes, randomUUID } from "node:crypto";
 import path from "node:path";
 import {
+  capabilityAuthorization,
   createCaseSession,
+  decodeCapability,
   createMemoryCaseStore,
 } from "@animal-helper/client";
 import {
@@ -24,8 +26,18 @@ import {
   replaceDatabaseName,
   resolveIntegrationDatabaseUrl,
 } from "@animal-helper/event-store";
+import { get, issueSignedToken, presignUrl, put } from "@vercel/blob";
 import postgres, { type Sql } from "postgres";
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import sharp from "sharp";
+import {
+  afterAll,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 import {
   adminCaseDetail,
   adminCaseList,
@@ -35,6 +47,14 @@ import { loadAdminConfig } from "../src/admin/config.js";
 import { createPostgresGateway } from "../src/gateway.js";
 import { createApiHandler, type ApiRequest } from "../src/handler.js";
 import { softwarePasskey } from "./software-passkey.js";
+
+vi.mock("@vercel/blob", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@vercel/blob")>()),
+  get: vi.fn(),
+  issueSignedToken: vi.fn(),
+  presignUrl: vi.fn(),
+  put: vi.fn(),
+}));
 
 applyCheckoutLocalEnvironment(
   path.resolve(import.meta.dirname, "../../.."),
@@ -86,6 +106,7 @@ describe.skipIf(!base)("admin fuzzy search", () => {
     await applyMigrations(sql, defaultMigrationsDirectory);
     handle = createApiHandler({
       gateway: createPostgresGateway(sql),
+      sql,
       pepper: randomBytes(32),
       admin: { sql, config },
       now: () => now,
@@ -125,6 +146,7 @@ describe.skipIf(!base)("admin fuzzy search", () => {
     contact: ContactPayloadV1,
     previousContact?: ContactPayloadV1,
     address: string = syntheticLocationPayload.address,
+    mediaId?: string,
   ) => {
     const session = createCaseSession({
       store: createMemoryCaseStore(),
@@ -141,20 +163,141 @@ describe.skipIf(!base)("admin fuzzy search", () => {
           request({ method: "GET", pathname: "/status", authorization }),
       },
     });
-    expect((await session.openDraft()).ok).toBe(true);
+    const opened = await session.openDraft();
+    if (!opened.ok) throw new Error("synthetic draft failed");
+    if (mediaId) {
+      const file = {
+        ...syntheticFormSnapshot,
+        mediaRecordIds: [mediaId],
+      };
+      expect((await session.attachFormSnapshot(file)).ok).toBe(false);
+      const exported = await session.exportCapabilityToken();
+      if (!exported) throw new Error("Missing synthetic capability");
+      const token = decodeCapability(exported);
+      if (!token.ok) throw new Error("Missing synthetic capability");
+      const authorization = capabilityAuthorization(token.value);
+      const bytes = await sharp({
+        create: { width: 1, height: 1, channels: 3, background: "red" },
+      })
+        .png()
+        .toBuffer();
+      const blob = {
+        pathname: `reports/${opened.value.streamId}/${mediaId}`,
+        url: "https://blob.example.invalid/object",
+        downloadUrl: "https://blob.example.invalid/object?download=1",
+        contentType: "image/png",
+        contentDisposition: "inline",
+        cacheControl: "no-store",
+        etag: "test",
+      };
+      vi.mocked(get).mockResolvedValue({
+        statusCode: 200,
+        stream: new ReadableStream({
+          start(controller) {
+            controller.enqueue(bytes);
+            controller.close();
+          },
+        }),
+        headers: new Headers(),
+        blob: { ...blob, size: bytes.length, uploadedAt: new Date() },
+      });
+      vi.mocked(put).mockResolvedValue({ ...blob, contentType: "image/jpeg" });
+      const slot = await request({
+        method: "POST",
+        pathname: "/media/issue",
+        authorization,
+        body: { id: mediaId, contentType: "image/png", byteSize: bytes.length },
+      });
+      expect(slot.status).toBe(200);
+      expect(issueSignedToken).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          pathname: blob.pathname,
+          operations: ["put"],
+          maximumSizeInBytes: bytes.length,
+        }),
+      );
+      const confirmed = await request({
+        method: "POST",
+        pathname: "/media/confirm",
+        authorization,
+        body: { id: mediaId },
+      });
+      expect(confirmed.status).toBe(200);
+      expect(put).toHaveBeenCalledWith(
+        `${blob.pathname}.preview.jpg`,
+        expect.any(Buffer),
+        expect.objectContaining({
+          access: "private",
+          contentType: "image/jpeg",
+        }),
+      );
+      expect((await session.attachFormSnapshot(file)).ok).toBe(true);
+    }
     expect(
       (await session.attachLocation({ ...syntheticLocationPayload, address }))
         .ok,
     ).toBe(true);
-    expect((await session.attachFormSnapshot(syntheticFormSnapshot)).ok).toBe(
-      true,
-    );
+    if (!mediaId)
+      expect((await session.attachFormSnapshot(syntheticFormSnapshot)).ok).toBe(
+        true,
+      );
     if (previousContact)
       expect((await session.attachContact(previousContact)).ok).toBe(true);
     const submitted = await session.submit(contact);
     if (!submitted.ok) throw new Error("synthetic submission failed");
     return submitted.value.streamId;
   };
+  it("lists only confirmed attachments on the authenticated case", async () => {
+    vi.stubEnv("BLOB_STORE_ID", "test-store");
+    vi.mocked(issueSignedToken).mockResolvedValue({
+      clientSigningToken: "test",
+      delegationToken: "test",
+      validUntil: Date.now() + 60_000,
+    });
+    vi.mocked(presignUrl).mockResolvedValue({
+      presignedUrl: "https://blob.example.invalid/signed",
+    });
+    try {
+      const id = randomUUID();
+      const streamId = await createCase(
+        syntheticContactPayload,
+        undefined,
+        undefined,
+        id,
+      );
+      const otherCase = await createCase(syntheticContactPayload);
+      const pathname = `/admin/cases/${streamId}/media`;
+      const list = await request({ method: "GET", pathname });
+      expect(list.status).toBe(200);
+      expect(list.body).toEqual({ files: [{ id, contentType: "image/png" }] });
+      const unauthenticated = await request({
+        method: "GET",
+        pathname,
+        cookie: "",
+      });
+      expect(unauthenticated.status).toBe(401);
+      const preview = await request({
+        method: "GET",
+        pathname: `${pathname}/${id}/preview`,
+      });
+      expect(preview.status).toBe(302);
+      expect(presignUrl).toHaveBeenLastCalledWith(
+        expect.anything(),
+        expect.objectContaining({
+          operation: "get",
+          pathname: `reports/${streamId}/${id}.preview.jpg`,
+        }),
+      );
+      const wrongCase = await request({
+        method: "GET",
+        pathname: `/admin/cases/${otherCase}/media/${id}/preview`,
+      });
+      expect(wrongCase.status).toBe(404);
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
   const search = (
     filters: Partial<
       Pick<AdminCaseSearch, "query" | "reporterEmail" | "ownerEmail">

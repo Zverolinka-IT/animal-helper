@@ -7,10 +7,14 @@
   "trailingSlash": false,
   "functions": {
     "api/index.mjs": {
-      "maxDuration": 15
+      "maxDuration": 30
     }
   },
+  "crons": [{ "path": "/media/cleanup", "schedule": "20 3 * * *" }],
   "rewrites": [
+    { "source": "/media/issue", "destination": "/api" },
+    { "source": "/media/confirm", "destination": "/api" },
+    { "source": "/media/cleanup", "destination": "/api" },
     { "source": "/health", "destination": "/api" },
     { "source": "/commands", "destination": "/api" },
     { "source": "/status", "destination": "/api" },

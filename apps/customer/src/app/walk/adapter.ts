@@ -53,6 +53,7 @@ import {
   presentSelfHelp,
   presentVeterinaryClinics
 } from './presentation'
+import { uploadReportFiles } from './report-media'
 import { reportSnapshot } from './report-snapshot'
 import { activeStrayBranch, nextStrayScreen, strayFollowsInjured, strayRouteFor, strayScreens } from './stray-route'
 
@@ -1036,6 +1037,18 @@ export function createWalkActions(dependencies: WalkDependencies) {
         return false
       }
       return exclusive(async () => {
+        let mediaRecordIds: string[]
+        try {
+          mediaRecordIds = await uploadReportFiles(dependencies.session, previewSession.value?.media ?? [])
+        } catch {
+          notify({
+            kind: 'error',
+            title: 'Súbory sa nepodarilo nahrať',
+            text: 'Skúste hlásenie odoslať znova.',
+            dismissLabel: 'Zavrieť oznámenie'
+          })
+          return false
+        }
         const name = reportInput.name?.trim()
         const phone = reportInput.phone?.trim()
         const email = reportInput.email?.trim()
@@ -1050,6 +1063,7 @@ export function createWalkActions(dependencies: WalkDependencies) {
           },
           {
             ...reportSnapshot(previewSession.value!, reportInput.closure),
+            mediaRecordIds,
             ...(reportInput.outcome ? { outcome: reportInput.outcome } : {}),
             ...(reportInput.whoHelped ? { whoHelped: reportInput.whoHelped } : {})
           }

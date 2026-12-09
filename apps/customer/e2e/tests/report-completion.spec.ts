@@ -87,20 +87,52 @@ test('acute cruelty resumes police results and final contact choices across relo
   })
 })
 
-test('submits other documentation with optional description', async ({ page }) => {
+test('uploads a selected photo when submitting other documentation', async ({ page }) => {
   const { forms } = await capture(page)
+  const blobUrl = 'http://localhost:5183/mock-private-blob'
+  let mediaId: string | undefined
+  let uploaded = false
+  let confirmed = false
+  await page.route('**/media/issue', route => {
+    const body = route.request().postDataJSON() as { id: string; contentType: string; byteSize: number }
+    expect(route.request().headers().authorization).toBeTruthy()
+    expect(body.contentType).toBe('image/png')
+    expect(body.byteSize).toBeGreaterThan(0)
+    mediaId = body.id
+    return route.fulfill({ json: { ok: true, value: { uploadUrl: blobUrl } } })
+  })
+  await page.route(blobUrl, route => {
+    expect(route.request().method()).toBe('PUT')
+    expect(route.request().postDataBuffer()?.subarray(0, 4).toString('hex')).toBe('89504e47')
+    uploaded = true
+    return route.fulfill({ status: 200 })
+  })
+  await page.route('**/media/confirm', route => {
+    expect(uploaded).toBe(true)
+    expect(route.request().postDataJSON()).toEqual({ id: mediaId })
+    confirmed = true
+    return route.fulfill({ json: { ok: true, value: { confirmed: true } } })
+  })
   await page.goto('/?fixture=clean')
   await page.getByRole('button', { name: 'Iné', exact: true }).click()
   await expect(page.getByRole('button', { name: 'Na/pri ceste alebo koľajniciach' })).toHaveCount(0)
   await expect(page.getByRole('button', { name: /Uviazlo alebo ho ohrozuje/ })).toHaveCount(0)
   await page.getByRole('button', { name: 'Iná situácia' }).click()
   await locate(page)
-  await identify(page)
+  await page.locator('input[type=file]').setInputFiles('src/assets/demo/macka.png')
+  await page.getByRole('button', { name: 'Potvrdiť', exact: true }).click()
+  await page.getByRole('button', { name: 'Prejsť na manuálny výber', exact: true }).click()
+  await page.getByRole('combobox').fill('mac')
+  await page.getByRole('option', { name: 'Mačka', exact: true }).click()
+  await page.getByRole('button', { name: 'Potvrdiť voľbu' }).click()
   await page.getByRole('textbox').fill('Synthetic circumstances')
   await page.getByRole('button', { name: 'Nahlásiť', exact: true }).click()
+  expect(uploaded).toBe(false)
   await submit(page)
+  expect(confirmed).toBe(true)
   expect(forms.at(-1)).toMatchObject({
     situationType: 'other',
+    mediaRecordIds: [mediaId],
     other: { branch: 'other', description: 'Synthetic circumstances' }
   })
 })

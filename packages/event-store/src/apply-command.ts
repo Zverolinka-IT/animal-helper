@@ -1,6 +1,10 @@
 import { randomUUID } from "node:crypto";
 
-import type { PrivateRecordPayload } from "@animal-helper/contracts";
+import {
+  MAX_REPORT_MEDIA_BYTES,
+  parseFormSnapshot,
+  type PrivateRecordPayload,
+} from "@animal-helper/contracts";
 import {
   decideCase,
   decodeRecordedCaseEvents,
@@ -248,6 +252,29 @@ export const applyCommandInTransaction = async (
 
   if (!decision.ok) {
     return reject(sql, input, { code: decision.error.code });
+  }
+
+  // The stream lock also serializes upload confirmation and staging cleanup.
+  if (
+    input.domainCommand.type === "attach_private_data" &&
+    input.domainCommand.kind === "form_snapshot"
+  ) {
+    const snapshot = parseFormSnapshot(input.privateRecord?.payload);
+    if (snapshot.success && snapshot.data.mediaRecordIds.length > 0) {
+      const ids = snapshot.data.mediaRecordIds;
+      const available = await sql<{ byte_size: number }[]>`
+        select byte_size from ah.report_media
+        where stream_id = ${input.streamId} and confirmed_at is not null
+          and id in ${sql(ids)}
+      `;
+      if (
+        available.length !== ids.length ||
+        available.reduce((total, file) => total + file.byte_size, 0) >
+          MAX_REPORT_MEDIA_BYTES
+      ) {
+        return reject(sql, input, { code: "PRIVATE_RECORD_REQUIRED" });
+      }
+    }
   }
 
   const nextState = foldCaseEvents([...decoded.value, ...decision.value]);

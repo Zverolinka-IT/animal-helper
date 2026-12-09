@@ -162,3 +162,5 @@ export {
   type ReportGuidanceProfile,
   type ReportGuidanceContext,
 } from "./report-guidance.js";
+
+export { REPORT_MEDIA_TYPES, MAX_REPORT_MEDIA_BYTES } from "./report-media.js";

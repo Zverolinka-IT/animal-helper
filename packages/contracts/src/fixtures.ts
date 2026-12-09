@@ -65,7 +65,7 @@ export const syntheticFormSnapshot = {
     conscious: "yes",
     isJuvenile: "no",
   },
-  mediaRecordIds: ["018f1a50-7c3b-7000-8000-000000000301"],
+  mediaRecordIds: [],
 } as const satisfies FormSnapshotV1;
 
 export const syntheticLocationPayload = {

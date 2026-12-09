@@ -256,6 +256,11 @@ export const fetchCases = (
         page === 0 ? "/admin/cases" : `/admin/cases/page/${page}`,
       )) as Promise<AdminCasePage>;
 
+export const fetchCaseMedia = (streamId: string) =>
+  adminFetch(`/admin/cases/${streamId}/media`) as Promise<{
+    files: { id: string; contentType: string }[];
+  }>;
+
 export const fetchCase = (streamId: string) =>
   adminFetch(`/admin/cases/${streamId}`) as Promise<AdminCaseDetail>;
 

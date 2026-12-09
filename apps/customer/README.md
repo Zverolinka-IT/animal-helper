@@ -187,11 +187,10 @@ Browser tests force the key empty so they keep the sample map.
 `/w04` requires an in-memory selected location. It implements the W04 empty state and W05-style selected-file grid from
 Figma, using the same local page rather than claiming a server-driven transition. A single gallery input selects local
 files; any camera option is provided by the system picker, depending on browser/device support. Images and videos use
-temporary object URLs, revoked on removal/unmount. File objects survive Back within the preview session, but not reload
-or a new report. There is no file-count limit; the temporary restrictions are 20 MB per file and
-JPEG/PNG/WebP/MP4/WebM/MOV MIME types. These are not backend policy or security validation. Confirm and manual
-identification only show explanatory notices: no upload, AI request, recognition result or subsequent details screen is
-implemented. Copy and limits live in the media fixture.
+temporary object URLs, revoked on removal/unmount. File objects stay in memory while navigating the report and are lost
+on reload or when starting a new report. The picker accepts up to six JPEG, PNG, WebP, MP4, WebM or MOV files with a
+combined limit of 20 MB. On final submission, selected files upload directly to private Vercel Blob. The customer sends
+only the confirmed attachment IDs with the report. The identification step still uses the local flow.
 
 The shared toast manager supports success, error, warning and info variants with a title, description and optional
 action/timer. Media removals share one eight-second undo group; further removals reset the timer, and undo restores the

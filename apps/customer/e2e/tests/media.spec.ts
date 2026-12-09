@@ -105,7 +105,7 @@ test('previews local media, preserves it on back and removes it', async ({ page 
   await expect(page.locator('.customer-media__grid img')).toHaveCount(0)
 })
 
-test('groups removals into one toast and restores the original order', async ({ page }) => {
+test('limits selection and restores removed files in their original order', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
   await page.getByRole('button', { name: 'Zviera je zranené', exact: true }).click()
@@ -114,7 +114,9 @@ test('groups removals into one toast and restores the original order', async ({ 
   const buffer = readFileSync(resolve('src/assets/brand/location-preview.png'))
   const names = Array.from({ length: 7 }, (_, index) => `animal-${index}.png`)
   await page.locator('input[type=file]').setInputFiles(names.map(name => ({ name, mimeType: 'image/png', buffer })))
-  await expect(page.locator('.customer-media__grid img')).toHaveCount(7)
+  await expect(page.locator('.customer-media__grid img')).toHaveCount(6)
+  await expect(page.getByRole('alert')).toContainText('najviac 6 súborov')
+  await page.getByRole('button', { name: 'Zavrieť oznámenie' }).click()
   await page.mouse.move(640, 400)
   await page.mouse.wheel(0, 450)
   await expect.poll(async () => (await page.locator('.customer-app__header').boundingBox())?.y).toBe(0)
@@ -129,11 +131,11 @@ test('groups removals into one toast and restores the original order', async ({ 
   await expect(page.locator('.toast-manager__item')).toHaveCount(1)
   await expect(page.getByRole('status').filter({ hasText: 'Počet odstránených súborov: 2' })).toBeVisible()
   await page.getByRole('button', { name: 'Vrátiť všetky', exact: true }).click()
-  await expect(page.locator('.customer-media__grid img')).toHaveCount(7)
+  await expect(page.locator('.customer-media__grid img')).toHaveCount(6)
   expect(
     await page
       .locator('.customer-media__grid img')
       .evaluateAll(images => images.map(image => image.getAttribute('alt')))
-  ).toEqual(names)
+  ).toEqual(names.slice(0, 6))
   await expect(page.locator('.toast-manager__item')).toHaveCount(0)
 })
