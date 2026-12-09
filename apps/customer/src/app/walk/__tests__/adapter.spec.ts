@@ -569,7 +569,7 @@ it('repairs old self-referential closure checkpoints with a valid report destina
   expect(restored.actions.cancelDraftClosure()).toBe('W09')
 })
 
-it('finishes an injured report reopened from the clinic step', async () => {
+it('submits the last explicit help confirmation after reopening the draft', async () => {
   const { adviceFixture } = await import('../../pages/fixtures/advice')
   const { municipalityFixture } = await import('../../pages/fixtures/contacts')
   const { homeDraftFixture } = await import('../../pages/fixtures/home')
@@ -584,9 +584,14 @@ it('finishes an injured report reopened from the clinic step', async () => {
   ).toBe('W14')
   expect(await started.actions.acknowledgeAdvice(adviceFixture)).toBe('W15')
   const municipality = started.actions.contactView(municipalityFixture)
+  const resolvedAtMunicipality = municipality.footerActions.find(action => action.id === 'resolved')
+  if (!resolvedAtMunicipality) throw new Error('missing resolved action')
+  expect(started.actions.instruction(municipality, resolvedAtMunicipality)).toBe('W39a')
+  await started.actions.rememberGuidePath('/w15')
   const toClinic = municipality.footerActions.find(action => action.id === 'alternatives')
   if (!toClinic) throw new Error('missing alternative')
   expect(await started.actions.instruction(municipality, toClinic)).toBe('W18')
+  expect(previewSession.value?.helpConfirmation).toBeUndefined()
 
   const reloaded = harness(undefined, started.caseStore, checkpoint)
   await reloaded.actions.restore()
@@ -605,16 +610,26 @@ it('finishes an injured report reopened from the clinic step', async () => {
   const resolved = help.footerActions.find(action => action.id === 'resolved')
   if (!resolved) throw new Error('missing resolved')
   expect(await reloaded.actions.instruction(help, resolved)).toBe('W39a')
+  const confirmation = previewSession.value?.helpConfirmation
+  expect(confirmation).toEqual({ screenId: 'W22a', screenTitle: help.copy.title, occurredAt: expect.any(String) })
+  await reloaded.actions.rememberGuidePath('/w39a')
+  const finalDraft = harness(undefined, started.caseStore, checkpoint)
+  await finalDraft.actions.restore()
+  expect(suspendedPreview.value?.screen).toBe('W39a')
   expect(
-    await reloaded.actions.submitReport({
+    await finalDraft.actions.submitReport({
       email: 'reopened@example.invalid',
       phone: '+421900000000',
       shareWithAuthorities: false,
       newsletter: false
     })
   ).toBe(true)
+  expect(finalDraft.commands.find(command => command.kind === 'form_snapshot')?.privatePayload).toMatchObject({
+    outcome: { status: 'resolved', reasons: [], confirmation }
+  })
   expect(started.failures).toEqual([])
   expect(reloaded.failures).toEqual([])
+  expect(finalDraft.failures).toEqual([])
 })
 
 it('accepts a command again when the phone closed after the server had already stored it', async () => {

@@ -60,6 +60,15 @@ export const reportOutcomeSchema = z
       )
       .max(24),
     otherText: z.string().trim().min(1).max(2000).optional(),
+    confirmation: z
+      .strictObject({
+        screenId: z
+          .string()
+          .regex(/^(W\d{2}[a-z]?|\/contacts\/[a-z0-9][a-z0-9-]{0,47})$/u),
+        screenTitle: z.string().trim().min(1).max(4000),
+        occurredAt: z.iso.datetime(),
+      })
+      .optional(),
   })
   .superRefine((outcome, context) => {
     if (new Set(outcome.reasons).size !== outcome.reasons.length)
@@ -73,6 +82,12 @@ export const reportOutcomeSchema = z
         code: "custom",
         path: ["reasons"],
         message: "resolved reports cannot have failure reasons",
+      });
+    if (outcome.confirmation && outcome.status !== "resolved")
+      context.addIssue({
+        code: "custom",
+        path: ["confirmation"],
+        message: "help confirmation requires a resolved outcome",
       });
     if (outcome.otherText !== undefined && !outcome.reasons.includes("other"))
       context.addIssue({

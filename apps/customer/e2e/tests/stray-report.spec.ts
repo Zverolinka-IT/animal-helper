@@ -1,3 +1,4 @@
+import type { FormSnapshotV1 } from '@animal-helper/contracts'
 import { expect, test, type Page } from '@playwright/test'
 
 async function startStray(page: Page) {
@@ -16,14 +17,13 @@ async function chooseAnimal(page: Page, group: string, animal: string) {
 }
 
 test('a stray dog keeps the description, both phone links and the return to the first contact', async ({ page }) => {
-  const notes: string[] = []
+  const snapshots: FormSnapshotV1[] = []
   await page.route('**/commands', async route => {
     const command = route.request().postDataJSON() as {
       kind?: string
-      privatePayload?: { condition?: { note?: string } }
+      privatePayload?: FormSnapshotV1
     }
-    const note = command.kind === 'form_snapshot' ? command.privatePayload?.condition?.note : undefined
-    if (note) notes.push(note)
+    if (command.kind === 'form_snapshot' && command.privatePayload) snapshots.push(command.privatePayload)
     await route.continue()
   })
   await startStray(page)
@@ -50,8 +50,11 @@ test('a stray dog keeps the description, both phone links and the return to the 
   await expect(page).toHaveURL(/\/w22a$/)
   await page.getByRole('button', { name: 'Späť na prvý kontakt pomoci' }).click()
   await expect(page).toHaveURL(/\/w15$/)
+  const screenTitle = 'Kontaktujte mesto alebo obec'
+  await expect(page.getByRole('heading', { name: screenTitle, exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'Podarilo sa pomôcť', exact: true }).click()
   await expect(page).toHaveURL(/\/w39a$/)
+  await page.reload()
   await page.getByRole('radio', { name: 'Obec / mesto alebo osoba schválená na odchyt' }).check()
   await page.locator('input[type=email]').fill('synthetic@example.invalid')
   await page.locator('input[name=phone]').fill('+421900000000')
@@ -59,7 +62,13 @@ test('a stray dog keeps the description, both phone links and the return to the 
   await page.getByRole('button', { name: 'Odoslať a ukončiť', exact: true }).click()
   await expect(page).toHaveURL(/\/$/)
   await expect(page.getByText('Hlásenie sa neuložilo')).toHaveCount(0)
-  expect(notes).toContain('Ležal pri plote.')
+  expect(snapshots.at(-1)).toMatchObject({
+    condition: { note: 'Ležal pri plote.' },
+    outcome: {
+      status: 'resolved',
+      confirmation: { screenId: 'W15', screenTitle, occurredAt: expect.any(String) }
+    }
+  })
 })
 
 test('a stray exotic snake without self-help records that help failed', async ({ page }) => {

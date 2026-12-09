@@ -160,3 +160,30 @@ it("does not retain a superseded outcome when a newer snapshot has no outcome", 
     ]).outcome,
   ).toBeUndefined();
 });
+
+it("reads who helped from the latest form snapshot", async () => {
+  const { syntheticFormSnapshot } = await import("@animal-helper/contracts");
+  const resolved = {
+    ...syntheticFormSnapshot,
+    outcome: { status: "resolved", reasons: [] },
+  };
+  const rows = [
+    {
+      kind: "form_snapshot",
+      payload: { ...resolved, whoHelped: { choice: "Veterinár / klinika" } },
+    },
+    {
+      kind: "form_snapshot",
+      payload: { ...resolved, whoHelped: { choice: "Iné", detail: "Sused" } },
+    },
+  ];
+
+  expect(appFactsFromRecords(rows).report?.whoHelped).toEqual({
+    choice: "Iné",
+    detail: "Sused",
+  });
+  expect(
+    appFactsFromRecords([...rows, { kind: "form_snapshot", payload: resolved }])
+      .report,
+  ).not.toHaveProperty("whoHelped");
+});

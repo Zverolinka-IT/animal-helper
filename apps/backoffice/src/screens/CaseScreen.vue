@@ -149,29 +149,7 @@ const situation = (value: string): string => {
       </template>
       <dt>Opis</dt>
       <dd>{{ item.facts.description || t("backoffice.case.none") }}</dd>
-      <dt>{{ t("report.outcomeLabel") }}</dt>
-      <dd>
-        {{
-          item.facts.outcome
-            ? t(`report.outcome.${item.facts.outcome.status}`)
-            : t("backoffice.case.none")
-        }}
-      </dd>
-      <template v-if="item.facts.outcome?.reasons.length">
-        <dt>{{ t("report.reasonsLabel") }}</dt>
-        <dd>
-          <ul>
-            <li v-for="reason in item.facts.outcome.reasons" :key="reason">
-              {{ t(`report.reasons.${reason}`) }}
-            </li>
-          </ul>
-        </dd>
-      </template>
-      <template v-if="item.facts.outcome?.otherText">
-        <dt>{{ t("report.outcomeDescription") }}</dt>
-        <dd>{{ item.facts.outcome.otherText }}</dd>
-      </template>
-      <ReportFacts v-if="item.facts.report" :report="item.facts.report" />
+      <ReportFacts :facts="item.facts" />
       <dt>Oznamovateľ</dt>
       <dd>
         <template

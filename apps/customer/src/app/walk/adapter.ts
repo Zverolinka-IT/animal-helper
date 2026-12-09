@@ -61,7 +61,7 @@ type ServerSituation = FormSnapshotV1['situationType']
 type DetailAnswers = Record<string, string | string[]>
 type ContactReport = {
   closure?: FormSnapshotV1['closure']
-  outcome?: ReportOutcome
+  outcome?: Omit<ReportOutcome, 'confirmation'>
   whoHelped?: FormSnapshotV1['whoHelped']
   name?: string | undefined
   phone?: string | undefined
@@ -414,7 +414,6 @@ export function createWalkActions(dependencies: WalkDependencies) {
 
   function rememberOutcome(target: string | undefined, from: string) {
     if (!previewSession.value || !target) return
-    if (target === 'W39a') previewSession.value.completionOutcome = 'resolved'
     if (target === 'W24' || target === 'W25' || target === 'W39a') previewSession.value.thankYouReturnTarget = from
   }
 
@@ -578,6 +577,7 @@ export function createWalkActions(dependencies: WalkDependencies) {
       if (!persisted() || !previewSession.value || previewSession.value.otherSituation !== 'road') return undefined
       previewSession.value.animalHelpRequested = true
       delete previewSession.value.completionOutcome
+      delete previewSession.value.helpConfirmation
       // Retain road details and service failure in the same report.
       return rememberScreen(await routeAfter('/w09'))
     },
@@ -850,6 +850,22 @@ export function createWalkActions(dependencies: WalkDependencies) {
     instruction(view: InstructionsView, action: InstructionAction) {
       if (!persisted()) return fixtureFlowActions.instruction(view, action)
       if (!view.allowedActions.includes(action.id) || !view.footerActions.includes(action)) return undefined
+      const session = previewSession.value!
+      const finish = (target: string | undefined) => {
+        if (!target || previewSession.value !== session) return undefined
+        if (action.id === 'resolved' && view.screen !== 'W36' && !profileContext()?.startsWith('road-')) {
+          session.completionOutcome = 'resolved'
+          session.helpConfirmation = {
+            screenId: view.flowPath ?? view.screen,
+            screenTitle: view.copy.title.trim() || view.screen,
+            occurredAt: new Date().toISOString()
+          }
+        } else if (session.helpConfirmation) {
+          delete session.helpConfirmation
+          if (session.completionOutcome === 'resolved') delete session.completionOutcome
+        }
+        return rememberScreen(target)
+      }
       const strayRoute =
         facts.situationType === 'stray'
           ? strayRouteFor(facts.kindKey, previewSession.value?.animalIdentification?.path ?? [])
@@ -859,36 +875,36 @@ export function createWalkActions(dependencies: WalkDependencies) {
         if (action.id === 'resolved') {
           const target = branch.completion === 'W24' ? 'W24' : 'W39a'
           rememberOutcome(target, view.screen)
-          return rememberScreen(target)
+          return finish(target)
         }
         if (action.id === 'unresolved') {
           const target = branch.failureReasons.length ? 'W25' : branch.completion
           rememberOutcome(target, view.screen)
-          return rememberScreen(target)
+          return finish(target)
         }
       }
       if (facts.situationType === 'injured' && injuredRouteFor(facts.kindKey, animalPath())) {
         if (action.id === 'resolved') {
           rememberOutcome('W39a', view.screen)
-          return rememberScreen('W39a')
+          return finish('W39a')
         }
         if (action.id === 'unresolved') {
           rememberOutcome('W25', view.screen)
-          return rememberScreen('W25')
+          return finish('W25')
         }
       }
       if (action.id === 'alternatives')
         return routeAfter(view.flowPath ?? '/' + view.screen.toLowerCase()).then(target => {
-          if (previewSession.value && (target === 'W25' || target === 'W37')) {
-            previewSession.value.thankYouReturnTarget = view.flowPath ?? view.screen
-            previewSession.value.completionOutcome = 'unresolved'
+          if (previewSession.value === session && (target === 'W25' || target === 'W37')) {
+            session.thankYouReturnTarget = view.flowPath ?? view.screen
+            session.completionOutcome = 'unresolved'
           }
-          return rememberScreen(target)
+          return finish(target)
         })
-      if (action.id === 'unresolved' && profileContext()?.startsWith('road-')) return rememberScreen('W37')
+      if (action.id === 'unresolved' && profileContext()?.startsWith('road-')) return finish('W37')
       const target = fixtureFlowActions.instruction(view, action)
       if (target && view.flowPath && previewSession.value) previewSession.value.thankYouReturnTarget = view.flowPath
-      return rememberScreen(target)
+      return finish(target)
     },
     instructionBackTargets(view: InstructionsView): readonly string[] {
       return persisted() ? [view.backTarget] : fixtureFlowActions.instructionBackTargets(view)
@@ -1052,6 +1068,10 @@ export function createWalkActions(dependencies: WalkDependencies) {
         const name = reportInput.name?.trim()
         const phone = reportInput.phone?.trim()
         const email = reportInput.email?.trim()
+        const session = previewSession.value!
+        const confirmation =
+          reportInput.closure || reportInput.outcome?.status === 'unresolved' ? undefined : session.helpConfirmation
+        const outcome = confirmation ? { status: 'resolved' as const, reasons: [], confirmation } : reportInput.outcome
         const submitted = await dependencies.session.submit(
           {
             schemaVersion: 1,
@@ -1062,9 +1082,9 @@ export function createWalkActions(dependencies: WalkDependencies) {
             newsletter: reportInput.newsletter
           },
           {
-            ...reportSnapshot(previewSession.value!, reportInput.closure),
+            ...reportSnapshot(session, reportInput.closure),
             mediaRecordIds,
-            ...(reportInput.outcome ? { outcome: reportInput.outcome } : {}),
+            ...(outcome ? { outcome } : {}),
             ...(reportInput.whoHelped ? { whoHelped: reportInput.whoHelped } : {})
           }
         )

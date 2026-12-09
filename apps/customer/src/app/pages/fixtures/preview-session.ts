@@ -20,6 +20,7 @@ export const previewSession = ref<{
   identificationFailed?: boolean
   adviceReady?: boolean
   completionOutcome?: ReportOutcome['status']
+  helpConfirmation?: ReportOutcome['confirmation']
   visitedHelp?: (ContactServiceKey | 'self')[]
   thankYouReturnTarget?: string
   animalDetails?: Record<string, string | string[]>
@@ -45,6 +46,7 @@ export function confirmPreviewLocation(location: LocationPoint) {
     session.adviceReady = false
     delete session.thankYouReturnTarget
     delete session.completionOutcome
+    delete session.helpConfirmation
     delete session.otherReport
     delete session.documentingOther
     // Road contacts have their own availability guard, independent of adviceReady.
@@ -61,6 +63,7 @@ export function confirmAnimalIdentification(identification: AnimalIdentification
   session.identificationFailed = false
   session.adviceReady = false
   delete session.completionOutcome
+  delete session.helpConfirmation
 }
 
 // One suspended case for the local preview; files and form drafts stay in memory.

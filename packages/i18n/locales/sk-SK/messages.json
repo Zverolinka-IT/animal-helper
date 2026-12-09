@@ -640,11 +640,12 @@
       "no": "Nie",
       "unknown": "Neviem"
     },
-    "outcomeLabel": "Výsledok podľa oznamovateľa",
+    "outcomeLabel": "Výsledok pomoci podľa oznamovateľa",
     "outcome": {
       "resolved": "Podarilo sa pomôcť",
       "unresolved": "Nepodarilo sa pomôcť"
     },
+    "confirmationLabel": "Kde a kedy oznamovateľ potvrdil pomoc",
     "reasonsLabel": "Dôvody neúspešnej pomoci",
     "outcomeDescription": "Doplnenie oznamovateľa",
     "reasons": {
@@ -667,6 +668,8 @@
       "other": "Iné"
     },
     "details": {
+      "whoHelped": "Kto pomohol zvieraťu?",
+      "whoHelpedDescription": "Doplnenie k tomu, kto pomohol",
       "speciesDescription": "Vlastný opis druhu",
       "deadSigns": "Varovné znaky nálezu",
       "countLabel": "Počet mŕtvych zvierat",
@@ -679,9 +682,18 @@
       "crueltySigns": "Prejavy týrania",
       "policeLabel": "Nahlásenie polícii",
       "police": {
-        "reported": "Nahlásené",
+        "reported": "Podarilo sa nahlásiť",
         "not-reported": "Nepodarilo sa nahlásiť"
       },
+      "policeReasons": "Dôvody neúspešného nahlásenia polícii",
+      "policeReason": {
+        "refused": "Polícia odmietla prípad riešiť",
+        "not-arrived": "Polícia neprišla ani po dlhom čakaní",
+        "redirected": "Polícia ma odkázala na útulok/obec",
+        "no-time": "Nemal/a som čas to riešiť",
+        "other": "Iné"
+      },
+      "policeDescription": "Doplnenie k nahláseniu polícii",
       "serviceReasons": "Dôvody neúspešného nahlásenia",
       "branchLabel": "Typ inej situácie",
       "branch": {
@@ -693,11 +705,12 @@
       "onwardHelp": "Vyžiadaná ďalšia pomoc zranenému zvieraťu",
       "closureLabel": "Výsledok pri uzatvorení konceptu",
       "closure": {
-        "resolved": "Vyriešené",
-        "unresolved": "Nevyriešené",
-        "resolved-otherwise": "Vyriešilo sa inak",
-        "other": "Iný výsledok"
+        "resolved": "Prípad sa podarilo úspešne vyriešiť",
+        "unresolved": "Prípad sa nepodarilo vyriešiť",
+        "resolved-otherwise": "Situácia sa vyriešila sama (zviera odišlo/pomohol niekto iný/zviera našlo majiteľa)",
+        "other": "Iné"
       },
+      "closureDescription": "Doplnenie k výsledku pri uzatvorení konceptu",
       "signs": {
         "bound": "Zviazané alebo v igelite",
         "foam": "Pena/neprirodzená poloha",

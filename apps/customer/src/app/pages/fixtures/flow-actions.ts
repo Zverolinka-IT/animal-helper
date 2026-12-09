@@ -68,6 +68,7 @@ export const fixtureFlowActions = {
     if (!session) return
     session[scope] = { ...answers }
     delete session.completionOutcome
+    delete session.helpConfirmation
     session.adviceReady = true
     if (target === flowPolicy.detailCompletionTarget) session.thankYouReturnTarget = flowPolicy.detailCompletionBack
     return target

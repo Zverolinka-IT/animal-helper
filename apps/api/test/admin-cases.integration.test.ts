@@ -159,6 +159,19 @@ describe.skipIf(databaseUrl === undefined)("admin case transactions", () => {
   it.each<FormSnapshotV1>([
     {
       ...syntheticFormSnapshot,
+      outcome: {
+        status: "resolved",
+        reasons: [],
+        confirmation: {
+          screenId: "W18",
+          screenTitle: "Synthetic veterinary screen",
+          occurredAt: "2026-12-09T18:50:00.000Z",
+        },
+      },
+      whoHelped: { choice: "Iné", detail: "Synthetic private circumstances" },
+    },
+    {
+      ...syntheticFormSnapshot,
       situationType: "dead",
       condition: { symptoms: [] },
       dead: { suspiciousSigns: ["bait"], animalCount: "multiple" },
@@ -210,14 +223,18 @@ describe.skipIf(databaseUrl === undefined)("admin case transactions", () => {
         ...(form.dead ? { dead: form.dead } : {}),
         ...(form.cruelty ? { cruelty: form.cruelty } : {}),
         ...(form.other ? { other: form.other } : {}),
+        ...(form.whoHelped ? { whoHelped: form.whoHelped } : {}),
       });
+      if (form.outcome) expect(detail?.facts.outcome).toEqual(form.outcome);
       const events = JSON.stringify(await loadRecordedEvents(sql, id));
       expect(events).not.toContain("Synthetic private circumstances");
       expect(events).not.toContain("suspiciousSigns");
       expect(events).not.toContain("serviceReport");
-      expect(JSON.stringify(await getPublicStatus(sql, id))).not.toContain(
-        "Synthetic private circumstances",
-      );
+      expect(events).not.toContain("whoHelped");
+      expect(events).not.toContain("Synthetic veterinary screen");
+      const publicStatus = JSON.stringify(await getPublicStatus(sql, id));
+      expect(publicStatus).not.toContain("Synthetic private circumstances");
+      expect(publicStatus).not.toContain("Synthetic veterinary screen");
       if (detail?.mode === "passive")
         expect(
           await update(id, request({ type: "take_over" }, 0)),

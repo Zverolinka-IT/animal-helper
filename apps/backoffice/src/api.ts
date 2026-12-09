@@ -67,7 +67,7 @@ export type AdminCaseDetail = AdminCaseSummary &
       condition?: FormSnapshotV1["condition"];
       report?: Pick<
         FormSnapshotV1,
-        "dead" | "cruelty" | "other" | "closure" | "species"
+        "dead" | "cruelty" | "other" | "closure" | "species" | "whoHelped"
       >;
       outcome?: ReportOutcome;
       reporterName: string;

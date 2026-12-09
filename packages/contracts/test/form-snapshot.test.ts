@@ -112,6 +112,32 @@ describe("injured/stray form snapshot v1", () => {
       }).success,
     ).toBe(false);
   });
+  it("only accepts a help confirmation with a resolved outcome and valid screen details", () => {
+    const confirmation = {
+      screenId: "W18",
+      screenTitle: "Kontaktujte veterinárnu kliniku",
+      occurredAt: "2026-12-09T18:50:00.000Z",
+    };
+    const outcome = { status: "resolved", reasons: [], confirmation };
+    expect(
+      parseFormSnapshot({ ...syntheticFormSnapshot, outcome }).success,
+    ).toBe(true);
+    expect(
+      parseFormSnapshot({
+        ...syntheticFormSnapshot,
+        outcome: { ...outcome, status: "unresolved" },
+      }).success,
+    ).toBe(false);
+    expect(
+      parseFormSnapshot({
+        ...syntheticFormSnapshot,
+        outcome: {
+          ...outcome,
+          confirmation: { ...confirmation, screenId: "invalid" },
+        },
+      }).success,
+    ).toBe(false);
+  });
   it("accepts the synthetic happy-path snapshot and strips it from the domain command", () => {
     const parsed = parseCaseCommand(syntheticAttachFormSnapshotCommand);
     expect(parsed.success).toBe(true);

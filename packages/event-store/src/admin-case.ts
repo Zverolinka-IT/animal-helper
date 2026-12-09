@@ -28,7 +28,7 @@ export type AppCaseFacts = Readonly<{
   condition?: FormSnapshotV1["condition"];
   report?: Pick<
     FormSnapshotV1,
-    "dead" | "cruelty" | "other" | "closure" | "species"
+    "dead" | "cruelty" | "other" | "closure" | "species" | "whoHelped"
   >;
   outcome?: ReportOutcome;
   reporterName: string;
@@ -211,6 +211,9 @@ export const appFactsFromRecords = (
             ...(snapshot.data.other ? { other: snapshot.data.other } : {}),
             ...(snapshot.data.closure
               ? { closure: snapshot.data.closure }
+              : {}),
+            ...(snapshot.data.whoHelped
+              ? { whoHelped: snapshot.data.whoHelped }
               : {}),
           }
         : undefined;
