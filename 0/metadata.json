@@ -1,0 +1,97 @@
+{
+  "cli_version": "0.9.0",
+  "checkpoint_id": "01M9E84C9VTTQ769636Q1CHBYZ",
+  "session_id": "01a25bc1-5322-7042-9a27-19f8ba812997",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-09T20:32:49.102326Z",
+  "branch": "main",
+  "checkpoints_count": 5,
+  "save_step_count": 3,
+  "files_touched": [
+    "apps/api/package.json",
+    "apps/api/src/admin/handle.ts",
+    "apps/api/src/handler.ts",
+    "apps/api/src/report-media.ts",
+    "apps/api/test/case-search.integration.test.ts",
+    "apps/api/vercel-build.mjs",
+    "apps/api/vercel.json",
+    "apps/backoffice/src/api.ts",
+    "apps/backoffice/src/components/CaseMedia.vue",
+    "apps/backoffice/src/screens/CaseScreen.vue",
+    "apps/customer/README.md",
+    "apps/customer/e2e/tests/media.spec.ts",
+    "apps/customer/e2e/tests/report-completion.spec.ts",
+    "apps/customer/src/app/pages/fixtures/media.ts",
+    "apps/customer/src/app/pages/page-media.vue",
+    "apps/customer/src/app/pages/page-thank-you.vue",
+    "apps/customer/src/app/walk/adapter.ts",
+    "apps/customer/src/app/walk/report-media.ts",
+    "apps/customer/vite.config.ts",
+    "docs/operations/runbook.md",
+    "packages/contracts/src/fixtures.ts",
+    "packages/contracts/src/index.ts",
+    "packages/contracts/src/report-media.ts",
+    "packages/event-store/src/apply-command.ts",
+    "pnpm-lock.yaml",
+    "pnpm-workspace.yaml",
+    "supabase/migrations/20261209120000_report_media.sql"
+  ],
+  "agent": "Codex",
+  "model": "gpt-6.2-sol",
+  "turn_id": "0986bfc65539",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 394482,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 17846912,
+    "output_tokens": 40820,
+    "api_call_count": 143
+  },
+  "session_metrics": {
+    "turn_count": 5
+  },
+  "initial_attribution": {
+    "calculated_at": "2026-12-09T20:32:48.97751Z",
+    "agent_lines": 1389,
+    "agent_removed": 28,
+    "human_added": 2,
+    "human_modified": 36,
+    "human_removed": 0,
+    "total_committed": 1427,
+    "total_lines_changed": 1455,
+    "agent_percentage": 97.38831615120274,
+    "metric_version": 2
+  },
+  "prompt_attributions": [
+    {
+      "checkpoint_number": 1,
+      "user_lines_added": 16,
+      "user_lines_removed": 0,
+      "agent_lines_added": 0,
+      "agent_lines_removed": 0,
+      "user_added_per_file": {
+        ".cursor/mcp.json": 16
+      }
+    },
+    {
+      "checkpoint_number": 2,
+      "user_lines_added": 16,
+      "user_lines_removed": 0,
+      "agent_lines_added": 1389,
+      "agent_lines_removed": 28,
+      "user_added_per_file": {
+        ".cursor/mcp.json": 16
+      }
+    },
+    {
+      "checkpoint_number": 3,
+      "user_lines_added": 16,
+      "user_lines_removed": 0,
+      "agent_lines_added": 1389,
+      "agent_lines_removed": 28,
+      "user_added_per_file": {
+        ".cursor/mcp.json": 16
+      }
+    }
+  ]
+}
