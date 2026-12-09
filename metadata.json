@@ -1,0 +1,28 @@
+{
+  "cli_version": "0.9.0",
+  "checkpoint_id": "01M9E84Z7DQZ4R7N3HPZ40XMAR",
+  "strategy": "manual-commit",
+  "branch": "main",
+  "checkpoints_count": 5,
+  "files_touched": [
+    "apps/backoffice/src/api.ts",
+    "apps/backoffice/src/screens/CaseScreen.vue",
+    "apps/customer/src/app/walk/adapter.ts"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 394482,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 17846912,
+    "output_tokens": 40820,
+    "api_call_count": 143
+  }
+}

@@ -1,0 +1,25 @@
+Let's check how file upload works in the app -> does our customer app handles file uploads or not ? Do we store them somewhere, when user uploads the photo/photos ?
+
+---
+
+Do we need any new infrastructure for this, is current Vercel Account sufficient ?
+
+---
+
+Let's implement it. We should then also show uploaded files in the admin backend
+
+---
+
+Is this covered with tests ?
+
+---
+
+Let's deploy this to production
+
+---
+
+What's the status ?
+
+---
+
+What's the status
