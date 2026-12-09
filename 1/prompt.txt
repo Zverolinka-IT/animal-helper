@@ -1,0 +1,13 @@
+Let's assess this feature request, how extensive the app/admin rework would have to be -> /Users/janherich/Downloads/Zaznamenávanie\ v\ apke.eml
+
+---
+
+Let's do the smaller scope first, admin improvements using data already saved
+
+---
+
+Another thing, could we capture the last action "podarilo sa pomoct" ?
+
+---
+
+Commit, push and deploy

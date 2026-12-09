@@ -1,0 +1,53 @@
+{
+  "cli_version": "0.9.0",
+  "checkpoint_id": "01M9E84Z7DQZ4R7N3HPZ40XMAR",
+  "session_id": "01a25c54-7f1b-7351-b7ae-b9a2ebd461b0",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-09T20:33:11.638999Z",
+  "branch": "main",
+  "checkpoints_count": 3,
+  "save_step_count": 1,
+  "files_touched": [
+    "apps/api/test/admin-cases.integration.test.ts",
+    "apps/backoffice/src/api.ts",
+    "apps/backoffice/src/components/ReportFacts.vue",
+    "apps/backoffice/src/screens/CaseScreen.vue",
+    "apps/backoffice/test/report-facts.test.ts",
+    "apps/customer/e2e/tests/stray-report.spec.ts",
+    "apps/customer/src/app/pages/fixtures/flow-actions.ts",
+    "apps/customer/src/app/pages/fixtures/preview-session.ts",
+    "apps/customer/src/app/walk/__tests__/adapter.spec.ts",
+    "apps/customer/src/app/walk/adapter.ts",
+    "packages/contracts/src/private-payloads.ts",
+    "packages/contracts/test/form-snapshot.test.ts",
+    "packages/event-store/src/admin-case.ts",
+    "packages/event-store/test/admin-case.test.ts",
+    "packages/i18n/locales/sk-SK/messages.json"
+  ],
+  "agent": "Codex",
+  "model": "gpt-6.2-sol",
+  "turn_id": "a0acb10db8b4",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 218402,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 14161152,
+    "output_tokens": 38200,
+    "api_call_count": 91
+  },
+  "session_metrics": {
+    "turn_count": 3
+  },
+  "initial_attribution": {
+    "calculated_at": "2026-12-09T20:33:11.513937Z",
+    "agent_lines": 318,
+    "agent_removed": 62,
+    "human_added": 0,
+    "human_modified": 0,
+    "human_removed": 0,
+    "total_committed": 318,
+    "total_lines_changed": 380,
+    "agent_percentage": 100,
+    "metric_version": 2
+  }
+}
