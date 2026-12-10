@@ -18,6 +18,7 @@ import { useDelayedPending } from '../use-delayed-pending'
 const props = defineProps<{ view: MediaView }>()
 const router = useRouter()
 const gallery = ref<HTMLInputElement>()
+const camera = ref<HTMLInputElement>()
 const message = ref('')
 const confirmButton = ref<HTMLButtonElement>()
 const suggestion = ref<CatalogueAnimal>()
@@ -249,6 +250,15 @@ onUnmounted(() => items.value.forEach(item => URL.revokeObjectURL(item.url)))
         :aria-label="view.props.gallery",
         @change="pickFiles"
       )
+      input(
+        ref="camera",
+        type="file",
+        class="hidden",
+        accept="image/*",
+        capture="environment",
+        :aria-label="view.props.camera",
+        @change="pickFiles"
+      )
       Transition(
         name="media-state",
         mode="out-in"
@@ -284,7 +294,12 @@ onUnmounted(() => items.value.forEach(item => URL.revokeObjectURL(item.url)))
                 :disabled="!view.allowedActions.includes('pick')",
                 @click="gallery?.click()"
               ) {{ view.props.gallery }}
-              p(class="text-center text-small") {{ view.props.pickerHint }}
+              button(
+                type="button",
+                class="ui-button w-full rounded-control border border-primary-light p-4 text-button disabled:opacity-50",
+                :disabled="!view.allowedActions.includes('pick')",
+                @click="camera?.click()"
+              ) {{ view.props.camera }}
           TransitionGroup.customer-media__grid(
             v-else,
             name="media-tile",
@@ -338,6 +353,13 @@ onUnmounted(() => items.value.forEach(item => URL.revokeObjectURL(item.url)))
                 class="size-14 rounded-full bg-canvas p-1"
               )
               span {{ view.props.add }}
+          button(
+            v-if="items.length",
+            type="button",
+            class="ui-button mt-4 w-full rounded-control border border-primary-light bg-surface p-4 text-button text-primary disabled:opacity-50",
+            :disabled="!view.allowedActions.includes('pick')",
+            @click="camera?.click()"
+          ) {{ view.props.camera }}
       PageActions.customer-media__actions(
         ref="actions",
         as="div",

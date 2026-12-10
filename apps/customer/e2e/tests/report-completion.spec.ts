@@ -87,7 +87,7 @@ test('acute cruelty resumes police results and final contact choices across relo
   })
 })
 
-test('uploads a selected photo when submitting other documentation', async ({ page }) => {
+test('uploads a camera photo when submitting other documentation', async ({ page }) => {
   const { forms } = await capture(page)
   const blobUrl = 'http://localhost:5183/mock-private-blob'
   let mediaId: string | undefined
@@ -119,7 +119,7 @@ test('uploads a selected photo when submitting other documentation', async ({ pa
   await expect(page.getByRole('button', { name: /Uviazlo alebo ho ohrozuje/ })).toHaveCount(0)
   await page.getByRole('button', { name: 'Iná situácia' }).click()
   await locate(page)
-  await page.locator('input[type=file]').setInputFiles('src/assets/demo/macka.png')
+  await page.locator('input[type=file][capture]').setInputFiles('src/assets/demo/macka.png')
   await page.getByRole('button', { name: 'Potvrdiť', exact: true }).click()
   await page.getByRole('button', { name: 'Prejsť na manuálny výber', exact: true }).click()
   await page.getByRole('combobox').fill('mac')
