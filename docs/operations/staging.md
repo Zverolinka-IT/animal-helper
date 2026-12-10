@@ -50,7 +50,9 @@ repository and the staging project is linked, pushes to `staging` deploy the
 test site. Production releases use `main` and the existing production projects.
 The staging project only builds changes from the `staging` Git branch. Its build
 applies migrations to the verified staging database before the site receives
-traffic.
+traffic. Keep Vercel's automatic skipping of unaffected projects disabled for
+this project. The build starts in `apps/api` and also builds `apps/customer`, so
+customer-only changes must trigger staging deployments.
 
 For a manual staging redeploy, run `pnpm staging:deploy` from the `staging`
 branch with a Vercel CLI login and `STAGING_VERCEL_TEAM`,
