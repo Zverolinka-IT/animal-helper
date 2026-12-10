@@ -2,6 +2,45 @@ import { expect, test } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
+test('asks the reporter to confirm an animal photo suggestion and offers manual recovery', async ({ page }) => {
+  // eslint-disable-next-line playwright/no-skipped-test -- The pilot has an opt-in customer build flag.
+  test.skip(process.env.VITE_ANIMAL_PHOTO_SUGGESTION_ENABLED !== '1', 'Requires the photo suggestion pilot flag')
+  let suggestedKind: string | null = 'domestic_cat'
+  let requests = 0
+  await page.route('**/media/suggest-animal', route => {
+    requests++
+    expect(route.request().headers().authorization).toMatch(/^Capability /)
+    const body = route.request().postDataJSON() as { jpeg: string; kindKeys: string[] }
+    expect(body.kindKeys).toContain('domestic_cat')
+    const jpeg = Buffer.from(body.jpeg, 'base64')
+    expect(jpeg.subarray(0, 3)).toEqual(Buffer.from([0xff, 0xd8, 0xff]))
+    expect(jpeg.byteLength).toBeLessThan(256 * 1024)
+    return route.fulfill({ json: { ok: true, value: { kindKey: suggestedKind } } })
+  })
+
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Zviera je zranené', exact: true }).click()
+  await page.getByRole('button', { name: 'Ukážková mapa — vybrať Dolné Orešany' }).click()
+  await page.getByRole('button', { name: 'Potvrdiť polohu' }).click()
+  await page.locator('input[type=file][multiple]').setInputFiles(resolve('src/assets/demo/macka.png'))
+  await page.getByRole('button', { name: 'Rozpoznať zviera pomocou AI' }).click()
+  await expect(page.getByText('Navrhovaný druh zvieraťa')).toBeVisible()
+  await expect(page.getByText('Mačka', { exact: true })).toBeVisible()
+  await expect(page).toHaveURL(/\/w04$/)
+  await page.getByRole('button', { name: 'Potvrdiť zviera', exact: true }).click()
+  await expect(page).toHaveURL(/\/w09$/)
+  await expect(page.getByText('Mačka', { exact: true })).toBeVisible()
+  expect(requests).toBe(1)
+
+  suggestedKind = null
+  await page.goBack()
+  await page.getByRole('button', { name: 'Rozpoznať zviera pomocou AI' }).click()
+  await expect(page.getByText('Zviera sa nepodarilo identifikovať', { exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Prejsť na manuálny výber' }).click()
+  await expect(page).toHaveURL(/\/w06$/)
+  expect(requests).toBe(2)
+})
+
 test('previews local media, preserves it on back and removes it', async ({ page }, testInfo) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/w04')

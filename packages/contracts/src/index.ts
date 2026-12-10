@@ -163,4 +163,11 @@ export {
   type ReportGuidanceContext,
 } from "./report-guidance.js";
 
-export { REPORT_MEDIA_TYPES, MAX_REPORT_MEDIA_BYTES } from "./report-media.js";
+export {
+  ANIMAL_PHOTO_MAX_BYTES,
+  ANIMAL_PHOTO_MAX_EDGE,
+  ANIMAL_PHOTO_REQUEST_MAX_BYTES,
+  animalPhotoSuggestionRequestSchema,
+  MAX_REPORT_MEDIA_BYTES,
+  REPORT_MEDIA_TYPES,
+} from "./report-media.js";

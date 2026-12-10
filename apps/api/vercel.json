@@ -14,6 +14,7 @@
   "rewrites": [
     { "source": "/media/issue", "destination": "/api" },
     { "source": "/media/confirm", "destination": "/api" },
+    { "source": "/media/suggest-animal", "destination": "/api" },
     { "source": "/media/cleanup", "destination": "/api" },
     { "source": "/health", "destination": "/api" },
     { "source": "/commands", "destination": "/api" },

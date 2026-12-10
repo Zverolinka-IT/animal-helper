@@ -16,6 +16,7 @@ import {
   bundledPublicGuidance,
   contactOptionPath,
   customerWalkableSteps,
+  findAnimalKind,
   isContactOptionInstruction,
   parsePublicGuidance,
   reportGuidanceContext,
@@ -29,12 +30,13 @@ import {
   type WalkFacts
 } from '@animal-helper/guidance'
 import { districtForPlace, municipalityOfficeFor, selectContacts } from '@animal-helper/jurisdictions'
+import { catalogueAnimals, reportedSpeciesId } from '../animal-catalogue'
 import type { AnimalIdentification } from '../animal-identification'
 import type { LocationPoint } from '../contracts/forms'
 import type { AdvicePanel, AdviceView } from '../pages/fixtures/advice'
 import { fixtureFlowActions } from '../pages/fixtures/flow-actions'
 import type { InstructionAction, InstructionsView } from '../pages/fixtures/instructions'
-import { previewAccess, previewDraftProgress } from '../pages/fixtures/preview-server'
+import { previewAccess, previewAnimalCatalogue, previewDraftProgress } from '../pages/fixtures/preview-server'
 import { suspendedPreview } from '../pages/fixtures/preview-session'
 import type { SelfHelpBlock, SelfHelpView } from '../pages/fixtures/self-help'
 import type { HomeView } from '../pages/home-view'
@@ -53,7 +55,7 @@ import {
   presentSelfHelp,
   presentVeterinaryClinics
 } from './presentation'
-import { uploadReportFiles } from './report-media'
+import { suggestAnimalFromPhoto, uploadReportFiles } from './report-media'
 import { reportSnapshot } from './report-snapshot'
 import { activeStrayBranch, nextStrayScreen, strayFollowsInjured, strayRouteFor, strayScreens } from './stray-route'
 
@@ -156,6 +158,7 @@ export type WalkDependencies = {
   guidance: () => Promise<PublicGuidance>
   checkpoint?: WalkCheckpointStore
   reportFailure?: (error: ClientError) => void
+  suggestAnimalFromPhoto?: typeof suggestAnimalFromPhoto
 }
 
 export function createWalkActions(dependencies: WalkDependencies) {
@@ -169,6 +172,10 @@ export function createWalkActions(dependencies: WalkDependencies) {
 
   function persisted() {
     return facts.hasDraft && previewSession.value?.situation === facts.situationType
+  }
+
+  function canSuggestAnimal() {
+    return !!dependencies.suggestAnimalFromPhoto && persisted()
   }
 
   function setScreen(target: string | undefined) {
@@ -1038,10 +1045,26 @@ export function createWalkActions(dependencies: WalkDependencies) {
         return next
       })
     },
+    canSuggestAnimal,
+    async suggestAnimal(file: File, signal: AbortSignal) {
+      const session = previewSession.value
+      const suggest = dependencies.suggestAnimalFromPhoto
+      if (!suggest || !persisted() || signal.aborted) return
+      const animals = catalogueAnimals(previewAnimalCatalogue())
+      const keys = [...new Set(animals.map(reportedSpeciesId))].filter(findAnimalKind)
+      if (!keys.length) return
+      const key = await suggest(dependencies.session, file, keys, signal)
+      if (!key || !keys.includes(key) || signal.aborted || previewSession.value !== session) return
+      const matches = animals.filter(animal => reportedSpeciesId(animal) === key)
+      // Some animals are placed on multiple branches with different guidance.
+      if (matches.length === 1) return matches[0]
+    },
     async processMedia(duration: number, target: string, signal: AbortSignal) {
       const next = await fixtureFlowActions.processMedia(duration, target, signal)
       if (next && persisted()) {
-        facts = { ...facts, photoDone: true }
+        const { kindKey: _previousKind, ...withoutKind } = facts
+        facts = { ...withoutKind, photoDone: true }
+        currentGuidePath = undefined
         setScreen(next)
         await persistCheckpoint()
       }
@@ -1136,6 +1159,7 @@ export const walkFlowActions = createWalkActions({
     transport: browserTransport
   }),
   guidance: loadWalkGuidance,
+  ...(import.meta.env.VITE_ANIMAL_PHOTO_SUGGESTION_ENABLED === '1' ? { suggestAnimalFromPhoto } : {}),
   ...(durableBrowser ? { checkpoint: createWalkCheckpoint(indexedDB) } : {})
 })
 

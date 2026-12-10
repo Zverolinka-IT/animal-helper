@@ -4,7 +4,7 @@ import { afterEach, expect, it } from 'vitest'
 import { homeFixture } from '../../pages/fixtures/home'
 import { suspendedPreview } from '../../pages/fixtures/preview-session'
 import { finishPreview, previewSession } from '../../preview-flow'
-import { createWalkActions } from '../adapter'
+import { createWalkActions, type WalkDependencies } from '../adapter'
 import type { WalkCheckpoint } from '../checkpoint'
 
 afterEach(() => {
@@ -30,7 +30,8 @@ function harness(
   transport?: ApiTransport,
   store?: CaseStore,
   checkpoint = memoryCheckpoint(),
-  guidance?: PublicGuidance
+  guidance?: PublicGuidance,
+  suggestAnimalFromPhoto?: WalkDependencies['suggestAnimalFromPhoto']
 ) {
   const commands: { type: string; kind?: string; privatePayload?: unknown }[] = []
   const failures: string[] = []
@@ -60,6 +61,7 @@ function harness(
   const actions = createWalkActions({
     session: createCaseSession({ store: caseStore, transport: sessionTransport }),
     guidance: async () => guidance ?? bundledPublicGuidance(),
+    ...(suggestAnimalFromPhoto ? { suggestAnimalFromPhoto } : {}),
     checkpoint,
     reportFailure: error => {
       failures.push(error.code)
@@ -69,6 +71,28 @@ function harness(
 }
 
 const place = { label: 'Dolné Orešany', lat: 48.433, lng: 17.43, source: 'fixture' as const }
+
+it('keeps the photo suggestion out of the report until the reporter confirms it', async () => {
+  const { actions, commands } = harness(undefined, undefined, undefined, undefined, async (_session, _file, keys) => {
+    expect(keys).toContain('domestic_cat')
+    return 'domestic_cat'
+  })
+  expect(actions.canSuggestAnimal()).toBe(false)
+  await actions.start(homeFixture, 'start-injured')
+  await actions.location(place, 'W04')
+  expect(actions.canSuggestAnimal()).toBe(true)
+  const photo = new File(['photo'], 'animal.jpg', { type: 'image/jpeg' })
+  const candidate = await actions.suggestAnimal(photo, new AbortController().signal)
+  expect(candidate).toMatchObject({ label: 'Mačka' })
+  expect(previewSession.value?.animalIdentification).toBeUndefined()
+  expect(commands).toHaveLength(2)
+
+  actions.identify({ kind: 'species', speciesId: 'domestic_cat', path: candidate!.path, source: 'ai' }, 'W09')
+  await actions.details({ symptoms: ['limping'] }, 'animalDetails', 'W14')
+  expect(commands.at(-1)?.privatePayload).toMatchObject({
+    species: { source: 'ai', kindKey: 'domestic_cat' }
+  })
+})
 
 it('persists an injured walk and takes the next screen from the walk view', async () => {
   const { actions, commands } = harness()

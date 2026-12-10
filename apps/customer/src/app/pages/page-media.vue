@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { MAX_MEDIA_ATTACHMENTS, MAX_REPORT_MEDIA_BYTES } from '@animal-helper/contracts'
+import { reportedSpeciesId, type CatalogueAnimal } from '../animal-catalogue'
 import PageActions from '../components/page-actions.vue'
 import PageIntro from '../components/page-intro.vue'
-import { computed, nextTick, onUnmounted, ref, watchEffect } from 'vue'
+import { computed, nextTick, onUnmounted, ref, watch, watchEffect } from 'vue'
 import { useElementBounding, useWindowSize } from '@vueuse/core'
 import { useRouter } from 'vue-router'
 import addMedia from '@/assets/brand/add-media.svg'
@@ -19,6 +20,7 @@ const router = useRouter()
 const gallery = ref<HTMLInputElement>()
 const message = ref('')
 const confirmButton = ref<HTMLButtonElement>()
+const suggestion = ref<CatalogueAnimal>()
 const { pending, visible: processingVisible, run } = useDelayedPending(props.view.processing.thresholdMs)
 async function confirmMedia() {
   if (!items.value.length || !props.view.allowedActions.includes('confirm') || pending.value) return
@@ -26,7 +28,29 @@ async function confirmMedia() {
   notifications.clear()
   message.value = ''
   await run(async signal => {
-    const target = await flowActions.processMedia(props.view.processing.demoDurationMs, props.view.resultTarget, signal)
+    if (suggestion.value) {
+      const { path } = suggestion.value
+      const target = flowActions.identify(
+        { kind: 'species', speciesId: reportedSpeciesId(suggestion.value), path, source: 'ai' },
+        props.view.resultTarget
+      )
+      await router.push({ name: target })
+      return
+    }
+
+    if (canSuggest.value && photo.value) {
+      const result = await flowActions.suggestAnimal(photo.value, signal)
+      if (signal.aborted) return
+      if (result) {
+        suggestion.value = result
+        return
+      }
+    }
+    const target = await flowActions.processMedia(
+      canSuggest.value ? 0 : props.view.processing.demoDurationMs,
+      props.view.resultTarget,
+      signal
+    )
     if (target && !signal.aborted) {
       await router.push({ name: target })
       await nextTick()
@@ -60,6 +84,16 @@ const items = ref(
     failed: false
   }))
 )
+const canSuggest = computed(() => flowActions.canSuggestAnimal())
+const photo = computed(() => items.value.find(item => item.file.type.startsWith('image/'))?.file)
+const confirmLabel = computed(() => {
+  if (suggestion.value) return props.view.props.confirmAnimal
+  if (canSuggest.value && photo.value) return props.view.props.suggestAnimal
+  return props.view.props.confirm
+})
+watch(photo, () => {
+  suggestion.value = undefined
+})
 function syncFiles() {
   if (previewSession.value) previewSession.value.media = items.value.map(item => item.file)
 }
@@ -309,13 +343,24 @@ onUnmounted(() => items.value.forEach(item => URL.revokeObjectURL(item.url)))
         as="div",
         class="shrink-0"
       )
+        div(
+          v-if="suggestion",
+          class="mb-3 rounded-control border border-primary-light bg-surface p-4 text-primary",
+          role="status"
+        )
+          p {{ view.props.suggestedAnimal }}
+          p(class="text-body-strong") {{ suggestion.label }}
+        p(
+          v-else-if="canSuggest && photo",
+          class="mb-3 text-small text-primary"
+        ) {{ view.props.photoSuggestionNotice }}
         button(
           v-if="items.length",
           ref="confirmButton",
           type="button",
           class="ui-button flex w-full items-center justify-center rounded-control bg-primary-gradient p-4 text-button text-white shadow-brand",
           :disabled="pending || !view.allowedActions.includes('confirm')",
-          :aria-label="pending ? view.processing.title : view.props.confirm",
+          :aria-label="pending ? view.processing.title : confirmLabel",
           :aria-busy="pending",
           @click="confirmMedia"
         )
@@ -324,14 +369,15 @@ onUnmounted(() => items.value.forEach(item => URL.revokeObjectURL(item.url)))
             class="size-5 animate-spin rounded-full border-2 border-white/40 border-t-white motion-reduce:animate-none",
             aria-hidden="true"
           )
-          span(v-else) {{ view.props.confirm }}
+          span(v-else) {{ confirmLabel }}
         button(
-          v-else,
+          v-if="!items.length || canSuggest",
           type="button",
           class="ui-button w-full rounded-control border border-primary bg-surface p-4 text-button text-primary",
+          :class="{ 'mt-3': items.length }",
           :disabled="!view.allowedActions.includes('manual')",
           @click="view.allowedActions.includes('manual') && router.push({ name: view.manualTarget })"
-        ) {{ view.props.manual }}
+        ) {{ items.length ? view.props.chooseAnimalManually : view.props.manual }}
         p(
           class="mt-3 text-center text-primary empty:hidden",
           role="status",

@@ -62,7 +62,16 @@ const createRuntime = (): Serve => {
       : { publicStats: createPublicStatsAccess(sql, publicStats) }),
   });
 
-  return (request) => serveFetch(handle, request);
+  return (request) => {
+    // Vercel injects the project's current token on each invocation.
+    const vercelOidcToken = request.headers.get("x-vercel-oidc-token");
+    return serveFetch(
+      vercelOidcToken
+        ? (input) => handle({ ...input, vercelOidcToken })
+        : handle,
+      request,
+    );
+  };
 };
 
 const loadRuntime = (): Promise<Serve> => {

@@ -158,3 +158,29 @@ target a specific animal; the app does not infer protected status from a name or
 apply it to unidentified road reports. The migration
 `20261027190000_operator_roles_and_clinic_variants.sql` must be applied before
 deploying this API.
+
+## Animal photo suggestion pilot
+
+The pilot defaults to off. Apply the
+[attempt-limit migration](../../supabase/migrations/20261210120000_animal_photo_suggestion_limit.sql)
+to the test database, set `ANIMAL_PHOTO_SUGGESTION_ENABLED=1` on the API, and
+build the customer app with `VITE_ANIMAL_PHOTO_SUGGESTION_ENABLED=1`. The API
+uses a server-side `AI_GATEWAY_API_KEY` or the Vercel project's OIDC token. For
+local OIDC, use `VERCEL_OIDC_TOKEN` from the linked test project. Use a test
+team's credentials and AI Gateway spend limit for the pilot.
+
+`POST /media/suggest-animal` accepts a draft's mutation capability, a resized
+JPEG as base64, and the current picker's catalogue keys. It sends a
+metadata-free JPEG to the EU AI Gateway endpoint with EU inference, zero data
+retention, and prompt training disabled. The API allows six model attempts per
+draft. The browser asks the reporter to confirm a suggestion and offers manual
+selection when the model or service cannot provide one.
+
+Use public animal photos for the pilot. Enabling the feature for live reports
+requires revisiting the
+[hosting decision](../../docs/architecture/decisions/0004-hosting-boundaries.md)
+and the project's
+[privacy review](../../docs/legal/gdpr-and-legal-risks.md#features-requiring-a-fresh-legaldpia-review).
+Check that the test team can use the configured model with
+[EU regional hosting](https://vercel.com/docs/ai-gateway/security-and-compliance/regional-hosting)
+and the requested provider controls before inviting pilot users.

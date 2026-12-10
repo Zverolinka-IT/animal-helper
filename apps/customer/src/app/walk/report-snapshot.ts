@@ -26,7 +26,12 @@ export function reportSnapshot(session: Session, closure?: FormSnapshotV1['closu
   const identification = session.animalIdentification
   const kind = identification?.kind === 'species' ? findAnimalKind(identification.speciesId) : undefined
   const species = kind
-    ? { source: 'manual', kindKey: kind.key, groupKey: kind.groupKey, categoryKey: kind.categoryKey }
+    ? {
+        source: identification?.source ?? 'manual',
+        kindKey: kind.key,
+        groupKey: kind.groupKey,
+        categoryKey: kind.categoryKey
+      }
     : {
         source: identification?.kind === 'unknown' ? 'failed' : 'skipped',
         ...(identification?.kind === 'other' ? { description: text(identification.description) } : {})

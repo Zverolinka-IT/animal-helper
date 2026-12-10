@@ -4,6 +4,7 @@ import {
   handleAdminRequest,
   type AdminHandlerOptions,
 } from "./admin/handle.js";
+import { suggestAnimalFromPhoto } from "./animal-photo-suggestion.js";
 import {
   parseCapabilityHeader,
   requestHasForbiddenQuery,
@@ -28,6 +29,7 @@ export type ApiRequest = Readonly<{
   authorization: string | undefined;
   body: unknown;
   origin: string | undefined;
+  vercelOidcToken?: string;
   cookie?: string;
   host?: string;
   secFetchSite?: string;
@@ -133,10 +135,15 @@ export const createApiHandler = (options: ApiHandlerOptions) => {
       request.search === "" &&
       options.sql &&
       (request.pathname === "/media/issue" ||
-        request.pathname === "/media/confirm")
+        request.pathname === "/media/confirm" ||
+        request.pathname === "/media/suggest-animal")
     ) {
       try {
-        const result = await uploadReportMedia(
+        const handleMedia =
+          request.pathname === "/media/suggest-animal"
+            ? suggestAnimalFromPhoto
+            : uploadReportMedia;
+        const result = await handleMedia(
           request,
           options.sql,
           options.gateway,

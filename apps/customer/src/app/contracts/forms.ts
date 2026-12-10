@@ -86,6 +86,11 @@ export type MediaView = {
     dismiss: string
     confirm: string
     manual: string
+    suggestAnimal: string
+    photoSuggestionNotice: string
+    suggestedAnimal: string
+    confirmAnimal: string
+    chooseAnimalManually: string
     preview: string
     confirmed: string
     invalid: string
