@@ -41,10 +41,12 @@ email delivery test should use a test inbox.
 
 ## Deploy and test
 
-Push test changes to the `staging` branch to deploy the staging site. Production
-releases use `main` and the existing production projects. The staging project
-only builds changes from the `staging` Git branch. Its build applies migrations
-to the verified staging database before the site receives traffic.
+Once a GitHub organization admin grants the Vercel GitHub App access to this
+repository and the staging project is linked, pushes to `staging` deploy the
+test site. Production releases use `main` and the existing production projects.
+The staging project only builds changes from the `staging` Git branch. Its build
+applies migrations to the verified staging database before the site receives
+traffic.
 
 For a manual staging redeploy, run `pnpm staging:deploy` from the `staging`
 branch with a Vercel CLI login and `STAGING_VERCEL_TEAM`,

@@ -87,7 +87,13 @@ try {
     redirect: "manual",
     signal: globalThis.AbortSignal.timeout(15_000),
   });
-  if (publicResponse.status !== 401) {
+  const redirect = publicResponse.headers.get("location");
+  const redirectsToVercelSignIn =
+    publicResponse.status === 302 &&
+    redirect !== null &&
+    new URL(redirect, health).origin === "https://vercel.com" &&
+    new URL(redirect, health).pathname === "/sso-api";
+  if (publicResponse.status !== 401 && !redirectsToVercelSignIn) {
     throw new Error(
       `The staging origin must require Vercel Authentication. Received HTTP ${publicResponse.status}.`,
     );
