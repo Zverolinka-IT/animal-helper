@@ -1,0 +1,60 @@
+{
+  "cli_version": "0.9.0",
+  "checkpoint_id": "01M9FN5GZ4K5BSKGP2RWW10HZ7",
+  "session_id": "01a25e51-0f1f-7282-bddc-a4f6637bb486",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-10T09:39:53.728018Z",
+  "branch": "staging",
+  "checkpoints_count": 4,
+  "save_step_count": 1,
+  "files_touched": [
+    ".github/workflows/ci.yml",
+    "docs/operations/staging.md",
+    "scripts/staging-deploy.mjs"
+  ],
+  "agent": "Codex",
+  "model": "gpt-6.2-sol",
+  "turn_id": "0bd05e63567c",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 643646,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 57307648,
+    "output_tokens": 112584,
+    "api_call_count": 213
+  },
+  "session_metrics": {
+    "turn_count": 6
+  },
+  "initial_attribution": {
+    "calculated_at": "2026-12-10T09:39:53.577387Z",
+    "agent_lines": 0,
+    "agent_removed": 0,
+    "human_added": 18,
+    "human_modified": 10,
+    "human_removed": 0,
+    "total_committed": 18,
+    "total_lines_changed": 28,
+    "agent_percentage": 0,
+    "metric_version": 2
+  },
+  "prompt_attributions": [
+    {
+      "checkpoint_number": 2,
+      "user_lines_added": 30,
+      "user_lines_removed": 5,
+      "agent_lines_added": 0,
+      "agent_lines_removed": 0,
+      "user_added_per_file": {
+        ".cursor/mcp.json": 16,
+        ".github/workflows/ci.yml": 1,
+        "docs/operations/staging.md": 6,
+        "scripts/staging-deploy.mjs": 7
+      },
+      "user_removed_per_file": {
+        "docs/operations/staging.md": 4,
+        "scripts/staging-deploy.mjs": 1
+      }
+    }
+  ]
+}
