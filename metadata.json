@@ -1,0 +1,31 @@
+{
+  "cli_version": "0.9.0",
+  "checkpoint_id": "01M9FQ85K3XEK39P68HERYSVAY",
+  "strategy": "manual-commit",
+  "branch": "staging",
+  "checkpoints_count": 7,
+  "files_touched": [
+    "apps/customer/e2e/tests/flow-exit.spec.ts",
+    "apps/customer/e2e/tests/media.spec.ts",
+    "apps/customer/e2e/tests/report-completion.spec.ts",
+    "apps/customer/src/app/contracts/forms.ts",
+    "apps/customer/src/app/pages/fixtures/media.ts",
+    "apps/customer/src/app/pages/page-media.vue"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 788802,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 74849920,
+    "output_tokens": 148443,
+    "api_call_count": 336
+  }
+}
