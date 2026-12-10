@@ -1,0 +1,80 @@
+{
+  "cli_version": "0.9.0",
+  "checkpoint_id": "01M9F868BZ7NNDZ0NHPWZ1WGBF",
+  "session_id": "01a25e51-0f1f-7282-bddc-a4f6637bb486",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-10T05:53:04.421611Z",
+  "branch": "main",
+  "checkpoints_count": 2,
+  "save_step_count": 1,
+  "files_touched": [
+    "apps/api/README.md",
+    "apps/api/src/animal-photo-suggestion.ts",
+    "apps/api/src/body-limit.ts",
+    "apps/api/src/handler.ts",
+    "apps/api/src/vercel-runtime.ts",
+    "apps/api/test/animal-photo-suggestion.integration.test.ts",
+    "apps/api/vercel.json",
+    "apps/customer/e2e/tests/media.spec.ts",
+    "apps/customer/src/app/animal-identification.ts",
+    "apps/customer/src/app/contracts/forms.ts",
+    "apps/customer/src/app/pages/fixtures/media.ts",
+    "apps/customer/src/app/pages/page-media.vue",
+    "apps/customer/src/app/walk/__tests__/adapter.spec.ts",
+    "apps/customer/src/app/walk/adapter.ts",
+    "apps/customer/src/app/walk/report-media.ts",
+    "apps/customer/src/app/walk/report-snapshot.ts",
+    "apps/customer/src/env.d.ts",
+    "packages/contracts/src/index.ts",
+    "packages/contracts/src/report-media.ts",
+    "supabase/migrations/20261210120000_animal_photo_suggestion_limit.sql"
+  ],
+  "agent": "Codex",
+  "model": "gpt-6.2-sol",
+  "turn_id": "6d889a4d19af",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 212298,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 9214080,
+    "output_tokens": 32345,
+    "api_call_count": 66
+  },
+  "session_metrics": {
+    "turn_count": 2
+  },
+  "initial_attribution": {
+    "calculated_at": "2026-12-10T05:53:04.310062Z",
+    "agent_lines": 696,
+    "agent_removed": 26,
+    "human_added": 0,
+    "human_modified": 0,
+    "human_removed": 0,
+    "total_committed": 696,
+    "total_lines_changed": 722,
+    "agent_percentage": 100,
+    "metric_version": 2
+  },
+  "prompt_attributions": [
+    {
+      "checkpoint_number": 1,
+      "user_lines_added": 16,
+      "user_lines_removed": 0,
+      "agent_lines_added": 0,
+      "agent_lines_removed": 0,
+      "user_added_per_file": {
+        ".cursor/mcp.json": 16
+      }
+    },
+    {
+      "checkpoint_number": 2,
+      "user_lines_added": 16,
+      "user_lines_removed": 0,
+      "agent_lines_added": 696,
+      "agent_lines_removed": 26,
+      "user_added_per_file": {
+        ".cursor/mcp.json": 16
+      }
+    }
+  ]
+}
