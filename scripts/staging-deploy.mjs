@@ -44,13 +44,18 @@ if (
   throw new Error("Specify a separate HTTPS origin for staging.");
 }
 
-function run(command, args, cwd = root) {
-  const result = spawnSync(command, args, { cwd, stdio: "inherit" });
+function run(command, args, cwd = root, capture = false) {
+  const result = spawnSync(command, args, {
+    cwd,
+    encoding: "utf8",
+    stdio: capture ? ["inherit", "pipe", "inherit"] : "inherit",
+  });
   if (result.error) throw result.error;
   if (result.status !== 0)
     throw new Error(
       `${command} exited with code ${result.status ?? "unknown"}.`,
     );
+  return result.stdout;
 }
 
 const workspace = mkdtempSync(path.join(tmpdir(), "animal-helper-staging-"));
@@ -69,19 +74,25 @@ try {
 
   const vercel = ["dlx", "vercel@68.6.0"];
   const auth = token ? ["--token", token] : [];
-  run(
-    "pnpm",
-    [
-      ...vercel,
-      "deploy",
-      "--environment=staging",
-      "--scope",
-      team,
-      "--yes",
-      ...auth,
-    ],
-    source,
+  const deployed = JSON.parse(
+    run(
+      "pnpm",
+      [
+        ...vercel,
+        "deploy",
+        "--environment=staging",
+        "--scope",
+        team,
+        "--yes",
+        "--json",
+        ...auth,
+      ],
+      source,
+      true,
+    ),
   );
+  const deploymentId = deployed.deployment?.id;
+  if (!deploymentId) throw new Error("Missing staging deployment ID.");
   const health = new URL("/health", stagingUrl);
   const publicResponse = await globalThis.fetch(health, {
     redirect: "manual",
@@ -98,24 +109,31 @@ try {
       `The staging origin must require Vercel Authentication. Received HTTP ${publicResponse.status}.`,
     );
   }
-  run(
-    "pnpm",
-    [
-      ...vercel,
-      "curl",
-      health.href,
-      "--scope",
-      team,
-      ...auth,
-      "--",
-      "--silent",
-      "--show-error",
-      "--fail",
-      "--max-time",
-      "25",
-    ],
-    source,
+  const response = JSON.parse(
+    run(
+      "pnpm",
+      [
+        ...vercel,
+        "curl",
+        "/health",
+        "--deployment",
+        deploymentId,
+        "--scope",
+        team,
+        ...auth,
+        "--",
+        "--silent",
+        "--show-error",
+        "--fail",
+        "--max-time",
+        "25",
+      ],
+      source,
+      true,
+    ),
   );
+  if (response.ok !== true) throw new Error("Staging health check failed.");
+  console.log(`Verified protected staging deployment ${deploymentId}.`);
 } finally {
   rmSync(workspace, { recursive: true, force: true });
 }
