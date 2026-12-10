@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import CaseMedia from "../components/CaseMedia.vue";
+import CaseInteractionHistory from "../components/CaseInteractionHistory.vue";
 import ReportFacts from "../components/ReportFacts.vue";
 import { ref } from "vue";
 import { RouterLink, useRoute } from "vue-router";
@@ -173,6 +174,11 @@ const situation = (value: string): string => {
         }}
       </dd>
     </dl>
+
+    <CaseInteractionHistory
+      v-if="item.facts.interactionHistory"
+      :history="item.facts.interactionHistory"
+    />
 
     <h2>{{ t("backoffice.case.flow") }}</h2>
     <p>

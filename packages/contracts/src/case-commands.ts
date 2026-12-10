@@ -3,6 +3,7 @@ import {
   type PrivateRecordKind,
 } from "@animal-helper/domain";
 import { z } from "zod";
+import { interactionHistorySchema } from "./interaction-history.js";
 
 import {
   contactPayloadV1Schema,
@@ -59,12 +60,19 @@ export const attachTextCommandSchema = z.strictObject({
   privatePayload: textPayloadSchema,
 });
 
+const attachInteractionHistoryCommandSchema = z.strictObject({
+  ...attachEnvelope,
+  kind: z.literal("interaction_history"),
+  privatePayload: interactionHistorySchema,
+});
+
 export const attachPrivateDataCommandSchema = z.discriminatedUnion("kind", [
   attachFormSnapshotCommandSchema,
   attachLocationCommandSchema,
   attachContactCommandSchema,
   attachMediaRefCommandSchema,
   attachTextCommandSchema,
+  attachInteractionHistoryCommandSchema,
 ]);
 
 export const createDraftCommandSchema = z.strictObject({

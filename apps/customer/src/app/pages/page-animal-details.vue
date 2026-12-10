@@ -247,7 +247,7 @@ function edit() {
                 :name="question.id",
                 :value="option.id",
                 :disabled="question.disabled || option.disabled",
-                v-bind="validation.attrs(question.id)",
+                v-bind="{ ...validation.attrs(question.id), 'data-interaction-answer': option.label }",
                 :checked="selected(question, option.id)",
                 class="size-6 shrink-0 accent-primary",
                 @change="choose(question, option.id)"

@@ -1,7 +1,9 @@
 import type { Sql } from "postgres";
 import {
   parseFormSnapshot,
+  interactionHistorySchema,
   type FormSnapshotV1,
+  type InteractionHistory,
   type ReportOutcome,
 } from "@animal-helper/contracts";
 import {
@@ -31,6 +33,7 @@ export type AppCaseFacts = Readonly<{
     "dead" | "cruelty" | "other" | "closure" | "species" | "whoHelped"
   >;
   outcome?: ReportOutcome;
+  interactionHistory?: InteractionHistory;
   reporterName: string;
   reporterPhone: string;
   reporterEmail: string;
@@ -188,6 +191,7 @@ export const appFactsFromRecords = (
   let shareWithAuthorities = false;
   let conditionDetails: FormSnapshotV1["condition"] | undefined;
   let outcome: ReportOutcome | undefined;
+  let interactionHistory: InteractionHistory | undefined;
   let report: AppCaseFacts["report"];
 
   for (const record of records) {
@@ -246,6 +250,10 @@ export const appFactsFromRecords = (
         longitude = coordinates.longitude;
       }
     }
+    if (record.kind === "interaction_history") {
+      const history = interactionHistorySchema.safeParse(record.payload);
+      interactionHistory = history.success ? history.data : undefined;
+    }
     if (record.kind === "contact") {
       reporterName = text(record.payload.name);
       reporterPhone = text(record.payload.phone);
@@ -268,6 +276,7 @@ export const appFactsFromRecords = (
     description,
     ...(conditionDetails ? { condition: conditionDetails } : {}),
     ...(outcome ? { outcome } : {}),
+    ...(interactionHistory ? { interactionHistory } : {}),
     ...(report ? { report } : {}),
     reporterName,
     reporterPhone,
@@ -361,6 +370,7 @@ export const loadAdminCases = async (
       and event.payload->>'privateRecordId' = records.private_record_id::text
     where records.deleted_at is null
       and records.stream_id in ${sql(ids)}
+      ${options.streamId === undefined ? sql`and records.kind <> 'interaction_history'` : sql``}
     order by records.created_at, event.stream_version, records.private_record_id
   `;
   const facts = groupFacts(records);

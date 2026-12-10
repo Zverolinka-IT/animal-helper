@@ -4,6 +4,7 @@ import {
   syntheticFormSnapshot,
   syntheticContactPayload,
   type FormSnapshotV1,
+  type InteractionHistory,
   type TransportCaseCommand,
 } from "@animal-helper/contracts";
 
@@ -64,7 +65,7 @@ const scriptedTransport = (
 };
 
 describe("case session", () => {
-  it.each(["form_snapshot", "contact", "submit_draft"])(
+  it.each(["form_snapshot", "interaction_history", "contact", "submit_draft"])(
     "retries the complete report intent after a failure at %s and a reload",
     async (phase) => {
       const store = createMemoryCaseStore();
@@ -92,10 +93,26 @@ describe("case session", () => {
         },
       };
       const first = createCaseSession({ store, transport });
+      const history: InteractionHistory | undefined =
+        phase === "interaction_history"
+          ? {
+              schemaVersion: 1,
+              omitted: 0,
+              entries: [
+                {
+                  kind: "contact_tap",
+                  screen: { id: "W18" },
+                  occurredAt: "2026-12-10T12:00:00.000Z",
+                  label: "Synthetic clinic",
+                  phone: "0910 000 000",
+                },
+              ],
+            }
+          : undefined;
       await first.openDraft();
-      expect((await first.submit(syntheticContactPayload, form)).ok).toBe(
-        false,
-      );
+      expect(
+        (await first.submit(syntheticContactPayload, form, history)).ok,
+      ).toBe(false);
       const record = await store.load();
       if (!record) throw new Error("expected durable report intent");
       const queued = record.queue;
@@ -104,14 +121,20 @@ describe("case session", () => {
       const { schemaVersion, ...fields } = structuredClone(form);
       expect(
         (
-          await reloaded.submit(structuredClone(syntheticContactPayload), {
-            ...fields,
-            schemaVersion,
-          })
+          await reloaded.submit(
+            structuredClone(syntheticContactPayload),
+            {
+              ...fields,
+              schemaVersion,
+            },
+            structuredClone(history),
+          )
         ).ok,
       ).toBe(true);
       expect(transport.sent.slice(beforeRetry)).toEqual(queued);
-      expect((await reloaded.snapshot())?.expectedVersion).toBe(4);
+      expect((await reloaded.snapshot())?.expectedVersion).toBe(
+        history ? 5 : 4,
+      );
     },
   );
 

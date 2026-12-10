@@ -9,7 +9,12 @@ export type CaseStatus =
 export type PublicCaseState = "draft" | "received" | "closed";
 
 export type PrivateRecordKind =
-  "contact" | "text" | "location" | "media_ref" | "form_snapshot";
+  | "contact"
+  | "text"
+  | "location"
+  | "media_ref"
+  | "form_snapshot"
+  | "interaction_history";
 
 export type ActorKind = "reporter" | "administrator" | "system";
 

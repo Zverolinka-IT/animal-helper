@@ -75,6 +75,12 @@ file and register a new passkey at the staging hostname. Then submit a synthetic
 report with a public animal photo, confirm or change the suggestion, and verify
 the report and private attachment in the staging operator app.
 
+For interaction history, open a help screen, tap a phone number twice, try
+another option, return, and submit the synthetic case. Staging phone buttons
+record taps without calling. In the operator case, check the displayed contacts
+and **Priebeh v aplikácii**. History is attached on submission as erasable case
+data. Older cases have only the answers saved when they were submitted.
+
 ## Seed and reset
 
 With the staging database variables and capability pepper loaded, run

@@ -10,10 +10,12 @@ import HelpText from '../components/help-text.vue'
 import HelpImage from '../components/help-image.vue'
 import { flowActions } from '../flow-client'
 import { flowRoute } from '../flow-route'
-import { backWithinFlow } from '../instruction-navigation'
-import { safeContactHref } from './fixtures/contacts'
+import { backWithinFlow, markFlowBack } from '../instruction-navigation'
+import { safeContactHref, type ContactLink } from './fixtures/contacts'
 import importantIcon from '@/assets/icons/notice-important.svg'
 import type { InstructionsView, InstructionAction } from './fixtures/instructions'
+import { isStaging } from '../walk/api'
+import { interactionLabel } from '../walk/interaction-history'
 const props = defineProps<{ view: InstructionsView }>()
 const router = useRouter()
 const notice = ref('')
@@ -39,6 +41,70 @@ const blocks = computed(() => {
     })
   return current
 })
+const interactionScreen = computed(() => ({
+  id: props.view.flowPath ?? props.view.screen,
+  title: interactionLabel(props.view.copy.title)
+}))
+function phoneNumber(link: ContactLink) {
+  return /^\+?[\d\s()-]+$/u.test(link.label)
+    ? interactionLabel(link.label)
+    : link.href?.startsWith('tel:')
+      ? interactionLabel(link.href.slice(4))
+      : undefined
+}
+function phoneElement(link: ContactLink) {
+  if (isStaging && phoneNumber(link)) return 'button'
+  return safeContactHref(link.href, 'phone') ? 'a' : 'span'
+}
+function contactTap(title: string, phone?: ContactLink) {
+  const number = phone ? phoneNumber(phone) : undefined
+  if (phone && !number) return
+  flowActions.recordInteraction({
+    kind: 'contact_tap',
+    screen: interactionScreen.value,
+    label: interactionLabel(title),
+    ...(number ? { phone: number } : {})
+  })
+}
+function recordAction(label: string) {
+  flowActions.recordInteraction({ kind: 'action', screen: interactionScreen.value, label: interactionLabel(label) })
+}
+function navigateToHelp(label: string, target: string, back = false) {
+  recordAction(label)
+  if (isStaging && back) markFlowBack(router)
+  void router.push(flowRoute(target))
+}
+
+if (isStaging) {
+  const helpOptions = computed(() => {
+    const options = blocks.value.flatMap(block => {
+      if (block.kind === 'contact') {
+        const phones = (block.phones ?? (block.phone ? [block.phone] : [])).flatMap(link => phoneNumber(link) ?? [])
+        return [{ label: interactionLabel(block.title), ...(phones.length ? { phones } : {}) }]
+      }
+      if (block.kind === 'link') return [{ label: interactionLabel(block.link.label) }]
+      if (block.kind === 'notice' && (props.view.screen === 'W43b' || block.id === 'contacts-awaiting-review'))
+        return [{ label: interactionLabel(block.title) }]
+      return []
+    })
+    if (props.view.screen.startsWith('W22') || (!options.length && props.view.screen.startsWith('W43')))
+      options.unshift({ label: interactionScreen.value.title })
+    return options
+  })
+  const shown = computed(() => JSON.stringify([interactionScreen.value, helpOptions.value]))
+  watch(
+    shown,
+    () => {
+      if (helpOptions.value.length)
+        flowActions.recordInteraction({
+          kind: 'help_options',
+          screen: interactionScreen.value,
+          options: helpOptions.value
+        })
+    },
+    { immediate: true, flush: 'post' }
+  )
+}
 watch(
   () => props.view,
   () => {
@@ -79,7 +145,7 @@ async function act(action: InstructionAction) {
       v-if="view.returnToFirstContact",
       type="button",
       class="mt-3 text-left text-button text-accent underline",
-      @click="router.push(flowRoute(view.returnToFirstContact.target))"
+      @click="navigateToHelp(view.returnToFirstContact.label, view.returnToFirstContact.target, true)"
     ) {{ view.returnToFirstContact.label }}
   .customer-contacts__blocks(class="flex flex-col gap-4 p-4")
     template(
@@ -123,14 +189,18 @@ async function act(action: InstructionAction) {
           :href="safeContactHref(block.website.href, 'web')",
           target="_blank",
           rel="noopener noreferrer",
-          class="mx-5 mb-4 inline-flex min-h-11 items-center text-button text-primary underline"
+          class="mx-5 mb-4 inline-flex min-h-11 items-center text-button text-primary underline",
+          @click="contactTap(block.title + ' · ' + block.website.label)"
         ) {{ block.website.label }}
         template(v-if="block.phones?.length")
-          a(
+          component(
+            :is="phoneElement(phone)",
             v-for="(phone, index) in block.phones",
             :key="block.id + '-' + index",
+            :type="phoneElement(phone) === 'button' ? 'button' : undefined",
             :href="safeContactHref(phone.href, 'phone')",
-            class="flex min-h-11 items-center gap-1 border-t border-line px-5 py-4 text-button text-primary"
+            class="flex min-h-11 items-center gap-1 border-t border-line px-5 py-4 text-button text-primary",
+            @click="contactTap(block.title, phone)"
           )
             base-icon(name="phone")
             span {{ phone.label }}
@@ -139,10 +209,12 @@ async function act(action: InstructionAction) {
           class="flex items-center justify-between gap-2 border-t border-line px-5 pt-4 pb-5"
         )
           component(
-            :is="safeContactHref(block.phone.href, 'phone') ? 'a' : 'span'",
+            :is="phoneElement(block.phone)",
             v-if="block.phone",
+            :type="phoneElement(block.phone) === 'button' ? 'button' : undefined",
             :href="safeContactHref(block.phone.href, 'phone')",
-            class="flex min-h-11 items-center gap-1 text-button text-primary"
+            class="flex min-h-11 items-center gap-1 text-button text-primary",
+            @click="contactTap(block.title, block.phone)"
           )
             base-icon(name="phone")
             span {{ block.phone.label }}
@@ -191,13 +263,14 @@ async function act(action: InstructionAction) {
           v-if="block.link.target",
           type="button",
           class="text-body-strong text-accent underline",
-          @click="router.push(flowRoute(block.link.target))"
+          @click="navigateToHelp(block.link.label, block.link.target)"
         ) {{ block.link.label }}
         component(
           :is="safeContactHref(block.link.href, 'web') ? 'a' : 'span'",
           v-else,
           :href="safeContactHref(block.link.href, 'web')",
-          class="text-body-strong text-accent underline"
+          class="text-body-strong text-accent underline",
+          @click="safeContactHref(block.link.href, 'web') && recordAction(block.link.label)"
         ) {{ block.link.label }}
       hr(
         v-else-if="block.kind === 'divider'",

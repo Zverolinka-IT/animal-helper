@@ -15,6 +15,7 @@ div(class="px-4 pt-5 pb-1")
       type="button",
       class="flex min-h-11 items-center gap-1 font-form text-back text-primary",
       :disabled="backDisabled",
+      v-bind="{ 'data-interaction-back': '' }",
       @click="$emit('back')"
     )
       BaseIcon(name="back")

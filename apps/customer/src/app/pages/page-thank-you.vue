@@ -12,6 +12,7 @@ import type { ThankYouView } from './fixtures/thank-you'
 import { completion } from '../completion'
 import { flowActions } from '../flow-client'
 import { privacyPath, privacyTitle } from '../privacy'
+import { interactionLabel } from '../walk/interaction-history'
 const props = defineProps<{ view: ThankYouView }>()
 const router = useRouter()
 const form = ref<HTMLFormElement>()
@@ -107,6 +108,11 @@ async function submit() {
           })
         : undefined
     if (closure && !closure.success) return
+    flowActions.recordInteraction({
+      kind: 'submit',
+      screen: { id: props.view.screen, title: interactionLabel(props.view.copy.title) },
+      label: interactionLabel(props.view.copy.submit)
+    })
     const pending = flowActions.submitReport({
       ...(closure?.success ? { closure: closure.data } : {}),
       ...(outcome?.success ? { outcome: outcome.data } : {}),
@@ -127,6 +133,11 @@ async function submit() {
 }
 async function requestHelp() {
   if (busy.value || !props.view.help?.action.enabled) return
+  flowActions.recordInteraction({
+    kind: 'action',
+    screen: { id: props.view.screen, title: interactionLabel(props.view.copy.title) },
+    label: interactionLabel(props.view.help.action.label)
+  })
   const target = await flowActions.requestAnimalHelp()
   if (target) await router.push(flowRoute(target))
 }
@@ -187,6 +198,7 @@ form.customer-thank-you(
               type="radio",
               name="closure-outcome",
               :value="reason.id",
+              v-bind="{ 'data-interaction-answer': reason.label }",
               required,
               class="size-6 shrink-0 accent-primary"
             )
@@ -196,12 +208,13 @@ form.customer-thank-you(
               type="radio",
               :name="'help-outcome-' + groupIndex",
               :value="reason.id",
+              v-bind="{ 'data-interaction-answer': reason.label }",
               class="size-6 shrink-0 accent-primary"
             )
             input(
               v-else,
               v-model="reasons[reason.id]",
-              v-bind="validation.attrs('reason:' + reason.id)",
+              v-bind="{ ...validation.attrs('reason:' + reason.id), 'data-interaction-answer': reason.label }",
               type="checkbox",
               :name="reason.id",
               class="size-6 shrink-0 accent-primary",

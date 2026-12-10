@@ -2,7 +2,9 @@ import {
   parseCaseCommand,
   contactPayloadV1Schema,
   formSnapshotV1Schema,
+  interactionHistorySchema,
   type FormSnapshotV1,
+  type InteractionHistory,
   publicCaseStatusSchema,
   type PublicCaseStatus,
   type TransportCaseCommand,
@@ -37,6 +39,7 @@ export type StoredCase = Readonly<{
   lastError?: ClientError;
   submissionContact?: ContactPayloadV1;
   submissionFormSnapshot?: FormSnapshotV1;
+  submissionInteractionHistory?: InteractionHistory;
 }>;
 
 export type CaseStore = Readonly<{
@@ -98,6 +101,13 @@ export const hydrateStoredCase = (
   if (
     record.submissionFormSnapshot !== undefined &&
     !formSnapshotV1Schema.safeParse(record.submissionFormSnapshot).success
+  )
+    return err(invalidCommand);
+
+  if (
+    record.submissionInteractionHistory !== undefined &&
+    !interactionHistorySchema.safeParse(record.submissionInteractionHistory)
+      .success
   )
     return err(invalidCommand);
 

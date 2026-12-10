@@ -8,6 +8,7 @@ import {
   type AdminCaseSearch,
   type GuidanceContactOption,
   type FormSnapshotV1,
+  type InteractionHistory,
   type ReportOutcome,
   type ReportGuidanceProfile,
 } from "@animal-helper/contracts";
@@ -70,6 +71,7 @@ export type AdminCaseDetail = AdminCaseSummary &
         "dead" | "cruelty" | "other" | "closure" | "species" | "whoHelped"
       >;
       outcome?: ReportOutcome;
+      interactionHistory?: InteractionHistory;
       reporterName: string;
       reporterPhone: string;
       reporterEmail: string;

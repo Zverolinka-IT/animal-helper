@@ -73,7 +73,7 @@ function proceed(action: CrueltyFollowupView['actions'][number]) {
           label(class="flex items-center gap-2")
             input(
               v-model="reasons",
-              v-bind="validation.attrs('reasons')",
+              v-bind="{ ...validation.attrs('reasons'), 'data-interaction-answer': reason.label }",
               type="checkbox",
               :value="reason.id",
               class="size-6 shrink-0 accent-primary",

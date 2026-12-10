@@ -7,6 +7,7 @@ import {
   syntheticLocationPayload,
   type AdminCaseRequest,
   type FormSnapshotV1,
+  type InteractionHistory,
 } from "@animal-helper/contracts";
 import {
   applyCheckoutLocalEnvironment,
@@ -51,7 +52,10 @@ describe.skipIf(databaseUrl === undefined)("admin case transactions", () => {
     await disconnect?.();
   });
 
-  const createCase = async (form: FormSnapshotV1 = syntheticFormSnapshot) => {
+  const createCase = async (
+    form: FormSnapshotV1 = syntheticFormSnapshot,
+    history?: InteractionHistory,
+  ) => {
     const streamId = randomUUID();
     const handle = createApiHandler({
       gateway: createPostgresGateway(sql),
@@ -79,11 +83,15 @@ describe.skipIf(databaseUrl === undefined)("admin case transactions", () => {
         },
       });
     expect((await send("create_draft", 0)).status).toBe(200);
-    for (const [offset, record] of [
+    const records = [
       { kind: "location", privatePayload: syntheticLocationPayload },
       { kind: "form_snapshot", privatePayload: form },
+      ...(history
+        ? [{ kind: "interaction_history", privatePayload: history }]
+        : []),
       { kind: "contact", privatePayload: syntheticContactPayload },
-    ].entries()) {
+    ];
+    for (const [offset, record] of records.entries()) {
       const result = await handle({
         method: "POST",
         pathname: "/commands",
@@ -104,9 +112,44 @@ describe.skipIf(databaseUrl === undefined)("admin case transactions", () => {
       });
       expect(result.status).toBe(200);
     }
-    expect((await send("submit_draft", 4)).status).toBe(200);
+    expect((await send("submit_draft", 1 + records.length)).status).toBe(200);
     return streamId;
   };
+
+  it("returns the private interaction history only in the operator case detail", async () => {
+    const screen = { id: "W18", title: "Synthetic veterinary screen" };
+    const occurredAt = "2026-12-10T12:00:00.000Z";
+    const tap = {
+      kind: "contact_tap" as const,
+      screen,
+      occurredAt,
+      label: "Synthetic clinic",
+      phone: "0910 000 000",
+    };
+    const history: InteractionHistory = {
+      schemaVersion: 1,
+      omitted: 0,
+      entries: [
+        { kind: "screen", screen, occurredAt, from: "W15", back: false },
+        tap,
+        tap,
+      ],
+    };
+    const id = await createCase(syntheticFormSnapshot, history);
+    expect(
+      (await adminCaseDetail(sql, id, email))?.facts.interactionHistory,
+    ).toEqual(history);
+    const list = await adminCaseList(sql, email);
+    expect(list.cases.some((item) => item.streamId === id)).toBe(true);
+    expect(JSON.stringify(list)).not.toContain("Synthetic clinic");
+    expect(JSON.stringify(await getPublicStatus(sql, id))).not.toContain(
+      "Synthetic clinic",
+    );
+    const events = JSON.stringify(await loadRecordedEvents(sql, id));
+    expect(events).toContain("interaction_history");
+    expect(events).not.toContain("Synthetic clinic");
+    expect(events).not.toContain("0910 000 000");
+  });
 
   const request = (
     command: AdminCaseRequest["command"],

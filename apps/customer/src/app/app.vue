@@ -23,6 +23,8 @@ import { computed } from 'vue'
 import { holdScreenHeight, screenEntered, clearScreenScroll } from '@/providers/router/transition-scroll'
 import { focusPageContent } from '@/providers/router/navigation-focus'
 import { isStaging } from './walk/api'
+import { consumeFlowBack, markFlowBack } from './instruction-navigation'
+import { interactionLabel } from './walk/interaction-history'
 onUnmounted(clearScreenScroll)
 
 usePageScrollbars()
@@ -50,7 +52,28 @@ async function leaveFlow() {
   if (target) await router.push(flowRoute(target))
 }
 let pendingPageFocus = false
+let previousPosition = Number(router.options.history.state.position ?? 0)
+function interactionScreen(view: { name?: unknown; path: string }) {
+  if (view.name === 'contact-option') return view.path
+  return typeof view.name === 'string' && /^W\d{2}[a-z]?$/u.test(view.name) ? view.name : undefined
+}
+
 const stopNavigationFocus = router.afterEach((to, from, failure) => {
+  const requestedBack = consumeFlowBack(router, from.path)
+  if (isStaging && !failure) {
+    const position = Number(router.options.history.state.position ?? 0)
+    const id = interactionScreen(to)
+    const fromId = interactionScreen(from)
+    if (id && id !== 'W01' && to.path !== from.path) {
+      flowActions.recordInteraction({
+        kind: 'screen',
+        screen: { id },
+        ...(fromId ? { from: fromId } : {}),
+        back: requestedBack || position < previousPosition
+      })
+    }
+    previousPosition = position
+  }
   if (!failure) void flowActions.rememberGuidePath(to.path)
   if (failure || !from.matched.length || to.path === from.path) return
   if (to.matched.at(-1)?.components?.default === from.matched.at(-1)?.components?.default) {
@@ -59,6 +82,28 @@ const stopNavigationFocus = router.afterEach((to, from, failure) => {
   } else pendingPageFocus = true
 })
 onUnmounted(stopNavigationFocus)
+function onScreenEnter(element: Element) {
+  screenEntered()
+  const id = interactionScreen(route)
+  const title = element.querySelector('h1')?.textContent?.trim()
+  if (isStaging && id && title) flowActions.nameInteractionScreen(id, title)
+}
+function recordScreenAnswer(event: Event) {
+  if (!isStaging || !(event.target instanceof HTMLInputElement)) return
+  const label = event.target.dataset.interactionAnswer
+  const id = interactionScreen(route)
+  if (!label || !id) return
+  flowActions.recordInteraction({
+    kind: 'answer',
+    screen: { id },
+    label: interactionLabel(label),
+    selected: event.target.checked
+  })
+}
+function recordBackIntent(event: MouseEvent) {
+  if (isStaging && event.target instanceof Element && event.target.closest('[data-interaction-back]'))
+    markFlowBack(router)
+}
 function pageTransitionFinished() {
   completionPageReady.value = true
   if (pendingPageFocus) {
@@ -251,14 +296,16 @@ onUnmounted(() => {
     main#main-content.customer-app__main(
       class="mx-auto flex w-full flex-1 flex-col",
       :class="{ 'max-w-[640px]': route.name !== 'privacy' }",
-      tabindex="-1"
+      tabindex="-1",
+      @click.capture="recordBackIntent",
+      @change.capture="recordScreenAnswer"
     )
       RouterView(v-slot="{ Component }")
         Transition(
           name="screen",
           mode="out-in",
           @before-leave="holdScreenHeight",
-          @enter="screenEntered",
+          @enter="onScreenEnter",
           @after-enter="pageTransitionFinished"
         )
           component(

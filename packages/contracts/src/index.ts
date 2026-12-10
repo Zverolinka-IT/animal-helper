@@ -1,4 +1,13 @@
 export {
+  interactionHistoryByteSize,
+  interactionHistoryEntrySchema,
+  interactionHistorySchema,
+  MAX_INTERACTION_HISTORY_BYTES,
+  MAX_INTERACTION_HISTORY_ENTRIES,
+  type InteractionHistory,
+  type InteractionHistoryEntry,
+} from "./interaction-history.js";
+export {
   syntheticAttachContactCommand,
   syntheticAttachFormSnapshotCommand,
   syntheticAttachLocationCommand,

@@ -2,6 +2,7 @@ import {
   parseCaseCommand,
   type ContactPayloadV1,
   type FormSnapshotV1,
+  type InteractionHistory,
   type LocationPayloadV1,
   type MediaRefPayloadV1,
   type TextPayload,
@@ -83,6 +84,19 @@ export const buildAttachLocationCommand = (
     ...envelope(draft, clock),
     privateRecordId: clock.createId(),
     kind: "location",
+    privatePayload: payload,
+  });
+
+export const buildAttachInteractionHistoryCommand = (
+  draft: DraftEnvelope,
+  payload: InteractionHistory,
+  clock: CommandClock,
+): Result<TransportCaseCommand, ClientError> =>
+  parseBuilt({
+    type: "attach_private_data",
+    ...envelope(draft, clock),
+    privateRecordId: clock.createId(),
+    kind: "interaction_history",
     privatePayload: payload,
   });
 

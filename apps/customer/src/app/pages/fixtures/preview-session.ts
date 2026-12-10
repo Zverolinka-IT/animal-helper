@@ -1,4 +1,4 @@
-import type { ContactServiceKey, ReportOutcome } from '@animal-helper/contracts'
+import type { ContactServiceKey, InteractionHistory, ReportOutcome } from '@animal-helper/contracts'
 import { ref } from 'vue'
 import type { AnimalIdentification } from '../../animal-identification'
 import type { LocationPoint } from '../../contracts/forms'
@@ -21,6 +21,7 @@ export const previewSession = ref<{
   adviceReady?: boolean
   completionOutcome?: ReportOutcome['status']
   helpConfirmation?: ReportOutcome['confirmation']
+  interactionHistory?: InteractionHistory
   visitedHelp?: (ContactServiceKey | 'self')[]
   thankYouReturnTarget?: string
   animalDetails?: Record<string, string | string[]>

@@ -1,6 +1,18 @@
 import type { Router } from 'vue-router'
 import { flowRoute } from './flow-route'
 
+const backRequests = new WeakMap<Router, string>()
+
+export function markFlowBack(router: Router) {
+  backRequests.set(router, router.currentRoute.value.path)
+}
+
+export function consumeFlowBack(router: Router, from: string) {
+  const requested = backRequests.get(router)
+  backRequests.delete(router)
+  return requested === from
+}
+
 export const contactScreens = [
   'W15',
   'W15a',
