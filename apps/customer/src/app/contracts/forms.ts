@@ -71,7 +71,7 @@ export type MediaView = {
     prompt: string
     limit: string
     gallery: string
-    pickerHint: string
+    camera: string
     add: string
     remove: string
     removed: string

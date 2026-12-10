@@ -95,7 +95,7 @@ test('retains uploaded media and the unfinished final form when leaving', async 
   await page.getByRole('button', { name: 'Zviera je zranené', exact: true }).click()
   await page.getByRole('button', { name: 'Ukážková mapa — vybrať Dolné Orešany' }).click()
   await page.getByRole('button', { name: 'Potvrdiť polohu' }).click()
-  await page.locator('input[type=file]').first().setInputFiles('src/assets/demo/macka.png')
+  await page.locator('input[type=file][multiple]').setInputFiles('src/assets/demo/macka.png')
   await leave(page)
   await page.getByRole('button', { name: 'Pokračovať', exact: true }).click()
   await expect(page).toHaveURL(/\/w04$/)

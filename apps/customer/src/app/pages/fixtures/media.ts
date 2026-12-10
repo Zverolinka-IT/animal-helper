@@ -24,7 +24,7 @@ export const mediaFixture: MediaView = {
     prompt: 'Nahrajte fotku, video alebo odfoťte zviera.',
     limit: 'Môžete pridať najviac 6 súborov s celkovou veľkosťou do 20 MB.',
     gallery: 'Pridať fotografiu alebo video',
-    pickerHint: 'Vyberte súbor alebo použite fotoaparát.',
+    camera: 'Otvoriť fotoaparát',
     add: 'Pridať',
     remove: 'Odstrániť súbor',
     removed: 'Súbor bol odstránený',
