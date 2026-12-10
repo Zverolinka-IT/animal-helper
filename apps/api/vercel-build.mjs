@@ -34,7 +34,7 @@ if (staging) {
   await run("pnpm", ["--filter", "@animal-helper/customer", "build"], {
     ...process.env,
     VITE_ANIMAL_HELPER_STAGING: "1",
-    VITE_GOOGLE_MAPS_API_KEY: "",
+    VITE_GOOGLE_MAPS_API_KEY: process.env.STAGING_GOOGLE_MAPS_API_KEY ?? "",
   });
   await run("cp", ["-R", "../customer/dist/.", "static/"]);
   await run("mkdir", ["-p", "static/backoffice"]);

@@ -118,7 +118,13 @@ describe.skipIf(!base)("animal photo suggestion endpoint", () => {
     const { authorization } = await draft();
     const response = await request(authorization, {
       jpeg,
-      kindKeys: ["domestic_dog", "domestic_dog", "not-a-catalogue-key"],
+      kindKeys: [
+        "domestic_dog",
+        "domestic_dog",
+        "a0145",
+        "exotic_exotic_lizard",
+        "not-a-catalogue-key",
+      ],
     });
     expect(response.status).toBe(200);
     expect(response.headers.get("cache-control")).toBe("no-store");
@@ -135,11 +141,22 @@ describe.skipIf(!base)("animal photo suggestion endpoint", () => {
     if (typeof options?.body !== "string") throw new Error("Missing JSON body");
     const payload = JSON.parse(options.body) as {
       input: { content: { image_url: string }[] }[];
+      questions: {
+        instructions: string;
+        choices: { value: string; description: string }[];
+      }[];
     };
     expect(payload).toMatchObject({
       model: "openai/gpt-6-luna-decisions",
       questions: [
-        { choices: [{ value: "domestic_dog" }, { value: "unknown" }] },
+        {
+          choices: [
+            { value: "domestic_dog" },
+            { value: "a0145" },
+            { value: "exotic_exotic_lizard" },
+            { value: "unknown" },
+          ],
+        },
       ],
       providerOptions: {
         gateway: {
@@ -150,6 +167,10 @@ describe.skipIf(!base)("animal photo suggestion endpoint", () => {
         },
       },
     });
+    const question = payload.questions[0];
+    expect(question?.instructions).toContain("Use a broad catalogue entry");
+    expect(question?.choices[1]?.description).toContain("common wild lizard");
+    expect(question?.choices[2]?.description).toContain("exotic pet");
     const imageUrl = payload.input[0]?.content[0]?.image_url;
     const base64 = imageUrl?.split(",")[1];
     if (!base64) throw new Error("Missing JPEG data");

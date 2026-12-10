@@ -3,7 +3,8 @@
 The staff-only staging site serves the customer app at `/`, the operator app at
 `/backoffice/`, and their APIs on the same origin. Both apps show a **TEST**
 banner. Staging uses synthetic reports and public animal photos. The staging
-customer build uses the sample map and suppresses phone links.
+customer build suppresses phone links and uses the sample map when a staging
+Google Maps key is absent.
 
 ## Provisioning
 
@@ -31,6 +32,7 @@ customer build uses the sample map and suppresses phone links.
 | `CAPABILITY_PEPPER`                                                       | Fresh random secret of at least 32 bytes encoded as hex |
 | `BLOB_STORE_ID`, `STAGING_BLOB_STORE_ID`                                  | The same staging-only Blob store ID                     |
 | `BLOB_READ_WRITE_TOKEN`                                                   | A read/write token for the staging-only Blob store      |
+| `STAGING_GOOGLE_MAPS_API_KEY`                                             | Optional browser key restricted to the staging origin   |
 | `ANIMAL_PHOTO_SUGGESTION_ENABLED`, `VITE_ANIMAL_PHOTO_SUGGESTION_ENABLED` | Set both to `1` for the AI pilot                        |
 
 Blob OIDC rejected the custom `staging` environment, so use a token scoped to
@@ -42,6 +44,13 @@ available. Verify EU inference and zero data retention with a public photo.
 Vercel runs scheduled jobs in its Production environment. Leave delivery
 credentials and mail workers disconnected. A future email delivery test should
 use a test inbox.
+
+For live maps and address search, create a separate staging browser key in
+Google Cloud. Restrict its website access to
+`https://animal-helper-test-zverolinka.vercel.app/*` and its API access to Maps
+JavaScript API, Places API (New), and Geocoding API. Set the key as
+`STAGING_GOOGLE_MAPS_API_KEY` in the custom Vercel `staging` environment and
+redeploy to include it in the customer bundle.
 
 ## Deploy and test
 
