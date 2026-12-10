@@ -1,0 +1,125 @@
+Let's commit, push and deploy this
+
+---
+
+How can we turn it on, when we want in the future, it's just a env var flag ?
+
+---
+
+Why does the admin need the flag as well ?
+
+---
+
+I think it would be really great to have completely isolated test environment, what would it take ?
+
+---
+
+Let's implement this
+
+---
+
+What's the question ?
+
+---
+
+No, use existing team
+
+---
+
+No !
+
+---
+
+Not my personal team, fuck, use zverolinka team
+
+---
+
+This -> https://vercel.com/zverolinka
+
+---
+
+I think the best deployment practice would be then separate branch for staging and existing main for prod
+
+---
+
+Draft the instruction message for Lenka, she is github admin for zverolinka, but she is not very technical, so please make it super clear
+
+---
+
+Give me that to clipboard
+
+---
+
+Perfect, sent, can we do something in the meantime ?
+
+---
+
+Wait, aren't we on paid pro tier in vercel ?
+
+---
+
+So we need to top-up credits there ?
+
+---
+
+Draft an email for lenka, explaining that
+
+---
+
+Give me that to clipboard
+
+---
+
+UTF-8 please
+
+---
+
+Perfect, now one last bug to solve for today, photo upload works nicely, but only uploading/selecting saved photo, not taking a photo directly with camera, can we implement that ?
+
+---
+
+Commit, push and deploy (both prod and staging)
+
+---
+
+It works but the button which opens the camera has no label/wording
+
+---
+
+Perfect, Lenka also did both things we requested through email -> AI Credits are topped and Vercel is allowed for staging
+
+---
+
+When I go here, I'm immediatelly redirected to vercel login -> https://animal-helper-test-zverolinka.vercel.app
+
+---
+
+Ok, now it works, but maps in staging don't work, I guess I need to adjust google refferer there. Also, while AI could classify dog, it couldn't classify lizard
+
+---
+
+Walk me through google maps browser key creation
+
+---
+
+Done
+
+---
+
+Let's draft message for lenka about the staging environment (explaining the need to log-in there even for the customer app) and that AI detection is enabled there
+
+---
+
+Give me that to clipboard, UTF-8
+
+---
+
+Let's now assess the email from yesterday from Lenka about admin improvements, what everything was implemented ?
+
+---
+
+Don't we already use event sourcing architecture for the case workflow, eq wouldn't that help us with capturing the interaction history ?
+
+---
+
+Perfect, let's implement this, first only in the staging branch, where we will test it
