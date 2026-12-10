@@ -1,0 +1,42 @@
+{
+  "cli_version": "0.9.0",
+  "checkpoint_id": "01M9FNS11EX52E7NDT1RVXPY2E",
+  "session_id": "01a25e51-0f1f-7282-bddc-a4f6637bb486",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-10T09:50:40.539411Z",
+  "branch": "staging",
+  "checkpoints_count": 4,
+  "save_step_count": 1,
+  "files_touched": [
+    "apps/api/src/env.ts",
+    "apps/api/src/report-media.ts",
+    "apps/api/src/staging-data-cli.ts",
+    "docs/operations/staging.md"
+  ],
+  "agent": "Codex",
+  "model": "gpt-6.2-sol",
+  "turn_id": "0bd05e63567c",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 721723,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 66681344,
+    "output_tokens": 129533,
+    "api_call_count": 268
+  },
+  "session_metrics": {
+    "turn_count": 6
+  },
+  "initial_attribution": {
+    "calculated_at": "2026-12-10T09:50:40.013513Z",
+    "agent_lines": 0,
+    "agent_removed": 0,
+    "human_added": 11,
+    "human_modified": 11,
+    "human_removed": 0,
+    "total_committed": 11,
+    "total_lines_changed": 22,
+    "agent_percentage": 0,
+    "metric_version": 2
+  }
+}
