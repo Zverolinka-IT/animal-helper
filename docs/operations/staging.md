@@ -30,14 +30,18 @@ customer build uses the sample map and suppresses phone links.
 | `ADMIN_ORIGIN`                                                            | Exact staging HTTPS origin                              |
 | `CAPABILITY_PEPPER`                                                       | Fresh random secret of at least 32 bytes encoded as hex |
 | `BLOB_STORE_ID`, `STAGING_BLOB_STORE_ID`                                  | The same staging-only Blob store ID                     |
+| `BLOB_READ_WRITE_TOKEN`                                                   | A read/write token for the staging-only Blob store      |
 | `ANIMAL_PHOTO_SUGGESTION_ENABLED`, `VITE_ANIMAL_PHOTO_SUGGESTION_ENABLED` | Set both to `1` for the AI pilot                        |
 
-Use the staging project's Vercel OIDC credential for Blob and AI Gateway. The
-API caps staging inference at 30 calls across all drafts between resets. Use a
-project-level AI Gateway budget where available. Verify EU inference and zero
-data retention with a public photo. Vercel runs scheduled jobs in its Production
-environment. Leave delivery credentials and mail workers disconnected. A future
-email delivery test should use a test inbox.
+Blob OIDC rejected the custom `staging` environment, so use a token scoped to
+its private store. The API checks that the token belongs to that store. AI
+Gateway uses the staging project's Vercel OIDC credential and requires credits
+for the configured Decisions model. The API caps staging inference at 30 calls
+across all drafts between resets. Use a project-level AI Gateway budget where
+available. Verify EU inference and zero data retention with a public photo.
+Vercel runs scheduled jobs in its Production environment. Leave delivery
+credentials and mail workers disconnected. A future email delivery test should
+use a test inbox.
 
 ## Deploy and test
 

@@ -16,6 +16,7 @@ import {
 import { del, list } from "@vercel/blob";
 import postgres, { type Sql } from "postgres";
 
+import { blobTokenStoreId } from "./env.js";
 import { createPostgresGateway } from "./gateway.js";
 import { createApiHandler } from "./handler.js";
 
@@ -37,10 +38,7 @@ try {
   if (operation === "reset") {
     const token = process.env.BLOB_READ_WRITE_TOKEN;
     const storeId = process.env.STAGING_BLOB_STORE_ID;
-    const tokenStoreId = /^vercel_blob_rw_([a-z0-9]+)_/iu.exec(
-      token ?? "",
-    )?.[1];
-    if (!token || !storeId || storeId !== `store_${tokenStoreId ?? ""}`) {
+    if (!token || !storeId || storeId !== blobTokenStoreId(token)) {
       throw new Error(
         "Reset requires a read/write token for the dedicated staging Blob store.",
       );

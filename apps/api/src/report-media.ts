@@ -46,6 +46,8 @@ const previewPath = (pathname: string) => `${pathname}.preview.jpg`;
 const credentials = (oidcToken: string | undefined) => {
   const { BLOB_STORE_ID: storeId, BLOB_READ_WRITE_TOKEN: token } = process.env;
   const abortSignal = AbortSignal.timeout(5_000);
+  if (process.env.DATABASE_ENVIRONMENT === "staging" && token)
+    return { token, abortSignal };
   if (storeId)
     return { storeId, abortSignal, ...(oidcToken ? { oidcToken } : {}) };
   if (token) return { token, abortSignal };
