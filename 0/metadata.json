@@ -1,0 +1,81 @@
+{
+  "cli_version": "0.9.0",
+  "checkpoint_id": "01M9GN2TH98QFYHP4Z991AR6V7",
+  "session_id": "01a25e51-0f1f-7282-bddc-a4f6637bb486",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-10T18:57:48.405728Z",
+  "branch": "staging",
+  "checkpoints_count": 7,
+  "save_step_count": 1,
+  "files_touched": [
+    "apps/api/test/admin-cases.integration.test.ts",
+    "apps/backoffice/src/api.ts",
+    "apps/backoffice/src/components/CaseInteractionHistory.vue",
+    "apps/backoffice/src/screens/CaseScreen.vue",
+    "apps/backoffice/test/report-facts.test.ts",
+    "apps/customer/e2e/tests/stray-report.spec.ts",
+    "apps/customer/src/app/app.vue",
+    "apps/customer/src/app/components/flow-navigation.vue",
+    "apps/customer/src/app/instruction-navigation.ts",
+    "apps/customer/src/app/pages/fixtures/preview-session.ts",
+    "apps/customer/src/app/pages/page-animal-details.vue",
+    "apps/customer/src/app/pages/page-animal-groups.vue",
+    "apps/customer/src/app/pages/page-cruelty-followup.vue",
+    "apps/customer/src/app/pages/page-cruelty.vue",
+    "apps/customer/src/app/pages/page-instructions.vue",
+    "apps/customer/src/app/pages/page-thank-you.vue",
+    "apps/customer/src/app/walk/adapter.ts",
+    "apps/customer/src/app/walk/interaction-history.ts",
+    "docs/operations/staging.md",
+    "packages/client/src/commands.ts",
+    "packages/client/src/session.ts",
+    "packages/client/src/store.ts",
+    "packages/client/test/session.test.ts",
+    "packages/contracts/src/case-commands.ts",
+    "packages/contracts/src/index.ts",
+    "packages/contracts/src/interaction-history.ts",
+    "packages/contracts/src/private-payloads.ts",
+    "packages/domain/src/case/recorded.ts",
+    "packages/domain/src/case/types.ts",
+    "packages/event-store/src/admin-case.ts",
+    "supabase/migrations/20261210130000_case_interaction_history.sql"
+  ],
+  "agent": "Codex",
+  "model": "gpt-6.2-sol",
+  "turn_id": "05c8ea978731",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 1257872,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 125549824,
+    "output_tokens": 216888,
+    "api_call_count": 542
+  },
+  "session_metrics": {
+    "turn_count": 24
+  },
+  "initial_attribution": {
+    "calculated_at": "2026-12-10T18:57:47.910623Z",
+    "agent_lines": 0,
+    "agent_removed": 0,
+    "human_added": 702,
+    "human_modified": 60,
+    "human_removed": 0,
+    "total_committed": 702,
+    "total_lines_changed": 762,
+    "agent_percentage": 0,
+    "metric_version": 2
+  },
+  "prompt_attributions": [
+    {
+      "checkpoint_number": 2,
+      "user_lines_added": 16,
+      "user_lines_removed": 0,
+      "agent_lines_added": 0,
+      "agent_lines_removed": 0,
+      "user_added_per_file": {
+        ".cursor/mcp.json": 16
+      }
+    }
+  ]
+}

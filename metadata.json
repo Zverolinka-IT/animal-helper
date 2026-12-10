@@ -1,0 +1,56 @@
+{
+  "cli_version": "0.9.0",
+  "checkpoint_id": "01M9GN2TH98QFYHP4Z991AR6V7",
+  "strategy": "manual-commit",
+  "branch": "staging",
+  "checkpoints_count": 7,
+  "files_touched": [
+    "apps/api/test/admin-cases.integration.test.ts",
+    "apps/backoffice/src/api.ts",
+    "apps/backoffice/src/components/CaseInteractionHistory.vue",
+    "apps/backoffice/src/screens/CaseScreen.vue",
+    "apps/backoffice/test/report-facts.test.ts",
+    "apps/customer/e2e/tests/stray-report.spec.ts",
+    "apps/customer/src/app/app.vue",
+    "apps/customer/src/app/components/flow-navigation.vue",
+    "apps/customer/src/app/instruction-navigation.ts",
+    "apps/customer/src/app/pages/fixtures/preview-session.ts",
+    "apps/customer/src/app/pages/page-animal-details.vue",
+    "apps/customer/src/app/pages/page-animal-groups.vue",
+    "apps/customer/src/app/pages/page-cruelty-followup.vue",
+    "apps/customer/src/app/pages/page-cruelty.vue",
+    "apps/customer/src/app/pages/page-instructions.vue",
+    "apps/customer/src/app/pages/page-thank-you.vue",
+    "apps/customer/src/app/walk/adapter.ts",
+    "apps/customer/src/app/walk/interaction-history.ts",
+    "docs/operations/staging.md",
+    "packages/client/src/commands.ts",
+    "packages/client/src/session.ts",
+    "packages/client/src/store.ts",
+    "packages/client/test/session.test.ts",
+    "packages/contracts/src/case-commands.ts",
+    "packages/contracts/src/index.ts",
+    "packages/contracts/src/interaction-history.ts",
+    "packages/contracts/src/private-payloads.ts",
+    "packages/domain/src/case/recorded.ts",
+    "packages/domain/src/case/types.ts",
+    "packages/event-store/src/admin-case.ts",
+    "supabase/migrations/20261210130000_case_interaction_history.sql"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 1257872,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 125549824,
+    "output_tokens": 216888,
+    "api_call_count": 542
+  }
+}
