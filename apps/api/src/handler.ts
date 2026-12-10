@@ -124,6 +124,7 @@ export const createApiHandler = (options: ApiHandlerOptions) => {
       const cleaned = await cleanReportMedia(
         options.sql,
         request.authorization,
+        request.vercelOidcToken,
       );
       return cleaned
         ? withHeaders(200, { ok: true }, undefined)
@@ -157,7 +158,15 @@ export const createApiHandler = (options: ApiHandlerOptions) => {
             : { ok: false },
           corsOrigin,
         );
-      } catch {
+      } catch (error) {
+        if (process.env.DATABASE_ENVIRONMENT === "staging") {
+          console.warn("Staging media request failed", {
+            route: request.pathname,
+            errorType:
+              error instanceof Error ? error.constructor.name : "unknown",
+            hasOidcToken: Boolean(request.vercelOidcToken),
+          });
+        }
         return withHeaders(503, { ok: false }, corsOrigin);
       }
     }

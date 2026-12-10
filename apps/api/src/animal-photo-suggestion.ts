@@ -130,7 +130,14 @@ async function classifyJpeg(
       },
     }),
   });
-  if (!response.ok) return { status: 503 } as const;
+  if (!response.ok) {
+    if (process.env.DATABASE_ENVIRONMENT === "staging") {
+      console.warn("Staging AI Gateway request failed", {
+        status: response.status,
+      });
+    }
+    return { status: 503 } as const;
+  }
 
   const result = (await response.json()) as { answers?: unknown[] } | null;
   const answer = Array.isArray(result?.answers)
@@ -169,7 +176,12 @@ export async function suggestAnimalFromPhoto(
     process.env.AI_GATEWAY_API_KEY?.trim() ||
     request.vercelOidcToken ||
     process.env.VERCEL_OIDC_TOKEN?.trim();
-  if (!token) return { status: 503 } as const;
+  if (!token) {
+    if (process.env.DATABASE_ENVIRONMENT === "staging") {
+      console.warn("Staging AI Gateway credentials are unavailable");
+    }
+    return { status: 503 } as const;
+  }
 
   const parsed = parseCapabilityHeader(request.authorization);
   if (!parsed.ok) return { status: 404 } as const;
