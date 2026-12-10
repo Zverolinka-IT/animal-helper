@@ -296,7 +296,7 @@ onUnmounted(() => items.value.forEach(item => URL.revokeObjectURL(item.url)))
               ) {{ view.props.gallery }}
               button(
                 type="button",
-                class="ui-button w-full rounded-control border border-primary-light p-4 text-button disabled:opacity-50",
+                class="ui-button w-full rounded-control border border-primary-light bg-surface p-4 text-button text-primary disabled:opacity-50",
                 :disabled="!view.allowedActions.includes('pick')",
                 @click="camera?.click()"
               ) {{ view.props.camera }}
