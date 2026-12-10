@@ -67,4 +67,5 @@ export type InteractionHistoryEntry = z.infer<
 export type InteractionHistory = z.infer<typeof historyShape>;
 
 export const interactionHistoryByteSize = (history: InteractionHistory) =>
-  new TextEncoder().encode(JSON.stringify(history)).byteLength;
+  // Each percent-encoded UTF-8 byte is represented by one three-character escape.
+  encodeURI(JSON.stringify(history)).replace(/%[0-9A-F]{2}/g, "_").length;
