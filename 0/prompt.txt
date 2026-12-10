@@ -1,5 +1,1 @@
-Let's assess whether it would be easy to use vercel LLM call to perform auto-classification of uploaded photo of the animal
-
----
-
-Let's implement this
+Let's commit, push and deploy this
