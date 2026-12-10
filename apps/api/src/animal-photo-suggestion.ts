@@ -20,6 +20,7 @@ const model = "openai/gpt-6-luna-decisions";
 const questionName = "animal_kind";
 const minimumConfidence = 0.8;
 const maximumAttempts = 6;
+const stagingAttemptLimit = 30;
 
 async function reserveAttempt(
   sql: Sql,
@@ -29,6 +30,15 @@ async function reserveAttempt(
 ) {
   return sql.begin(async (transaction) => {
     const tx = transaction as unknown as Sql;
+    if (process.env.DATABASE_ENVIRONMENT === "staging") {
+      // Share the staging cap across all reporters and function instances.
+      await tx`select pg_advisory_xact_lock(318412)`;
+      const [limit] = await tx<{ remaining: boolean }[]>`
+        select coalesce(sum(animal_photo_suggestion_attempts), 0) < ${stagingAttemptLimit} as remaining
+        from ah.streams
+      `;
+      if (!limit?.remaining) return false;
+    }
     await tx`select stream_id from ah.streams where stream_id = ${streamId} for update`;
     const rows = await tx`
       update ah.streams

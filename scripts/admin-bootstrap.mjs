@@ -23,7 +23,10 @@ const stripTypesResolve = pathToFileURL(
 ).href;
 
 const cwd = repositoryRoot;
-if (process.env.DATABASE_ENVIRONMENT !== "production") {
+if (
+  process.env.DATABASE_ENVIRONMENT !== "production" &&
+  process.env.DATABASE_ENVIRONMENT !== "staging"
+) {
   applyCheckoutLocalEnvironment(cwd, process.env);
   if (
     process.env.DATABASE_URL === undefined ||

@@ -7,6 +7,7 @@ import postgres from "postgres";
 
 import {
   bootstrapOperator,
+  assertStagingDatabaseConfig,
   createSqlOptions,
   deleteOperatorPasskeys,
   grantOperatorManagement,
@@ -31,6 +32,9 @@ if (email === undefined || email.length === 0) {
   if (config === undefined) {
     throw new Error("ADMIN_ORIGIN is required to bootstrap an operator.");
   }
+  if (config.environment === "staging") {
+    assertStagingDatabaseConfig(process.env);
+  }
 
   const sql = postgres(resolveDatabaseUrl(process.env), {
     ...createSqlOptions(process.env, { max: 1 }),
@@ -54,7 +58,10 @@ if (email === undefined || email.length === 0) {
         );
       }
       const token = await bootstrapOperator(sql, email);
-      const url = new URL(config.origin);
+      const url = new URL(
+        config.environment === "staging" ? "/backoffice/" : "/",
+        config.origin,
+      );
       url.hash = `bootstrap=${token}`;
       const directory = await mkdtemp(
         path.join(tmpdir(), "ah-operator-setup-"),

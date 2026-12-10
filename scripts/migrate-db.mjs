@@ -95,7 +95,10 @@ export async function runDatabaseMigrations(options = {}) {
  * @param {NodeJS.ProcessEnv} [baseEnv]
  */
 async function resolveMigrationEnvironment(cwd, baseEnv = process.env) {
-  if (baseEnv.DATABASE_ENVIRONMENT === "production") {
+  if (
+    baseEnv.DATABASE_ENVIRONMENT === "production" ||
+    baseEnv.DATABASE_ENVIRONMENT === "staging"
+  ) {
     return { ...baseEnv };
   }
 

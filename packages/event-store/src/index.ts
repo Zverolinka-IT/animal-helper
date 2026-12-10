@@ -49,6 +49,7 @@ export {
 } from "./migrations.js";
 export {
   assertDatabaseUrlDoesNotOverrideTls,
+  assertStagingDatabaseConfig,
   assertSqlDatabaseName,
   createSqlOptions,
   databaseTarget,

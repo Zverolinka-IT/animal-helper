@@ -178,6 +178,16 @@ describe.skipIf(!base)("animal photo suggestion endpoint", () => {
     expect(provider).not.toHaveBeenCalled();
   });
 
+  it("enforces a shared limit across staging drafts", async () => {
+    enable();
+    vi.stubEnv("DATABASE_ENVIRONMENT", "staging");
+    const used = await draft();
+    await sql`update ah.streams set animal_photo_suggestion_attempts = 30 where stream_id = ${used.streamId}`;
+    const { authorization } = await draft();
+    expect((await request(authorization)).status).toBe(429);
+    expect(provider).not.toHaveBeenCalled();
+  });
+
   it("abstains on doubtful answers and enforces the same attempt limit across concurrent requests", async () => {
     enable();
     provider.mockResolvedValueOnce(

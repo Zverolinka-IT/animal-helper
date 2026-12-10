@@ -1,6 +1,7 @@
 import postgres from "postgres";
 
 import {
+  assertStagingDatabaseConfig,
   createSqlOptions,
   readDatabaseName,
   resolveMigrationUrl,
@@ -16,6 +17,9 @@ if (args.some((arg) => arg !== "--check")) {
   throw new Error("Usage: migrate-cli.ts [--check]");
 }
 
+if (process.env.DATABASE_ENVIRONMENT === "staging") {
+  assertStagingDatabaseConfig(process.env);
+}
 const databaseUrl = resolveMigrationUrl(process.env);
 const sql = postgres(databaseUrl, createSqlOptions(process.env, { max: 1 }));
 

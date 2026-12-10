@@ -1,4 +1,7 @@
-import { applyCheckoutLocalEnvironment } from "@animal-helper/event-store";
+import {
+  applyCheckoutLocalEnvironment,
+  assertStagingDatabaseConfig,
+} from "@animal-helper/event-store";
 
 export type ApiEnv = Readonly<{
   databaseUrl: string;
@@ -13,6 +16,18 @@ export const loadLocalEnvFiles = (repositoryRoot: string): void => {
 };
 
 export const loadApiEnv = (env: NodeJS.ProcessEnv): ApiEnv => {
+  if (env.DATABASE_ENVIRONMENT === "staging") {
+    assertStagingDatabaseConfig(env);
+    if (
+      !env.ADMIN_ORIGIN ||
+      !env.BLOB_STORE_ID ||
+      env.BLOB_STORE_ID !== env.STAGING_BLOB_STORE_ID
+    ) {
+      throw new Error(
+        "Staging requires a dedicated admin origin and Blob store.",
+      );
+    }
+  }
   const databaseUrl = env.DATABASE_URL;
   const capabilityPepper = env.CAPABILITY_PEPPER;
 

@@ -45,4 +45,20 @@ describe("fetch transport", () => {
     expect(calls[1]?.init.method).toBe("GET");
     expect(calls[1]?.init.body).toBeUndefined();
   });
+
+  it("can forward a staging sign-in cookie to a same-origin API", async () => {
+    const transport = createFetchTransport({
+      baseUrl: "",
+      credentials: "same-origin",
+      fetch: (url, options) => {
+        expect(url).toBe("/status");
+        expect(options.credentials).toBe("same-origin");
+        return Promise.resolve({
+          status: 200,
+          json: () => Promise.resolve({}),
+        });
+      },
+    });
+    await transport.getStatus({ authorization: "Capability test" });
+  });
 });

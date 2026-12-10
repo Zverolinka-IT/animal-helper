@@ -14,6 +14,9 @@ operational responsibilities that must not remain implicit.
 No database copy flows from production to preview or local. Synthetic generators
 must cover debugging and demos.
 
+The [hosted staging runbook](staging.md) covers the protected end-to-end test
+site, its dedicated infrastructure, and the synthetic-data reset.
+
 ## Deployment
 
 1. CI verifies format, lint, type checks, unit/integration tests, build,

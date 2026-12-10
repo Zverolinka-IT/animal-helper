@@ -42,7 +42,7 @@ import type { SelfHelpBlock, SelfHelpView } from '../pages/fixtures/self-help'
 import type { HomeView } from '../pages/home-view'
 import { previewSession } from '../preview-flow'
 import { notify } from '../toasts'
-import { apiBaseUrl } from './api'
+import { apiBaseUrl, apiCredentials } from './api'
 import { createWalkCheckpoint, type WalkCheckpoint, type WalkCheckpointStore } from './checkpoint'
 import { clinicGroupsFor } from './clinic-groups'
 import { injuredHelpSections, injuredRouteFor, injuredScreens, nextInjuredScreen, warningItems } from './injured-route'
@@ -1139,7 +1139,7 @@ async function fetchPublishedGuidance(): Promise<PublicGuidance> {
   try {
     const response = await fetch(`${apiBaseUrl()}/guidance`, {
       method: 'GET',
-      credentials: 'omit',
+      credentials: apiCredentials,
       cache: 'no-store',
       signal: AbortSignal.timeout(12_000)
     })
@@ -1151,7 +1151,7 @@ async function fetchPublishedGuidance(): Promise<PublicGuidance> {
 }
 
 const durableBrowser = import.meta.env.MODE !== 'test' && typeof indexedDB !== 'undefined'
-const browserTransport = createFetchTransport({ baseUrl: apiBaseUrl() })
+const browserTransport = createFetchTransport({ baseUrl: apiBaseUrl(), credentials: apiCredentials })
 
 export const walkFlowActions = createWalkActions({
   session: createCaseSession({

@@ -34,7 +34,10 @@ export const applyCheckoutLocalEnvironment = (
   repositoryRoot: string,
   env: NodeJS.ProcessEnv = process.env,
 ): void => {
-  if (env.DATABASE_ENVIRONMENT === "production") {
+  if (
+    env.DATABASE_ENVIRONMENT === "production" ||
+    env.DATABASE_ENVIRONMENT === "staging"
+  ) {
     return;
   }
 

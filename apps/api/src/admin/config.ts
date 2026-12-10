@@ -12,7 +12,7 @@ export type AdminCookie = Readonly<{
 }>;
 
 export type AdminConfig = Readonly<{
-  environment: "local" | "production";
+  environment: "local" | "staging" | "production";
   origin: string;
   rpId: string;
   expectedHost: string;
@@ -26,13 +26,15 @@ export type AdminConfig = Readonly<{
 export const loadAdminConfig = (
   env: NodeJS.ProcessEnv,
 ): AdminConfig | undefined => {
+  const configuredEnvironment = env.DATABASE_ENVIRONMENT;
   const environment =
-    env.DATABASE_ENVIRONMENT === "production" ? "production" : "local";
+    configuredEnvironment === "production" ||
+    configuredEnvironment === "staging"
+      ? configuredEnvironment
+      : "local";
+  const hosted = environment !== "local";
   const configured = env.ADMIN_ORIGIN?.trim();
-  if (
-    environment === "production" &&
-    (configured === undefined || configured.length === 0)
-  ) {
+  if (hosted && (configured === undefined || configured.length === 0)) {
     return undefined;
   }
 
@@ -53,9 +55,9 @@ export const loadAdminConfig = (
     );
   }
 
-  if (environment === "production") {
+  if (hosted) {
     if (url.protocol !== "https:") {
-      throw new Error("Production ADMIN_ORIGIN must use https");
+      throw new Error("Hosted ADMIN_ORIGIN must use https");
     }
   } else if (
     url.protocol !== "http:" ||
@@ -66,11 +68,8 @@ export const loadAdminConfig = (
 
   const suffix = createHash("sha256").update(origin).digest("hex").slice(0, 10);
   const cookie: AdminCookie = {
-    name:
-      environment === "production"
-        ? "__Host-ah_admin"
-        : `ah_dev_admin_${suffix}`,
-    secure: environment === "production",
+    name: hosted ? "__Host-ah_admin" : `ah_dev_admin_${suffix}`,
+    secure: hosted,
     sameSite: "Strict",
   };
 

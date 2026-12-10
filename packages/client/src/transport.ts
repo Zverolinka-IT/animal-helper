@@ -19,7 +19,7 @@ export type FetchLike = (
     method: string;
     headers: Readonly<Record<string, string>>;
     body?: string;
-    credentials: "omit";
+    credentials: "omit" | "same-origin";
     signal?: AbortSignal;
   },
 ) => Promise<{
@@ -41,9 +41,11 @@ const readJson = async (
 
 export const createFetchTransport = (options: {
   baseUrl: string;
+  credentials?: "omit" | "same-origin";
   fetch?: FetchLike;
 }): ApiTransport => {
   const baseUrl = trimBaseUrl(options.baseUrl);
+  const credentials = options.credentials ?? "omit";
   const fetchImpl: FetchLike =
     options.fetch ?? ((url, init) => fetch(url, init));
 
@@ -57,7 +59,7 @@ export const createFetchTransport = (options: {
           "content-type": "application/json",
         },
         body: JSON.stringify(command),
-        credentials: "omit",
+        credentials,
         signal: AbortSignal.timeout(12_000),
       });
 
@@ -70,7 +72,7 @@ export const createFetchTransport = (options: {
           accept: "application/json",
           authorization,
         },
-        credentials: "omit",
+        credentials,
         signal: AbortSignal.timeout(12_000),
       });
 

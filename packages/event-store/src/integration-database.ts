@@ -32,7 +32,10 @@ export const deriveIntegrationDatabaseUrl = (
 export const resolveIntegrationDatabaseUrl = (
   env: NodeJS.ProcessEnv,
 ): string | undefined => {
-  if (env.DATABASE_ENVIRONMENT === "production") {
+  if (
+    env.DATABASE_ENVIRONMENT === "production" ||
+    env.DATABASE_ENVIRONMENT === "staging"
+  ) {
     return undefined;
   }
 

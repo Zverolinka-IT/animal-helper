@@ -22,6 +22,7 @@ import { usePageScrollbars } from '@/plugins/overlay-scrollbars'
 import { computed } from 'vue'
 import { holdScreenHeight, screenEntered, clearScreenScroll } from '@/providers/router/transition-scroll'
 import { focusPageContent } from '@/providers/router/navigation-focus'
+import { isStaging } from './walk/api'
 onUnmounted(clearScreenScroll)
 
 usePageScrollbars()
@@ -212,6 +213,10 @@ onUnmounted(() => {
       class="sticky top-0 z-30 shrink-0 bg-surface px-[15px] pt-[max(16px,env(safe-area-inset-top))] pb-5 shadow-[0_2px_8px_rgb(37_42_49/8%)] supports-backdrop-filter:bg-surface/80 supports-backdrop-filter:backdrop-blur-md",
       :class="{ 'md:grid md:min-h-24 md:content-center md:px-10 md:py-0': route.name === 'privacy' }"
     )
+      p(
+        v-if="isStaging",
+        class="mb-2 rounded bg-amber-100 px-3 py-1 text-center text-sm font-bold text-amber-900"
+      ) TEST · Iba testovacie údaje
       .customer-app__header-row(class="flex min-h-11 items-center justify-between")
         RouterLink(
           :to="shell.homeTarget",
