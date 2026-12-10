@@ -1,0 +1,57 @@
+{
+  "cli_version": "0.9.0",
+  "checkpoint_id": "01M9FMSE9M3ZNQM272RNGD1AVA",
+  "strategy": "manual-commit",
+  "branch": "staging",
+  "checkpoints_count": 4,
+  "files_touched": [
+    "apps/api/src/admin/bootstrap-cli.ts",
+    "apps/api/src/admin/config.ts",
+    "apps/api/src/animal-photo-suggestion.ts",
+    "apps/api/src/env.ts",
+    "apps/api/src/staging-data-cli.ts",
+    "apps/api/test/admin-config.test.ts",
+    "apps/api/test/animal-photo-suggestion.integration.test.ts",
+    "apps/api/vercel-build.mjs",
+    "apps/api/vercel.json",
+    "apps/backoffice/src/App.vue",
+    "apps/backoffice/src/main.ts",
+    "apps/backoffice/src/router.ts",
+    "apps/customer/src/app/app.vue",
+    "apps/customer/src/app/pages/fixtures/contacts.ts",
+    "apps/customer/src/app/walk/adapter.ts",
+    "apps/customer/src/app/walk/api.ts",
+    "apps/customer/src/app/walk/report-media.ts",
+    "apps/customer/src/env.d.ts",
+    "docs/operations/runbook.md",
+    "docs/operations/staging.md",
+    "package.json",
+    "packages/client/src/transport.ts",
+    "packages/client/test/transport.test.ts",
+    "packages/event-store/src/connection.ts",
+    "packages/event-store/src/index.ts",
+    "packages/event-store/src/integration-database.ts",
+    "packages/event-store/src/local-env.ts",
+    "packages/event-store/src/migrate-cli.ts",
+    "packages/event-store/test/connection.test.ts",
+    "scripts/admin-bootstrap.mjs",
+    "scripts/migrate-db.mjs",
+    "scripts/staging-deploy.mjs"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 370881,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 27638784,
+    "output_tokens": 50674,
+    "api_call_count": 82
+  }
+}
