@@ -1,0 +1,54 @@
+{
+  "cli_version": "0.9.0",
+  "checkpoint_id": "01M9FV9QGJ0PGKMQ4Y8ABSF6ZY",
+  "session_id": "01a25e51-0f1f-7282-bddc-a4f6637bb486",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-10T11:27:05.991525Z",
+  "branch": "staging",
+  "checkpoints_count": 2,
+  "save_step_count": 1,
+  "files_touched": [
+    "apps/api/src/animal-photo-suggestion.ts",
+    "apps/api/test/animal-photo-suggestion.integration.test.ts",
+    "apps/api/vercel-build.mjs",
+    "docs/operations/staging.md"
+  ],
+  "agent": "Codex",
+  "model": "gpt-6.2-sol",
+  "turn_id": "71bc5d2bb755",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 869844,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 92346240,
+    "output_tokens": 170859,
+    "api_call_count": 433
+  },
+  "session_metrics": {
+    "turn_count": 17
+  },
+  "initial_attribution": {
+    "calculated_at": "2026-12-10T11:27:05.744491Z",
+    "agent_lines": 0,
+    "agent_removed": 0,
+    "human_added": 47,
+    "human_modified": 6,
+    "human_removed": 0,
+    "total_committed": 47,
+    "total_lines_changed": 53,
+    "agent_percentage": 0,
+    "metric_version": 2
+  },
+  "prompt_attributions": [
+    {
+      "checkpoint_number": 2,
+      "user_lines_added": 16,
+      "user_lines_removed": 0,
+      "agent_lines_added": 0,
+      "agent_lines_removed": 0,
+      "user_added_per_file": {
+        ".cursor/mcp.json": 16
+      }
+    }
+  ]
+}
