@@ -75,3 +75,7 @@ UTF-8 please
 ---
 
 Perfect, now one last bug to solve for today, photo upload works nicely, but only uploading/selecting saved photo, not taking a photo directly with camera, can we implement that ?
+
+---
+
+Commit, push and deploy (both prod and staging)
