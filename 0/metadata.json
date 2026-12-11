@@ -1,0 +1,37 @@
+{
+  "cli_version": "0.9.0",
+  "checkpoint_id": "01M9HZRXH2GCHEC4V6RNC9X6KH",
+  "session_id": "01a25e51-0f1f-7282-bddc-a4f6637bb486",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-11T07:23:56.062604Z",
+  "branch": "main",
+  "checkpoints_count": 9,
+  "save_step_count": 1,
+  "files_touched": [],
+  "agent": "Codex",
+  "model": "gpt-6.2-sol",
+  "turn_id": "c3dbda4b978d",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 1803563,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 151065088,
+    "output_tokens": 240209,
+    "api_call_count": 624
+  },
+  "session_metrics": {
+    "turn_count": 33
+  },
+  "prompt_attributions": [
+    {
+      "checkpoint_number": 2,
+      "user_lines_added": 16,
+      "user_lines_removed": 0,
+      "agent_lines_added": 0,
+      "agent_lines_removed": 0,
+      "user_added_per_file": {
+        ".cursor/mcp.json": 16
+      }
+    }
+  ]
+}
