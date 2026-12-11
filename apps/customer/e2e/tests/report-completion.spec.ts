@@ -94,6 +94,17 @@ test('acute cruelty resumes police results and final contact choices across relo
 test('retries a camera upload with the same attachment after a reload', async ({ page }) => {
   const { forms } = await capture(page)
   const blobUrl = 'http://localhost:5183/mock-private-blob'
+  // WebKit exposes the upload headers to interception, without the File body.
+  await page.addInitScript(url => {
+    const fetch = window.fetch
+    window.fetch = async (input, init) => {
+      if (input !== url || !(init?.body instanceof Blob)) return fetch(input, init)
+      const signature = new Uint8Array(await init.body.slice(0, 4).arrayBuffer())
+      const headers = new Headers(init.headers)
+      headers.set('x-test-file-signature', signature.join(','))
+      return fetch(input, { ...init, headers })
+    }
+  }, blobUrl)
   const issuedIds: string[] = []
   let uploaded = false
   let confirmed = false
@@ -108,7 +119,7 @@ test('retries a camera upload with the same attachment after a reload', async ({
   })
   await page.route(blobUrl, route => {
     expect(route.request().method()).toBe('PUT')
-    expect(route.request().postDataBuffer()?.subarray(0, 4).toString('hex')).toBe('89504e47')
+    expect(route.request().headers()['x-test-file-signature']).toBe('137,80,78,71')
     uploaded = true
     return route.fulfill({ status: 200 })
   })

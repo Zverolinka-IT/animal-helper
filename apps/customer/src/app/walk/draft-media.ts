@@ -2,7 +2,15 @@ import type { CaseStore, StoredCase } from '@animal-helper/client'
 import { createIdbRecordStore } from '@animal-helper/client/browser'
 import type { ReportAttachment } from './report-media'
 
-type DraftMedia = { streamId: string; attachments: ReportAttachment[] }
+type AttachmentBytes = {
+  id: string
+  bytes: ArrayBuffer
+  name: string
+  type: string
+  lastModified: number
+}
+
+type DraftMedia = { streamId: string; attachments: (ReportAttachment | AttachmentBytes)[] }
 
 export type DraftMediaStore = {
   load: (streamId: string) => Promise<ReportAttachment[]>
@@ -24,7 +32,12 @@ export function createDraftMediaStore(indexedDb: IDBFactory, cases: CaseStore): 
       return withCase(async current => {
         if (current?.streamId !== streamId || !current.mutationAllowed) return []
         const saved = await record.load()
-        if (saved?.streamId === streamId) return saved.attachments
+        if (saved?.streamId === streamId)
+          return saved.attachments.map(attachment => {
+            if ('file' in attachment) return attachment
+            const { id, bytes, name, type, lastModified } = attachment
+            return { id, file: new File([bytes], name, { type, lastModified }) }
+          })
         if (saved) await record.clear()
         return []
       })
@@ -32,8 +45,26 @@ export function createDraftMediaStore(indexedDb: IDBFactory, cases: CaseStore): 
     save(streamId, attachments) {
       return withCase(async current => {
         if (current?.streamId !== streamId || !current.mutationAllowed) return false
-        if (attachments.length) await record.save({ streamId, attachments })
-        else await record.clear()
+        if (!attachments.length) {
+          await record.clear()
+          return true
+        }
+        try {
+          await record.save({ streamId, attachments })
+        } catch (error) {
+          // WebKit can support IndexedDB while rejecting File objects in ephemeral sessions.
+          if (!(error instanceof DOMException) || !['UnknownError', 'DataCloneError'].includes(error.name)) throw error
+          const serialized = await Promise.all(
+            attachments.map(async ({ id, file }) => ({
+              id,
+              bytes: await file.arrayBuffer(),
+              name: file.name,
+              type: file.type,
+              lastModified: file.lastModified
+            }))
+          )
+          await record.save({ streamId, attachments: serialized })
+        }
         return true
       })
     },

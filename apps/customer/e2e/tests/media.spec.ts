@@ -204,7 +204,7 @@ test('limits selection and restores removed files in their original order', asyn
   await expect(page.locator('.toast-manager__item')).toHaveCount(0)
 })
 
-test('restores a photo and a large video in a new tab and applies the combined limit', async ({ page, context }) => {
+test('restores a photo and a large video after an app restart and applies the combined limit', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
   await page.getByRole('button', { name: 'Zviera je zranené', exact: true }).click()
@@ -222,10 +222,8 @@ test('restores a photo and a large video in a new tab and applies the combined l
   await expect(page.getByRole('alert')).toContainText('30 MB')
   await expect(page.getByRole('button', { name: 'Odstrániť súbor: extra.mp4' })).toHaveCount(0)
 
-  const mediaUrl = page.url()
-  await page.close()
-  const reopened = await context.newPage()
-  await reopened.goto(mediaUrl)
-  await expect(reopened.getByRole('button', { name: 'Odstrániť súbor: video.mp4' })).toBeVisible()
-  await expect(reopened.getByRole('img', { name: 'photo.png' })).toBeVisible()
+  await page.evaluate(() => sessionStorage.clear())
+  await page.reload({ waitUntil: 'domcontentloaded' })
+  await expect(page.getByRole('button', { name: 'Odstrániť súbor: video.mp4' })).toBeVisible()
+  await expect(page.getByRole('img', { name: 'photo.png' })).toBeVisible()
 })
