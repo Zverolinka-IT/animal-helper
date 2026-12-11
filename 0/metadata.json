@@ -3,7 +3,7 @@
   "checkpoint_id": "01M9J0TVMDXR7XM2VS3Q1WFY4P",
   "session_id": "01a25e51-0f1f-7282-bddc-a4f6637bb486",
   "strategy": "manual-commit",
-  "created_at": "2026-12-11T07:43:26.122356Z",
+  "created_at": "2026-12-11T07:44:07.29731Z",
   "branch": "staging",
   "checkpoints_count": 1,
   "save_step_count": 1,
@@ -13,11 +13,11 @@
   "turn_id": "c20f823d65fa",
   "compact_transcript_start": 0,
   "token_usage": {
-    "input_tokens": 1913894,
+    "input_tokens": 1917582,
     "cache_creation_tokens": 0,
-    "cache_read_tokens": 160260864,
-    "output_tokens": 267906,
-    "api_call_count": 695
+    "cache_read_tokens": 161212160,
+    "output_tokens": 269146,
+    "api_call_count": 700
   },
   "session_metrics": {
     "turn_count": 34
