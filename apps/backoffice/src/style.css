@@ -562,6 +562,7 @@ table code {
 .case-facts dd {
   margin: 0;
   overflow-wrap: anywhere;
+  white-space: pre-wrap;
 }
 
 .sr-only {

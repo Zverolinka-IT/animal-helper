@@ -1,4 +1,5 @@
 import { privacyPath } from '../../privacy'
+import { termsPath } from '../../terms'
 import type { HomeView } from '../home-view'
 
 // Hidden until approved FAQ copy exists. Set this to true to show the section again.
@@ -26,8 +27,7 @@ export const homeFixture: HomeView = {
     'start-stray',
     'start-cruelty',
     'start-other',
-    ...(showFaq ? ['faq-capture', 'faq-cost', 'faq-bird', 'faq-all'] : []),
-    'legal-terms'
+    ...(showFaq ? ['faq-capture', 'faq-cost', 'faq-bird', 'faq-all'] : [])
   ],
   previewActions: {
     'start-injured': { situation: 'injured', fromDraft: false, target: 'W03' },
@@ -79,7 +79,7 @@ export const homeFixture: HomeView = {
         paragraphs: [],
         items: [
           { id: 'privacy', label: 'Ochrana osobných údajov', to: privacyPath, accent: true },
-          { id: 'terms', label: 'Podmienky používania', action: 'legal-terms', accent: true }
+          { id: 'terms', label: 'Podmienky používania', to: termsPath, accent: true }
         ]
       }
     ],

@@ -23,6 +23,30 @@ const maximumAttempts = 6;
 const stagingAttemptLimit = 30;
 const photoChoiceDescriptions = new Map([
   [
+    "bird_gull",
+    "Čajka — gull or seagull (Laridae), including immature gulls. Use this group even when the exact gull species is unclear. Excludes terns.",
+  ],
+  [
+    "a0113",
+    "Hlucháň — Western capercaillie (Tetrao urogallus). Distinguish from black grouse and other gamebirds.",
+  ],
+  [
+    "a0114",
+    "Tetrov — black grouse (Lyrurus tetrix). Excludes Western capercaillie.",
+  ],
+  [
+    "wild_wildcat",
+    "Mačka divá — European wildcat (Felis silvestris). Requires distinctive visible features, such as a thick blunt tail with dark rings and a black tip. An ordinary tabby coat alone is insufficient.",
+  ],
+  [
+    "a0058",
+    "Hranostaj čiernochvostý — stoat or ermine (Mustela erminea), often recognizable by its black-tipped tail.",
+  ],
+  [
+    "wild_weasel",
+    "Lasica — least weasel (Mustela nivalis) or a visibly similar small weasel. Slender body, short legs, and a short tail without a prominent black tip. Excludes stoats, martens, and ferrets.",
+  ],
+  [
     "a0145",
     "Jašterice — lizards, including a common wild lizard or a lizard whose exact species is unclear. Excludes snakes and obvious exotic pet lizards.",
   ],

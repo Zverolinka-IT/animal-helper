@@ -39,6 +39,13 @@ test('asks the reporter to confirm an animal photo suggestion and offers manual 
   await page.getByRole('button', { name: 'Prejsť na manuálny výber' }).click()
   await expect(page).toHaveURL(/\/w06$/)
   expect(requests).toBe(2)
+
+  suggestedKind = 'exotic_exotic_lizard'
+  await page.goBack()
+  await page.goBack()
+  await page.getByRole('button', { name: 'Rozpoznať zviera pomocou AI' }).click()
+  await expect(page.getByText('Exotická jašterica', { exact: true })).toBeVisible()
+  expect(requests).toBe(3)
 })
 
 test('previews local media, preserves it on back and removes it', async ({ page }, testInfo) => {

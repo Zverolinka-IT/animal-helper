@@ -5,6 +5,8 @@ export const PRIVATE_PAYLOAD_MAX_BYTES = 16_384;
 export const PRIVATE_RECORD_SCHEMA_VERSION = 1;
 export const FORM_SNAPSHOT_SCHEMA_VERSION = PRIVATE_RECORD_SCHEMA_VERSION;
 export const MAX_MEDIA_ATTACHMENTS = 6;
+export const MAX_CONDITION_DESCRIPTION_LENGTH = 4_000;
+export const MAX_CRUELTY_DESCRIPTION_LENGTH = 6_000;
 
 const withinBudget = <Schema extends z.ZodType>(schema: Schema) =>
   schema.refine(
@@ -163,7 +165,12 @@ export const crueltyReportSchema = z
       ]),
       8,
     ),
-    description: optionalDescription,
+    description: z
+      .string()
+      .trim()
+      .min(1)
+      .max(MAX_CRUELTY_DESCRIPTION_LENGTH)
+      .optional(),
     police: policeReportSchema.optional(),
   })
   .superRefine((value, context) => {
@@ -253,12 +260,22 @@ export const formSnapshotV1Schema = withinBudget(
       }),
       condition: z.strictObject({
         symptoms: z.array(conditionSymptomSchema).max(24),
-        otherText: z.string().trim().min(1).max(2000).optional(),
+        otherText: z
+          .string()
+          .trim()
+          .min(1)
+          .max(MAX_CONDITION_DESCRIPTION_LENGTH)
+          .optional(),
         conscious: ternarySchema.optional(),
         isJuvenile: ternarySchema.optional(),
         behaviour: z.array(strayBehaviourSchema).max(5).optional(),
         collar: ternarySchema.optional(),
-        note: z.string().trim().min(1).max(2000).optional(),
+        note: z
+          .string()
+          .trim()
+          .min(1)
+          .max(MAX_CONDITION_DESCRIPTION_LENGTH)
+          .optional(),
       }),
       outcome: reportOutcomeSchema.optional(),
       whoHelped: z

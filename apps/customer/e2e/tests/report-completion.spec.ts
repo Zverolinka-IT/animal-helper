@@ -57,7 +57,8 @@ test('acute cruelty resumes police results and final contact choices across relo
   await locate(page)
   await identify(page)
   await page.getByRole('checkbox', { name: 'Zapaľované zviera', exact: true }).check()
-  await page.getByRole('textbox', { name: 'Vlastný opis situácie' }).fill('Synthetic cruelty description')
+  const description = 'Podrobný opis situácie. '.repeat(225).trim()
+  await page.getByRole('textbox', { name: 'Vlastný opis situácie' }).fill(description)
   await page.getByRole('button', { name: 'Potvrdiť', exact: true }).click()
   await expect(page).toHaveURL(/\/w39$/)
   await page.locator('input[type=email]').fill('synthetic@example.invalid')
@@ -81,7 +82,7 @@ test('acute cruelty resumes police results and final contact choices across relo
     cruelty: {
       acute: true,
       signs: ['burned'],
-      description: 'Synthetic cruelty description',
+      description,
       police: { outcome: 'not-reported', reasons: ['refused', 'other'], description: 'Synthetic police outcome' }
     }
   })

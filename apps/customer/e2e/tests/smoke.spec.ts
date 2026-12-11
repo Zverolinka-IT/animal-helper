@@ -129,3 +129,15 @@ test('keeps drawer navigation scrollable on short screens', async ({ page }, tes
   await dialog.getByRole('button', { name: 'Zatvoriť menu' }).click()
   await expect(dialog).toBeHidden()
 })
+
+test('opens the terms from the home footer and links back to the privacy policy', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Právne informácie' }).click()
+  const terms = page.getByRole('link', { name: 'Podmienky používania', exact: true })
+  await terms.click()
+  await expect(page).toHaveURL(/\/terms$/)
+  await expect(page.getByRole('heading', { level: 1, name: 'Podmienky používania aplikácie Zverolinka' })).toBeVisible()
+  await expect(page.getByRole('article').getByRole('heading', { level: 2 })).toHaveCount(9)
+  await page.getByRole('link', { name: 'Ochrana osobných údajov', exact: true }).click()
+  await expect(page).toHaveURL(/\/privacy$/)
+})

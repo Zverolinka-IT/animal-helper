@@ -76,6 +76,7 @@ export type AdminCaseDetail = AdminCaseSummary &
       reporterPhone: string;
       reporterEmail: string;
       shareWithAuthorities: boolean;
+      newsletterConsent?: boolean;
       mediaCount: number;
     };
     work: {

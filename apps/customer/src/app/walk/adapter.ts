@@ -1092,8 +1092,9 @@ export function createWalkActions(dependencies: WalkDependencies) {
       const key = await suggest(dependencies.session, file, keys, signal)
       if (!key || !keys.includes(key) || signal.aborted || previewSession.value !== session) return
       const matches = animals.filter(animal => reportedSpeciesId(animal) === key)
-      // Some animals are placed on multiple branches with different guidance.
       if (matches.length === 1) return matches[0]
+      // Both picker placements for this species lead to the same guidance.
+      if (key === 'exotic_exotic_lizard') return matches.find(animal => animal.path[0] === 'g0020')
     },
     async processMedia(duration: number, target: string, signal: AbortSignal) {
       const next = await fixtureFlowActions.processMedia(duration, target, signal)

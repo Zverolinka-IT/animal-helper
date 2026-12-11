@@ -149,7 +149,13 @@ const situation = (value: string): string => {
         </template>
       </template>
       <dt>Opis</dt>
-      <dd>{{ item.facts.description || t("backoffice.case.none") }}</dd>
+      <dd>
+        {{ item.facts.description || t("backoffice.case.none") }}
+      </dd>
+      <template v-if="item.facts.condition?.note">
+        <dt>{{ t("report.details.conditionNote") }}</dt>
+        <dd>{{ item.facts.condition.note }}</dd>
+      </template>
       <ReportFacts :facts="item.facts" />
       <dt>Oznamovateľ</dt>
       <dd>
@@ -171,6 +177,18 @@ const situation = (value: string): string => {
           item.facts.shareWithAuthorities
             ? t("backoffice.case.yes")
             : t("backoffice.case.no")
+        }}
+      </dd>
+      <dt>{{ t("backoffice.case.newsletterConsent") }}</dt>
+      <dd>
+        {{
+          item.facts.newsletterConsent === undefined
+            ? t("backoffice.case.none")
+            : t(
+                item.facts.newsletterConsent
+                  ? "backoffice.case.yes"
+                  : "backoffice.case.no",
+              )
         }}
       </dd>
     </dl>

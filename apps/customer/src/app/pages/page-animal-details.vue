@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { MAX_CONDITION_DESCRIPTION_LENGTH, MAX_CRUELTY_DESCRIPTION_LENGTH } from '@animal-helper/contracts'
 import { flowRoute } from '../flow-route'
 import PageActions from '../components/page-actions.vue'
 import PageIntro from '../components/page-intro.vue'
@@ -23,6 +24,14 @@ const props = withDefaults(
 )
 const router = useRouter()
 const form = ref<HTMLFormElement>()
+const descriptionLimit = computed(() => {
+  const situation = previewSession.value?.situation
+  if (situation === 'cruelty') return MAX_CRUELTY_DESCRIPTION_LENGTH
+  return situation === 'stray' || situation === 'injured' || previewSession.value?.animalHelpRequested
+    ? MAX_CONDITION_DESCRIPTION_LENGTH
+    : 2000
+})
+const optionDescriptionLimit = computed(() => (props.answerScope === 'animalDetails' ? descriptionLimit.value : 2000))
 const validation = useFormValidation(() => props.view.validation)
 const failed = computed(() => props.view.showAnimal !== false && !!previewSession.value?.identificationFailed)
 const identification = computed(() => previewSession.value?.animalIdentification)
@@ -232,7 +241,7 @@ function edit() {
             :placeholder="question.placeholder",
             :required="question.required",
             rows="4",
-            maxlength="2000",
+            :maxlength="descriptionLimit",
             class="w-full resize-none rounded-control border border-primary bg-surface p-3 outline-none focus-visible:shadow-[inset_0_0_0_2px_var(--color-primary-light)]",
             @input="validation.clear(question.id)"
           )
@@ -265,7 +274,7 @@ function edit() {
                   :placeholder="option.description",
                   :disabled="question.disabled || option.disabled || !selected(question, option.id)",
                   rows="4",
-                  maxlength="2000",
+                  :maxlength="optionDescriptionLimit",
                   class="w-full resize-none rounded-control border border-primary bg-surface p-3 outline-none focus-visible:shadow-[inset_0_0_0_2px_var(--color-primary-light)]",
                   @input="validation.clear(question.id + ':' + option.id)"
                 )

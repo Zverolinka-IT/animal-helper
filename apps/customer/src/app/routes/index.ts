@@ -24,12 +24,20 @@ import { otherFailedFixture, otherSituationFixture, roadDetailsFixture } from '.
 import { selfHelpFixture } from '../pages/fixtures/self-help'
 import { thankYouFixtures } from '../pages/fixtures/thank-you'
 import { privacyPath } from '../privacy'
+import { termsPath } from '../terms'
 import { walkFlowActions } from '../walk/adapter'
 export const routes: RouteRecordRaw[] = [
   {
     path: privacyPath,
     name: 'privacy',
-    component: () => import('../pages/page-privacy.vue')
+    component: () => import('../pages/page-privacy.vue'),
+    meta: { wide: true }
+  },
+  {
+    path: termsPath,
+    name: 'terms',
+    component: () => import('../pages/page-terms.vue'),
+    meta: { wide: true }
   },
   {
     path: '/contacts/:optionId([a-z0-9][a-z0-9-]{0,47})',

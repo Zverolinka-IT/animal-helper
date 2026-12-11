@@ -250,6 +250,7 @@
       "inspection": "Kontrola",
       "findings": "Zistenia",
       "share": "Súhlas s postúpením kontaktu",
+      "newsletterConsent": "Súhlas so zasielaním noviniek pri hlásení",
       "yes": "Áno",
       "no": "Nie",
       "anonymous": "Oznamovateľ neuviedol kontakt",
@@ -678,6 +679,7 @@
         "multiple": "Viac pohromade"
       },
       "description": "Doplňujúci opis",
+      "conditionNote": "Čo ste si všimli?",
       "acute": "Práve prebiehajúci útok",
       "crueltySigns": "Prejavy týrania",
       "policeLabel": "Nahlásenie polícii",

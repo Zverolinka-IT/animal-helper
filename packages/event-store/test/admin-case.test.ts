@@ -46,14 +46,20 @@ describe("admin case workspace", () => {
     expect(facts.latitude).toBeUndefined();
     expect(facts.longitude).toBeUndefined();
   });
-  it("reads the reporter payload and hides the newsletter flag", () => {
+  it("reads the reporter’s recorded newsletter consent and both observation fields", () => {
     const facts = appFactsFromRecords([
       {
         kind: "form_snapshot",
         payload: {
+          schemaVersion: 1,
           situationType: "injured",
           species: { source: "manual", kindKey: "domestic_cat" },
-          condition: { symptoms: ["bleeding"], otherText: "Poranená labka" },
+          condition: {
+            symptoms: ["bleeding", "other"],
+            otherText: "Poranená labka",
+            note: "Našla som ju pri plote.",
+          },
+          mediaRecordIds: [],
         },
       },
       {
@@ -82,9 +88,20 @@ describe("admin case workspace", () => {
       description: "Poranená labka",
       reporterName: "Test",
       shareWithAuthorities: true,
+      newsletterConsent: true,
+      condition: { note: "Našla som ju pri plote." },
       mediaCount: 1,
     });
-    expect(facts).not.toHaveProperty("newsletter");
+    expect(
+      appFactsFromRecords([
+        { kind: "contact", payload: { newsletter: false } },
+      ]),
+    ).toMatchObject({
+      newsletterConsent: false,
+    });
+    expect(
+      appFactsFromRecords([{ kind: "contact", payload: {} }]),
+    ).not.toHaveProperty("newsletterConsent");
   });
 
   it("starts cruelty as active work and injured as a passive record", () => {

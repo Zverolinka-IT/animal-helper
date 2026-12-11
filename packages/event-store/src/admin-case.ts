@@ -38,6 +38,7 @@ export type AppCaseFacts = Readonly<{
   reporterPhone: string;
   reporterEmail: string;
   shareWithAuthorities: boolean;
+  newsletterConsent?: boolean;
   mediaCount: number;
 }>;
 
@@ -189,6 +190,7 @@ export const appFactsFromRecords = (
   let reporterPhone = "";
   let reporterEmail = "";
   let shareWithAuthorities = false;
+  let newsletterConsent: boolean | undefined;
   let conditionDetails: FormSnapshotV1["condition"] | undefined;
   let outcome: ReportOutcome | undefined;
   let interactionHistory: InteractionHistory | undefined;
@@ -259,6 +261,10 @@ export const appFactsFromRecords = (
       reporterPhone = text(record.payload.phone);
       reporterEmail = text(record.payload.email);
       shareWithAuthorities = record.payload.shareWithAuthorities === true;
+      newsletterConsent =
+        typeof record.payload.newsletter === "boolean"
+          ? record.payload.newsletter
+          : undefined;
     }
     if (record.kind === "media_ref") {
       mediaCount += 1;
@@ -282,6 +288,7 @@ export const appFactsFromRecords = (
     reporterPhone,
     reporterEmail,
     shareWithAuthorities,
+    ...(newsletterConsent === undefined ? {} : { newsletterConsent }),
     mediaCount,
   };
 };

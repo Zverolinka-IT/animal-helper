@@ -180,6 +180,7 @@ describe.skipIf(databaseUrl === undefined)("admin case transactions", () => {
       behaviour: ["confused" as const],
       collar: "no" as const,
       isJuvenile: "yes" as const,
+      note: "Opis správania na mieste. ".repeat(120).trim(),
     };
     const id = await createCase({
       ...syntheticFormSnapshot,
@@ -190,10 +191,16 @@ describe.skipIf(databaseUrl === undefined)("admin case transactions", () => {
     expect((await adminCaseDetail(sql, id, email))?.facts).toMatchObject({
       condition,
       outcome,
+      newsletterConsent: syntheticContactPayload.newsletter,
     });
+    const list = await adminCaseList(sql, email);
+    expect(list.cases.find((item) => item.streamId === id)).not.toHaveProperty(
+      "newsletterConsent",
+    );
     const events = JSON.stringify(await loadRecordedEvents(sql, id));
     expect(events).not.toContain("Synthetic private reason");
     expect(events).not.toContain("confused");
+    expect(events).not.toContain(condition.note);
     expect(JSON.stringify(await getPublicStatus(sql, id))).not.toContain(
       "Synthetic private reason",
     );

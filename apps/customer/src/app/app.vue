@@ -256,7 +256,7 @@ onUnmounted(() => {
     header.customer-app__header(
       ref="appHeader",
       class="sticky top-0 z-30 shrink-0 bg-surface px-[15px] pt-[max(16px,env(safe-area-inset-top))] pb-5 shadow-[0_2px_8px_rgb(37_42_49/8%)] supports-backdrop-filter:bg-surface/80 supports-backdrop-filter:backdrop-blur-md",
-      :class="{ 'md:grid md:min-h-24 md:content-center md:px-10 md:py-0': route.name === 'privacy' }"
+      :class="{ 'md:grid md:min-h-24 md:content-center md:px-10 md:py-0': route.meta.wide }"
     )
       p(
         v-if="isStaging",
@@ -295,7 +295,7 @@ onUnmounted(() => {
           base-icon(name="menu")
     main#main-content.customer-app__main(
       class="mx-auto flex w-full flex-1 flex-col",
-      :class="{ 'max-w-[640px]': route.name !== 'privacy' }",
+      :class="{ 'max-w-[640px]': !route.meta.wide }",
       tabindex="-1",
       @click.capture="recordBackIntent",
       @change.capture="recordScreenAnswer"

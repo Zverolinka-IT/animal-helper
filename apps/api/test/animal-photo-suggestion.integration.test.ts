@@ -123,6 +123,10 @@ describe.skipIf(!base)("animal photo suggestion endpoint", () => {
         "domestic_dog",
         "a0145",
         "exotic_exotic_lizard",
+        "bird_gull",
+        "a0113",
+        "wild_wildcat",
+        "wild_weasel",
         "not-a-catalogue-key",
       ],
     });
@@ -154,6 +158,10 @@ describe.skipIf(!base)("animal photo suggestion endpoint", () => {
             { value: "domestic_dog" },
             { value: "a0145" },
             { value: "exotic_exotic_lizard" },
+            { value: "bird_gull" },
+            { value: "a0113" },
+            { value: "wild_wildcat" },
+            { value: "wild_weasel" },
             { value: "unknown" },
           ],
         },
@@ -167,6 +175,19 @@ describe.skipIf(!base)("animal photo suggestion endpoint", () => {
         },
       },
     });
+    const descriptions = new Map(
+      payload.questions[0]?.choices.map(({ value, description }) => [
+        value,
+        description,
+      ]),
+    );
+    expect(descriptions.get("exotic_exotic_lizard")).toContain(
+      "bearded dragon",
+    );
+    expect(descriptions.get("bird_gull")).toContain("seagull");
+    expect(descriptions.get("a0113")).toContain("capercaillie");
+    expect(descriptions.get("wild_wildcat")).toContain("Felis silvestris");
+    expect(descriptions.get("wild_weasel")).toContain("weasel");
     const question = payload.questions[0];
     expect(question?.instructions).toContain("Use a broad catalogue entry");
     expect(question?.choices[1]?.description).toContain("common wild lizard");

@@ -90,7 +90,8 @@ test('a stray dog keeps the description, both phone links and the return to the 
   await page.getByRole('combobox').fill('')
   await chooseAnimal(page, 'Domáce', 'Pes')
   const description = page.getByRole('textbox', { name: 'Stručne opíšte okolnosti nálezu a stav zvieraťa.' })
-  await description.fill('Ležal pri plote.')
+  const note = 'Ležal pri plote. '.repeat(170).trim()
+  await description.fill(note)
   await page.getByRole('button', { name: 'Zobraziť možnosti pomoci' }).click()
   await expect(page.getByText('žiadne ľudské lieky')).toBeVisible()
   await expect(page.getByText('žádné')).toHaveCount(0)
@@ -121,7 +122,7 @@ test('a stray dog keeps the description, both phone links and the return to the 
   await expect(page).toHaveURL(/\/$/)
   await expect(page.getByText('Hlásenie sa neuložilo')).toHaveCount(0)
   expect(snapshots.at(-1)).toMatchObject({
-    condition: { note: 'Ležal pri plote.' },
+    condition: { note },
     outcome: {
       status: 'resolved',
       confirmation: { screenId: 'W15', screenTitle, occurredAt: expect.any(String) }
