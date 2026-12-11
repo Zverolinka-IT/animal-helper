@@ -4,9 +4,7 @@
   "strategy": "manual-commit",
   "branch": "staging",
   "checkpoints_count": 1,
-  "files_touched": [
-    "apps/customer/src/app/pages/page-terms.vue"
-  ],
+  "files_touched": null,
   "sessions": [
     {
       "metadata": "/0/metadata.json",
@@ -17,10 +15,10 @@
     }
   ],
   "token_usage": {
-    "input_tokens": 1907023,
+    "input_tokens": 1913894,
     "cache_creation_tokens": 0,
-    "cache_read_tokens": 158958848,
-    "output_tokens": 266352,
-    "api_call_count": 688
+    "cache_read_tokens": 160260864,
+    "output_tokens": 267906,
+    "api_call_count": 695
   }
 }
