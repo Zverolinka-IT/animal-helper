@@ -9,7 +9,7 @@ export const REPORT_MEDIA_TYPES = [
   "video/quicktime",
 ] as const;
 
-export const MAX_REPORT_MEDIA_BYTES = 20 * 1024 * 1024;
+export const MAX_REPORT_MEDIA_BYTES = 30 * 1024 * 1024;
 
 export const ANIMAL_PHOTO_MAX_EDGE = 640;
 export const ANIMAL_PHOTO_MAX_BYTES = 256 * 1024;

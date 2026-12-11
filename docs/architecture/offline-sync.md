@@ -73,7 +73,7 @@ and archives are prohibited.
 
 Initial policy targets:
 
-- no more than 20 MB total server-accepted media per case;
+- no more than 30 MB total server-accepted media per case;
 - voice recording no longer than 30 seconds;
 - conservative per-file limits by media kind;
 - text length limits defined in shared contracts;

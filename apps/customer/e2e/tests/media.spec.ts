@@ -73,7 +73,7 @@ test('previews local media, preserves it on back and removes it', async ({ page 
   await gallery.setInputFiles(resolve('src/assets/brand/location-preview.png'))
   await expect(page.locator('.customer-media__grid img')).toBeVisible()
   await expect(cameraButton).toBeVisible()
-  await gallery.setInputFiles({ name: 'large.png', mimeType: 'image/png', buffer: Buffer.alloc(21 * 1024 * 1024) })
+  await gallery.setInputFiles({ name: 'large.png', mimeType: 'image/png', buffer: Buffer.alloc(31 * 1024 * 1024) })
   await expect(page.getByRole('alert')).toContainText('large.png')
   await expect(page.getByRole('alert')).toContainText('Súbor je príliš veľký')
   await page.screenshot({ path: testInfo.outputPath('media-error-toast.png'), fullPage: true })
@@ -157,8 +157,13 @@ test('previews local media, preserves it on back and removes it', async ({ page 
   expect(camera.isMultiple()).toBe(false)
   await camera.setFiles(resolve('src/assets/demo/macka.png'))
   await expect(page.getByRole('img', { name: 'macka.png' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Potvrdiť', exact: true })).toBeEnabled()
   await page.reload()
   await expect(page).toHaveURL(/\/w04$/)
+  await expect(page.getByRole('img', { name: 'macka.png' })).toBeVisible()
+  await page.getByRole('button', { name: 'Odstrániť súbor: macka.png' }).click()
+  await expect(page.getByRole('button', { name: 'Nemám fotografiu' })).toBeEnabled()
+  await page.reload()
   await expect(page.locator('.customer-media__grid img')).toHaveCount(0)
 })
 
@@ -197,4 +202,30 @@ test('limits selection and restores removed files in their original order', asyn
       .evaluateAll(images => images.map(image => image.getAttribute('alt')))
   ).toEqual(names.slice(0, 6))
   await expect(page.locator('.toast-manager__item')).toHaveCount(0)
+})
+
+test('restores a photo and a large video in a new tab and applies the combined limit', async ({ page, context }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Zviera je zranené', exact: true }).click()
+  await page.getByRole('button', { name: 'Ukážková mapa — vybrať Dolné Orešany' }).click()
+  await page.getByRole('button', { name: 'Potvrdiť polohu' }).click()
+  const gallery = page.locator('input[type=file][multiple]')
+  await gallery.setInputFiles([
+    { name: 'video.mp4', mimeType: 'video/mp4', buffer: Buffer.alloc(27 * 1024 * 1024) },
+    { name: 'photo.png', mimeType: 'image/png', buffer: readFileSync(resolve('src/assets/demo/macka.png')) }
+  ])
+  await expect(page.getByRole('button', { name: 'Odstrániť súbor: video.mp4' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Odstrániť súbor: photo.png' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Potvrdiť', exact: true })).toBeEnabled()
+  await gallery.setInputFiles({ name: 'extra.mp4', mimeType: 'video/mp4', buffer: Buffer.alloc(4 * 1024 * 1024) })
+  await expect(page.getByRole('alert')).toContainText('30 MB')
+  await expect(page.getByRole('button', { name: 'Odstrániť súbor: extra.mp4' })).toHaveCount(0)
+
+  const mediaUrl = page.url()
+  await page.close()
+  const reopened = await context.newPage()
+  await reopened.goto(mediaUrl)
+  await expect(reopened.getByRole('button', { name: 'Odstrániť súbor: video.mp4' })).toBeVisible()
+  await expect(reopened.getByRole('img', { name: 'photo.png' })).toBeVisible()
 })

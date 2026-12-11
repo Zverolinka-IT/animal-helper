@@ -37,7 +37,8 @@ it('traverses an arbitrarily deep tree and search opens the same leaf parent', a
   const location = { label: 'Test', lat: 48, lng: 17, source: 'fixture' as const }
   const photo = new File(['test'], 'animal.png', { type: 'image/png' })
   previewSession.value!.location = location
-  previewSession.value!.media = [photo]
+  const attachment = { id: 'test-photo', file: photo }
+  previewSession.value!.media = [attachment]
   const view = structuredClone(animalGroupsFixture)
   let tree: AnimalBranch = {
     ...view.root,
@@ -70,7 +71,7 @@ it('traverses an arbitrarily deep tree and search opens the same leaf parent', a
   expect(previewSession.value?.animalIdentification?.path).toEqual(expectedPath)
   await click('Začať výber odznova')
   expect(previewSession.value?.location).toEqual(location)
-  expect(previewSession.value?.media).toEqual([photo])
+  expect(previewSession.value?.media).toEqual([attachment])
   expect(previewSession.value?.animalIdentification?.path).toEqual(expectedPath)
   expect(previewSession.value?.animalIdentification?.path[0]).toBe('branch-1')
   expect(previewSession.value?.animalIdentification?.speciesId).toBe('target')

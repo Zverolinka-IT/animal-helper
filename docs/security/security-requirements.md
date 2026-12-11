@@ -79,7 +79,7 @@ should be referenced from issues and tests.
   location. Administrator viewing uses short-lived reads and safe derived
   previews; risky downloads use attachment disposition and explicit warning.
 - **AH-SEC-021 — MUST:** Unconfirmed uploads expire, per-case total media is
-  capped at 20 MB, voice is capped at 30 seconds, and global/account/network
+  capped at 30 MB, voice is capped at 30 seconds, and global/account/network
   abuse quotas are server-enforced.
 - **AH-SEC-022 — SHOULD:** Scan supported media for malware and decompression
   hazards before normal administrator access. Quarantine or manual-safe-download

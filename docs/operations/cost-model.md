@@ -45,7 +45,7 @@ completes:
 | Expected   |        30 |               4 MB |   45 days |      5.27 GB |                                     ~$0.13 |
 | Stress     |        50 |              10 MB |   90 days |     43.95 GB |                                     ~$1.10 |
 
-The 20 MB hard per-case cap limits a single report, but retention duration is
+The 30 MB hard per-case cap limits a single report, but retention duration is
 the dominant cost variable. Derived previews, incomplete uploads, and storage
 rounding add overhead. Lifecycle rules must remove staging objects and closed
 cases.

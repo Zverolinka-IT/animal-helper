@@ -13,7 +13,7 @@ afterEach(() => {
 })
 it('releases a completed session and blocks protected screens', () => {
   beginPreview('injured')
-  previewSession.value!.media = [new File(['image'], 'test.png')]
+  previewSession.value!.media = [{ id: 'test-photo', file: new File(['image'], 'test.png') }]
   finishPreview()
   expect(previewSession.value).toBeNull()
   for (const screen of ['W04', 'W09', 'W15', 'W24', 'W36']) expect(previewAccess(screen)).toEqual({ name: 'W01' })

@@ -135,7 +135,7 @@ any preservation decision is explicit and legally reviewed.
 
 Before pilot, rehearse at least:
 
-1. one network sends hundreds of 20 MB staged uploads;
+1. one network sends hundreds of 30 MB staged uploads;
 2. a valid capability is posted publicly;
 3. an administrator enters credentials into a phishing page;
 4. a malicious image passes extension/MIME checks but not magic-byte validation;

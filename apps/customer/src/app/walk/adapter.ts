@@ -47,6 +47,7 @@ import { notify } from '../toasts'
 import { apiBaseUrl, apiCredentials, interactionHistoryEnabled } from './api'
 import { createWalkCheckpoint, type WalkCheckpoint, type WalkCheckpointStore } from './checkpoint'
 import { clinicGroupsFor } from './clinic-groups'
+import { createDraftMediaStore, type DraftMediaStore } from './draft-media'
 import { injuredHelpSections, injuredRouteFor, injuredScreens, nextInjuredScreen, warningItems } from './injured-route'
 import { appendInteraction, interactionLabel, type Interaction } from './interaction-history'
 import {
@@ -58,7 +59,7 @@ import {
   presentSelfHelp,
   presentVeterinaryClinics
 } from './presentation'
-import { suggestAnimalFromPhoto, uploadReportFiles } from './report-media'
+import { suggestAnimalFromPhoto, uploadReportFiles, type ReportAttachment } from './report-media'
 import { reportSnapshot } from './report-snapshot'
 import { activeStrayBranch, nextStrayScreen, strayFollowsInjured, strayRouteFor, strayScreens } from './stray-route'
 
@@ -160,6 +161,7 @@ export type WalkDependencies = {
   session: CaseSession
   guidance: () => Promise<PublicGuidance>
   checkpoint?: WalkCheckpointStore
+  draftMedia?: DraftMediaStore
   reportFailure?: (error: ClientError) => void
   suggestAnimalFromPhoto?: typeof suggestAnimalFromPhoto
   recordInteractions?: boolean
@@ -299,6 +301,7 @@ export function createWalkActions(dependencies: WalkDependencies) {
     try {
       await checkpointTail
       await dependencies.session.removeLocal()
+      await dependencies.draftMedia?.clear(streamId)
       await dependencies.checkpoint?.clear()
       facts = initialFacts()
       activeGuidance = undefined
@@ -316,6 +319,7 @@ export function createWalkActions(dependencies: WalkDependencies) {
     const snapshot = await dependencies.session.snapshot()
     if (!snapshot?.mutationAllowed || snapshot.publicState === 'received' || snapshot.publicState === 'closed') {
       if (snapshot) await resetCase()
+      else await dependencies.draftMedia?.clear().catch(() => undefined)
       return
     }
     const candidate = await dependencies.checkpoint?.load()
@@ -327,10 +331,22 @@ export function createWalkActions(dependencies: WalkDependencies) {
         ? saved.facts
         : { ...initialFacts(), situationType: 'injured' as const, hasDraft: true }
     facts = withPublicState(restored, snapshot.publicState ?? restored.publicState)
+    let media: ReportAttachment[] | undefined
+    try {
+      media = await dependencies.draftMedia?.load(streamId)
+    } catch {
+      notify({
+        kind: 'warning',
+        title: 'Prílohy sa nepodarilo obnoviť',
+        text: 'Skúste stránku načítať znova alebo prílohy pridajte pred odoslaním.',
+        dismissLabel: 'Zavrieť oznámenie'
+      })
+    }
     previewSession.value = {
       ...saved?.session,
       situation: facts.situationType,
       fromDraft: true,
+      ...(media?.length ? { media } : {}),
       ...(saved?.location ? { location: saved.location } : {}),
       ...(saved?.animalIdentification ? { animalIdentification: saved.animalIdentification } : {}),
       ...(saved?.animalDetails ? { animalDetails: saved.animalDetails } : {}),
@@ -540,6 +556,17 @@ export function createWalkActions(dependencies: WalkDependencies) {
   return {
     ...fixtureFlowActions,
     recordInteraction,
+    async saveMedia(attachments: ReportAttachment[]) {
+      const session = previewSession.value
+      if (!session) return true
+      session.media = attachments
+      if (!persisted() || !streamId) return true
+      try {
+        return (await dependencies.draftMedia?.save(streamId, attachments)) ?? false
+      } catch {
+        return false
+      }
+    },
     nameInteractionScreen(id: string, title: string) {
       const history = previewSession.value?.interactionHistory
       if (!dependencies.recordInteractions || !history || !title) return
@@ -1190,16 +1217,19 @@ async function fetchPublishedGuidance(): Promise<PublicGuidance> {
 
 const durableBrowser = import.meta.env.MODE !== 'test' && typeof indexedDB !== 'undefined'
 const browserTransport = createFetchTransport({ baseUrl: apiBaseUrl(), credentials: apiCredentials })
+const caseStore = durableBrowser ? createIdbCaseStore(indexedDB) : createMemoryCaseStore()
 
 export const walkFlowActions = createWalkActions({
   session: createCaseSession({
-    store: durableBrowser ? createIdbCaseStore(indexedDB) : createMemoryCaseStore(),
+    store: caseStore,
     transport: browserTransport
   }),
   guidance: loadWalkGuidance,
   recordInteractions: interactionHistoryEnabled,
   ...(import.meta.env.VITE_ANIMAL_PHOTO_SUGGESTION_ENABLED === '1' ? { suggestAnimalFromPhoto } : {}),
-  ...(durableBrowser ? { checkpoint: createWalkCheckpoint(indexedDB) } : {})
+  ...(durableBrowser
+    ? { checkpoint: createWalkCheckpoint(indexedDB), draftMedia: createDraftMediaStore(indexedDB, caseStore) }
+    : {})
 })
 
 export function restorePersistedWalk() {

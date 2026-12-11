@@ -66,11 +66,10 @@ export const createIdbRecordStore = <T>(
     const database = await openDatabase(indexedDb, databaseName, storeName);
     try {
       const transaction = database.transaction(storeName, mode);
-      const done = transactionDone(transaction);
-      const result = await requestResult(
-        action(transaction.objectStore(storeName)),
-      );
-      await done;
+      const [result] = await Promise.all([
+        requestResult(action(transaction.objectStore(storeName))),
+        transactionDone(transaction),
+      ]);
       return result;
     } finally {
       database.close();

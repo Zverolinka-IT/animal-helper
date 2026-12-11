@@ -15,6 +15,7 @@ import PageProcessing from './page-processing.vue'
 import { backWithinFlow } from '../instruction-navigation'
 import { useDelayedPending } from '../use-delayed-pending'
 import { privacyPath, privacyTitle } from '../privacy'
+import type { ReportAttachment } from '../walk/report-media'
 
 const props = defineProps<{ view: MediaView }>()
 const router = useRouter()
@@ -26,7 +27,8 @@ const confirmButton = ref<HTMLButtonElement>()
 const suggestion = ref<CatalogueAnimal>()
 const { pending, visible: processingVisible, run } = useDelayedPending(props.view.processing.thresholdMs)
 async function confirmMedia() {
-  if (!items.value.length || !props.view.allowedActions.includes('confirm') || pending.value) return
+  if (!items.value.length || !props.view.allowedActions.includes('confirm') || pending.value || savingMedia.value)
+    return
   // Confirmation commits the current selection; pending removals can no longer be undone.
   notifications.clear()
   message.value = ''
@@ -80,13 +82,15 @@ function showError(text: string, title = props.view.props.invalidTitle, kind: 'e
   notifications.show({ title, text, kind, dismissLabel: props.view.props.dismiss })
 }
 const accepted = computed(() => props.view.limits.mimeTypes.join(','))
-const items = ref(
-  (previewSession.value?.media ?? []).map(file => ({
-    file,
-    url: URL.createObjectURL(file),
-    failed: false
-  }))
-)
+const mediaTile = (attachment: ReportAttachment) => ({
+  ...attachment,
+  url: URL.createObjectURL(attachment.file),
+  failed: false
+})
+const items = ref((previewSession.value?.media ?? []).map(mediaTile))
+const savingMedia = ref(false)
+const mediaSaveFailed = ref(false)
+let mediaSaveVersion = 0
 const canSuggest = computed(() => flowActions.canSuggestAnimal())
 const photo = computed(() => items.value.find(item => item.file.type.startsWith('image/'))?.file)
 const confirmLabel = computed(() => {
@@ -97,8 +101,14 @@ const confirmLabel = computed(() => {
 watch(photo, () => {
   suggestion.value = undefined
 })
-function syncFiles() {
-  if (previewSession.value) previewSession.value.media = items.value.map(item => item.file)
+async function syncFiles() {
+  const version = ++mediaSaveVersion
+  savingMedia.value = true
+  const saved = await flowActions.saveMedia(items.value.map(({ id, file }) => ({ id, file })))
+  if (version === mediaSaveVersion) {
+    savingMedia.value = false
+    mediaSaveFailed.value = !saved
+  }
 }
 function pickFiles(event: Event) {
   const input = event.target as HTMLInputElement
@@ -107,6 +117,7 @@ function pickFiles(event: Event) {
   const rejected: string[] = []
   const oversized: string[] = []
   let reachedLimit = false
+  const initialCount = items.value.length
   let totalBytes = items.value.reduce((total, item) => total + item.file.size, 0)
   for (const file of Array.from(input.files ?? [])) {
     if (file.size > props.view.limits.bytes) {
@@ -133,22 +144,22 @@ function pickFiles(event: Event) {
       continue
     }
     totalBytes += file.size
-    items.value.push({ file, url: URL.createObjectURL(file), failed: false })
+    items.value.push(mediaTile({ id: crypto.randomUUID(), file }))
   }
   input.value = ''
   if (rejected.length) showError(`${rejected.join(', ')}: ${props.view.props.invalid}`)
   if (oversized.length)
     showError(`${oversized.join(', ')}: ${props.view.props.tooLarge}`, props.view.props.tooLargeTitle)
   if (reachedLimit) showError(props.view.props.limit)
-  syncFiles()
+  if (items.value.length !== initialCount) void syncFiles()
 }
 let removalToast: number | undefined
-let removedFiles: { file: File; index: number }[] = []
+let removedFiles: (ReportAttachment & { index: number })[] = []
 function restoreRemoved() {
   if (pending.value) return false
   // Reverse the removals to restore their original positions, even when indices shifted.
   let totalBytes = items.value.reduce((total, item) => total + item.file.size, 0)
-  for (const { file, index } of [...removedFiles].reverse()) {
+  for (const { id, file, index } of [...removedFiles].reverse()) {
     if (items.value.length >= MAX_MEDIA_ATTACHMENTS) break
     if (
       items.value.some(
@@ -161,16 +172,16 @@ function restoreRemoved() {
       continue
     if (totalBytes + file.size > MAX_REPORT_MEDIA_BYTES) continue
     totalBytes += file.size
-    items.value.splice(Math.min(index, items.value.length), 0, { file, url: URL.createObjectURL(file), failed: false })
+    items.value.splice(Math.min(index, items.value.length), 0, mediaTile({ id, file }))
   }
-  syncFiles()
+  void syncFiles()
 }
 function remove(index: number) {
   if (pending.value || !props.view.allowedActions.includes('remove')) return
   const item = items.value.splice(index, 1)[0]
   if (item) {
     URL.revokeObjectURL(item.url)
-    removedFiles.push({ file: item.file, index })
+    removedFiles.push({ id: item.id, file: item.file, index })
     const title =
       removedFiles.length === 1
         ? props.view.props.removed
@@ -197,7 +208,7 @@ function remove(index: number) {
       })
   }
   message.value = ''
-  syncFiles()
+  void syncFiles()
 }
 function goBack() {
   if (props.view.allowedActions.includes('back')) backWithinFlow(router, props.view.backTarget, [props.view.backTarget])
@@ -367,6 +378,16 @@ onUnmounted(() => items.value.forEach(item => URL.revokeObjectURL(item.url)))
         as="div",
         class="shrink-0"
       )
+        p(
+          v-if="savingMedia",
+          class="mb-3 text-small text-primary",
+          role="status"
+        ) Ukladáme prílohy do konceptu…
+        p(
+          v-else-if="mediaSaveFailed",
+          class="mb-3 text-small text-danger",
+          role="alert"
+        ) Zmeny príloh sa nepodarilo uložiť do konceptu. Odošlite hlásenie v tejto karte.
         div(
           v-if="suggestion",
           class="mb-3 rounded-control border border-primary-light bg-surface p-4 text-primary",
@@ -392,7 +413,7 @@ onUnmounted(() => items.value.forEach(item => URL.revokeObjectURL(item.url)))
           ref="confirmButton",
           type="button",
           class="ui-button flex w-full items-center justify-center rounded-control bg-primary-gradient p-4 text-button text-white shadow-brand",
-          :disabled="pending || !view.allowedActions.includes('confirm')",
+          :disabled="pending || savingMedia || !view.allowedActions.includes('confirm')",
           :aria-label="pending ? view.processing.title : confirmLabel",
           :aria-busy="pending",
           @click="confirmMedia"
@@ -408,7 +429,7 @@ onUnmounted(() => items.value.forEach(item => URL.revokeObjectURL(item.url)))
           type="button",
           class="ui-button w-full rounded-control border border-primary bg-surface p-4 text-button text-primary",
           :class="{ 'mt-3': items.length }",
-          :disabled="!view.allowedActions.includes('manual')",
+          :disabled="savingMedia || !view.allowedActions.includes('manual')",
           @click="view.allowedActions.includes('manual') && router.push({ name: view.manualTarget })"
         ) {{ items.length ? view.props.chooseAnimalManually : view.props.manual }}
         p(

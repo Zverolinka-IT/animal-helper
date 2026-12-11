@@ -507,8 +507,10 @@ import { privacyTitle } from '../privacy'
           neoprávneným prístupom, stratou a zneužitím.
         </p>
         <p>
-          Aplikáciu používate bez používateľského účtu. Obnovenie rozpracovaného formulára je technická funkcia služby;
-          neposkytuje sa verejný prístup k hláseniam.
+          Aplikáciu používate bez používateľského účtu. Rozpracovaný formulár a vybrané prílohy ukladáme v prehliadači
+          na tomto zariadení, aby ste v hlásení mohli pokračovať po opätovnom otvorení aplikácie. Prílohy z prehliadača
+          odstránime po odoslaní hlásenia alebo pri nahradení konceptu novým hlásením. Hlásenia sú prístupné povereným
+          osobám.
         </p>
         <p>
           Pri riešení hlásení nevykonávame výlučne automatizované rozhodovanie s právnymi alebo obdobne významnými

@@ -3,7 +3,7 @@ import { ANIMAL_PHOTO_MAX_BYTES, ANIMAL_PHOTO_MAX_EDGE } from '@animal-helper/co
 
 import { apiBaseUrl, apiCredentials } from './api'
 
-const fileIds = new WeakMap<File, string>()
+export type ReportAttachment = { id: string; file: File }
 
 async function reportAuthorization(session: CaseSession) {
   const token = await session.exportCapabilityToken()
@@ -12,8 +12,8 @@ async function reportAuthorization(session: CaseSession) {
   return capabilityAuthorization(capability.value)
 }
 
-export async function uploadReportFiles(session: CaseSession, files: readonly File[]) {
-  if (files.length === 0) return []
+export async function uploadReportFiles(session: CaseSession, attachments: readonly ReportAttachment[]) {
+  if (attachments.length === 0) return []
   const authorization = await reportAuthorization(session)
 
   async function request(path: string, body: object) {
@@ -29,9 +29,7 @@ export async function uploadReportFiles(session: CaseSession, files: readonly Fi
   }
 
   const ids = []
-  for (const file of files) {
-    const id = fileIds.get(file) ?? crypto.randomUUID()
-    fileIds.set(file, id)
+  for (const { id, file } of attachments) {
     const slot = await request('issue', { id, contentType: file.type, byteSize: file.size })
     if (!slot.confirmed) {
       if (!slot.uploadUrl) throw new Error('Missing upload URL')
@@ -44,7 +42,7 @@ export async function uploadReportFiles(session: CaseSession, files: readonly Fi
         redirect: 'error',
         signal: AbortSignal.timeout(90_000)
       }).catch(() => undefined)
-      await request('confirm', { id })
+      if (!(await request('confirm', { id })).confirmed) throw new Error('Attachment not confirmed')
     }
     ids.push(id)
   }

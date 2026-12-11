@@ -29,13 +29,16 @@ async function identify(page: Page) {
   await page.getByRole('option', { name: 'Mačka', exact: true }).click()
   await page.getByRole('button', { name: 'Potvrdiť voľbu' }).click()
 }
-async function submit(page: Page) {
+async function fillContact(page: Page) {
   const email = page.locator('input[type=email]')
   if ((await email.inputValue()) === '') await email.fill('synthetic@example.invalid')
   const phone = page.locator('input[name=phone]')
   if ((await phone.inputValue()) === '') await phone.fill('+421900000000')
   const privacy = page.locator('input[name=privacy-notice]')
   if (!(await privacy.isChecked())) await privacy.check()
+}
+async function submit(page: Page) {
+  await fillContact(page)
   await page.getByRole('button', { name: 'Odoslať a ukončiť', exact: true }).click()
   await expect(page).toHaveURL(/\/$/)
 }
@@ -88,10 +91,10 @@ test('acute cruelty resumes police results and final contact choices across relo
   })
 })
 
-test('uploads a camera photo when submitting other documentation', async ({ page }) => {
+test('retries a camera upload with the same attachment after a reload', async ({ page }) => {
   const { forms } = await capture(page)
   const blobUrl = 'http://localhost:5183/mock-private-blob'
-  let mediaId: string | undefined
+  const issuedIds: string[] = []
   let uploaded = false
   let confirmed = false
   await page.route('**/media/issue', route => {
@@ -99,7 +102,8 @@ test('uploads a camera photo when submitting other documentation', async ({ page
     expect(route.request().headers().authorization).toBeTruthy()
     expect(body.contentType).toBe('image/png')
     expect(body.byteSize).toBeGreaterThan(0)
-    mediaId = body.id
+    issuedIds.push(body.id)
+    if (issuedIds.length === 1) return route.fulfill({ status: 503 })
     return route.fulfill({ json: { ok: true, value: { uploadUrl: blobUrl } } })
   })
   await page.route(blobUrl, route => {
@@ -110,7 +114,7 @@ test('uploads a camera photo when submitting other documentation', async ({ page
   })
   await page.route('**/media/confirm', route => {
     expect(uploaded).toBe(true)
-    expect(route.request().postDataJSON()).toEqual({ id: mediaId })
+    expect(route.request().postDataJSON()).toEqual({ id: issuedIds[0] })
     confirmed = true
     return route.fulfill({ json: { ok: true, value: { confirmed: true } } })
   })
@@ -129,11 +133,17 @@ test('uploads a camera photo when submitting other documentation', async ({ page
   await page.getByRole('textbox').fill('Synthetic circumstances')
   await page.getByRole('button', { name: 'Nahlásiť', exact: true }).click()
   expect(uploaded).toBe(false)
+  await fillContact(page)
+  await page.getByRole('button', { name: 'Odoslať a ukončiť', exact: true }).click()
+  await expect(page.getByRole('alert')).toContainText('Súbory sa nepodarilo nahrať')
+  await page.reload()
   await submit(page)
   expect(confirmed).toBe(true)
+  expect(issuedIds).toHaveLength(2)
+  expect(issuedIds[1]).toBe(issuedIds[0])
   expect(forms.at(-1)).toMatchObject({
     situationType: 'other',
-    mediaRecordIds: [mediaId],
+    mediaRecordIds: [issuedIds[0]],
     other: { branch: 'other', description: 'Synthetic circumstances' }
   })
 })

@@ -2,6 +2,7 @@ import type { ContactServiceKey, InteractionHistory, ReportOutcome } from '@anim
 import { ref } from 'vue'
 import type { AnimalIdentification } from '../../animal-identification'
 import type { LocationPoint } from '../../contracts/forms'
+import type { ReportAttachment } from '../../walk/report-media'
 
 // In-memory fixture session only. Replace with a validated server view adapter.
 export const previewSession = ref<{
@@ -27,7 +28,7 @@ export const previewSession = ref<{
   animalDetails?: Record<string, string | string[]>
   roadDetails?: Record<string, string | string[]>
   location?: LocationPoint
-  media?: File[]
+  media?: ReportAttachment[]
   animalIdentification?: AnimalIdentification
 } | null>(null)
 
