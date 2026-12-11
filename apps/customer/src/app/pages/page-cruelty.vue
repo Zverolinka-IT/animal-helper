@@ -7,18 +7,32 @@ import { useRouter } from 'vue-router'
 import { backWithinFlow } from '../instruction-navigation'
 import type { CrueltyView } from './fixtures/cruelty'
 import { requestMobileCall } from '@/libs/mobile-call'
+import { onMounted } from 'vue'
+import { interactionLabel } from '../walk/interaction-history'
 const props = defineProps<{ view: CrueltyView }>()
 const router = useRouter()
+const screen = () => ({ id: props.view.screen, title: interactionLabel(props.view.copy.title) })
+const police = { label: 'Polícia', phone: '158' }
+onMounted(() => {
+  if (props.view.allowedActions.includes('call'))
+    flowActions.recordInteraction({
+      kind: 'help_options',
+      screen: screen(),
+      options: [{ label: police.label, phones: [police.phone] }]
+    })
+})
 function goBack() {
   if (props.view.allowedActions.includes('back')) backWithinFlow(router, props.view.backTarget, ['W01'])
 }
 function callPolice() {
   if (!props.view.allowedActions.includes('call')) return
+  flowActions.recordInteraction({ kind: 'contact_tap', screen: screen(), ...police })
   requestMobileCall(props.view.actions.call.href)
   void router.push({ name: props.view.actions.call.target })
 }
 function proceed() {
   if (!props.view.allowedActions.includes('continue')) return
+  flowActions.recordInteraction({ kind: 'action', screen: screen(), label: props.view.actions.continue.label })
   void router.push({ name: flowActions.continueCruelty(props.view.actions.continue.target) })
 }
 </script>

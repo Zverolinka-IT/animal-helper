@@ -22,6 +22,8 @@
     { "source": "/admin", "destination": "/api" },
     { "source": "/admin/:path*", "destination": "/api" },
     { "source": "/guidance", "destination": "/api" },
+    { "source": "/backoffice", "destination": "/backoffice/index.html" },
+    { "source": "/backoffice/:path*", "destination": "/backoffice/index.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ],
   "headers": [

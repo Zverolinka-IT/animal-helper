@@ -7,6 +7,8 @@ import {
 } from '@animal-helper/client'
 import { createIdbCaseStore } from '@animal-helper/client/browser'
 import {
+  interactionHistoryByteSize,
+  MAX_INTERACTION_HISTORY_BYTES,
   type ContactServiceKey,
   type FormSnapshotV1,
   type ReportGuidanceContext,
@@ -42,10 +44,11 @@ import type { SelfHelpBlock, SelfHelpView } from '../pages/fixtures/self-help'
 import type { HomeView } from '../pages/home-view'
 import { previewSession } from '../preview-flow'
 import { notify } from '../toasts'
-import { apiBaseUrl } from './api'
+import { apiBaseUrl, apiCredentials, interactionHistoryEnabled } from './api'
 import { createWalkCheckpoint, type WalkCheckpoint, type WalkCheckpointStore } from './checkpoint'
 import { clinicGroupsFor } from './clinic-groups'
 import { injuredHelpSections, injuredRouteFor, injuredScreens, nextInjuredScreen, warningItems } from './injured-route'
+import { appendInteraction, interactionLabel, type Interaction } from './interaction-history'
 import {
   presentAdvice,
   presentAdvicePanel,
@@ -159,6 +162,7 @@ export type WalkDependencies = {
   checkpoint?: WalkCheckpointStore
   reportFailure?: (error: ClientError) => void
   suggestAnimalFromPhoto?: typeof suggestAnimalFromPhoto
+  recordInteractions?: boolean
 }
 
 export function createWalkActions(dependencies: WalkDependencies) {
@@ -280,6 +284,15 @@ export function createWalkActions(dependencies: WalkDependencies) {
     })
     checkpointTail = run
     return run
+  }
+
+  function recordInteraction(interaction: Interaction) {
+    const session = previewSession.value
+    if (!dependencies.recordInteractions || !persisted() || !session) return
+    const history = appendInteraction(session.interactionHistory, interaction)
+    if (!history || history === session.interactionHistory) return
+    session.interactionHistory = history
+    void persistCheckpoint()
   }
 
   async function resetCase() {
@@ -526,6 +539,16 @@ export function createWalkActions(dependencies: WalkDependencies) {
 
   return {
     ...fixtureFlowActions,
+    recordInteraction,
+    nameInteractionScreen(id: string, title: string) {
+      const history = previewSession.value?.interactionHistory
+      if (!dependencies.recordInteractions || !history || !title) return
+      const entry = history.entries.findLast(entry => entry.kind === 'screen' && entry.screen.id === id)
+      if (!entry || entry.screen.title) return
+      entry.screen.title = interactionLabel(title)
+      if (interactionHistoryByteSize(history) > MAX_INTERACTION_HISTORY_BYTES) delete entry.screen.title
+      void persistCheckpoint()
+    },
     readDraft(screen: string) {
       // Restoring a persistent form must not consume its only saved copy:
       // Back/reopen without further edits still needs the restored answers.
@@ -544,7 +567,15 @@ export function createWalkActions(dependencies: WalkDependencies) {
       return rememberScreen(fixtureFlowActions.continueCruelty(...args))
     },
     followup(...args: Parameters<typeof fixtureFlowActions.followup>) {
-      return rememberScreen(fixtureFlowActions.followup(...args))
+      const target = fixtureFlowActions.followup(...args)
+      const [view, action] = args
+      if (target)
+        recordInteraction({
+          kind: 'action',
+          screen: { id: view.screen, title: interactionLabel(view.copy.title) },
+          label: interactionLabel(action.label)
+        })
+      return rememberScreen(target)
     },
     saveReport(...args: Parameters<typeof fixtureFlowActions.saveReport>) {
       fixtureFlowActions.saveReport(...args)
@@ -857,6 +888,11 @@ export function createWalkActions(dependencies: WalkDependencies) {
     instruction(view: InstructionsView, action: InstructionAction) {
       if (!persisted()) return fixtureFlowActions.instruction(view, action)
       if (!view.allowedActions.includes(action.id) || !view.footerActions.includes(action)) return undefined
+      recordInteraction({
+        kind: 'action',
+        screen: { id: view.flowPath ?? view.screen, title: interactionLabel(view.copy.title) },
+        label: interactionLabel(action.label)
+      })
       const session = previewSession.value!
       const finish = (target: string | undefined) => {
         if (!target || previewSession.value !== session) return undefined
@@ -1109,7 +1145,8 @@ export function createWalkActions(dependencies: WalkDependencies) {
             mediaRecordIds,
             ...(outcome ? { outcome } : {}),
             ...(reportInput.whoHelped ? { whoHelped: reportInput.whoHelped } : {})
-          }
+          },
+          dependencies.recordInteractions ? session.interactionHistory : undefined
         )
         if (!submitted.ok) {
           report(submitted.error)
@@ -1139,7 +1176,7 @@ async function fetchPublishedGuidance(): Promise<PublicGuidance> {
   try {
     const response = await fetch(`${apiBaseUrl()}/guidance`, {
       method: 'GET',
-      credentials: 'omit',
+      credentials: apiCredentials,
       cache: 'no-store',
       signal: AbortSignal.timeout(12_000)
     })
@@ -1151,7 +1188,7 @@ async function fetchPublishedGuidance(): Promise<PublicGuidance> {
 }
 
 const durableBrowser = import.meta.env.MODE !== 'test' && typeof indexedDB !== 'undefined'
-const browserTransport = createFetchTransport({ baseUrl: apiBaseUrl() })
+const browserTransport = createFetchTransport({ baseUrl: apiBaseUrl(), credentials: apiCredentials })
 
 export const walkFlowActions = createWalkActions({
   session: createCaseSession({
@@ -1159,6 +1196,7 @@ export const walkFlowActions = createWalkActions({
     transport: browserTransport
   }),
   guidance: loadWalkGuidance,
+  recordInteractions: interactionHistoryEnabled,
   ...(import.meta.env.VITE_ANIMAL_PHOTO_SUGGESTION_ENABLED === '1' ? { suggestAnimalFromPhoto } : {}),
   ...(durableBrowser ? { checkpoint: createWalkCheckpoint(indexedDB) } : {})
 })

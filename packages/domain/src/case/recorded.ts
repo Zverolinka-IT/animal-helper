@@ -22,6 +22,7 @@ const PRIVATE_RECORD_KINDS = new Set<PrivateRecordKind>([
   "location",
   "media_ref",
   "form_snapshot",
+  "interaction_history",
 ]);
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>

@@ -42,7 +42,9 @@ const socials = shellFixture.socials.map(social => ({
           Pri hlásení spracúvame telefónne číslo a e-mail, dobrovoľne uvedené meno a priezvisko, polohu zvieraťa zadanú
           alebo potvrdenú vo formulári, čas, odpovede na otázky, opis situácie, fotografie a videá. Súčasťou prípadu sú
           aj doplnenia, komunikácia, informácie o poskytnutej pomoci, jej výsledku alebo dôvodoch, pre ktoré sa
-          nepodarila.
+          nepodarila. Pri vypĺňaní hlásenia zaznamenávame zobrazené kroky a možnosti pomoci, vybrané odpovede a
+          stlačenia tlačidiel či odkazov na odporúčané kontakty. Zaznamenáva sa otvorenie odkazu na telefónne číslo.
+          Obsah telefonátov sa nezaznamenáva.
         </p>
         <p>
           Hlásenie môže obsahovať údaje o svedkoch, držiteľovi zvieraťa, osobe označenej v hlásení alebo iných ľuďoch:
@@ -81,8 +83,8 @@ const socials = shellFixture.socials.map(social => ({
               <tr>
                 <th scope="row">Riešenie hlásenia a koordinácia pomoci</th>
                 <td>
-                  Kontakt, obsah hlásenia, miesto, prílohy a komunikácia. Vyhodnotíme situáciu, doplníme potrebné
-                  informácie, oslovíme pomoc a zaznamenáme výsledok.
+                  Kontakt, obsah hlásenia, miesto, prílohy, komunikácia a priebeh vypĺňania formulára. Záznam krokov
+                  pomáha poverenému tímu zistiť, aké možnosti pomoci sa vám zobrazili a ktoré ste vyskúšali.
                 </td>
                 <td>
                   Oprávnený záujem podľa čl. 6 ods. 1 písm. f) GDPR na účinnej pomoci zvieratám, preverení hlásení a
@@ -273,7 +275,14 @@ const socials = shellFixture.socials.map(social => ({
             <tbody>
               <tr>
                 <th scope="row">Vercel, Inc.</th>
-                <td>Hosting a technická dostupnosť webu a aplikácie.</td>
+                <td>
+                  Hosting a technická dostupnosť webu a aplikácie vrátane služby Vercel AI Gateway pri rozpoznávaní
+                  zvieraťa.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">OpenAI</th>
+                <td>Spracovanie fotografie na návrh druhu zvieraťa cez Vercel AI Gateway podľa časti 12.</td>
               </tr>
               <tr>
                 <th scope="row">Neon, Inc.</th>
@@ -395,7 +404,7 @@ const socials = shellFixture.socials.map(social => ({
             </thead>
             <tbody>
               <tr>
-                <th scope="row">Hlásenia, komunikácia a prílohy</th>
+                <th scope="row">Hlásenia, priebeh vypĺňania, komunikácia a prílohy</th>
                 <td>
                   Počas riešenia prípadu a následného overovania výsledku. Po uzavretí najviac 3 roky, len v rozsahu
                   potrebnom na zdokumentovanie postupu, opakované riešenie súvisiaceho prípadu alebo ochranu konkrétnych
@@ -520,15 +529,18 @@ const socials = shellFixture.socials.map(social => ({
         </p>
       </section>
       <section>
-        <h2 id="privacy-section-12">12. Pripravovaná AI funkcia</h2>
+        <h2 id="privacy-section-12">12. Rozpoznávanie zvieraťa pomocou AI</h2>
         <p>
-          Do budúcnosti pripravujeme AI službu na pomocné rozpoznávanie druhu zvieraťa z fotografie alebo videa. V čase
-          prípravy týchto zásad táto funkcia ešte nie je spustená a nejde o rozpoznávanie totožnosti ľudí.
+          Po výbere možnosti „Rozpoznať zviera pomocou AI“ odošleme zmenšenú kópiu prvej fotografie bez technických
+          metadát cez Vercel AI Gateway modelu od OpenAI. Služba navrhne druh zvieraťa, ktorý môžete potvrdiť. Druh
+          môžete kedykoľvek vybrať aj ručne. Na rozpoznanie použite záber samotného zvieraťa bez ľudí a identifikačných
+          údajov. Do služby AI neposielame videá, ďalšie fotografie ani kontaktné údaje, polohu či opis z formulára.
         </p>
         <p>
-          Pred jej aktiváciou zverejníme informácie o rozsahu spracúvania, poskytovateľovi, právnom základe, uchovávaní
-          a prípadných prenosoch údajov. Všeobecná zmienka o budúcej AI službe nie je súhlasom s odovzdaním príloh
-          neurčenému poskytovateľovi.
+          Pre požiadavku nastavujeme spracovanie modelom v EÚ a smerovanie k poskytovateľovi bez uchovávania vstupu a
+          výstupu a bez použitia týchto údajov na trénovanie modelu. Vercel môže uchovávať technické údaje o požiadavke.
+          Pri prípadnom prístupe mimo Európskeho hospodárskeho priestoru platia informácie o zárukách v časti 7. Na
+          pôvodnú fotografiu priloženú k hláseniu sa vzťahujú lehoty v časti 9.
         </p>
       </section>
       <section>

@@ -43,17 +43,20 @@ const pathnameFor = (streamId: string, id: string) =>
 
 const previewPath = (pathname: string) => `${pathname}.preview.jpg`;
 
-const credentials = () => {
+const credentials = (oidcToken: string | undefined) => {
   const { BLOB_STORE_ID: storeId, BLOB_READ_WRITE_TOKEN: token } = process.env;
   const abortSignal = AbortSignal.timeout(5_000);
-  if (storeId) return { storeId, abortSignal };
+  if (process.env.DATABASE_ENVIRONMENT === "staging" && token)
+    return { token, abortSignal };
+  if (storeId)
+    return { storeId, abortSignal, ...(oidcToken ? { oidcToken } : {}) };
   if (token) return { token, abortSignal };
   return undefined;
 };
 
-const signedReadUrl = async (pathname: string) => {
-  const auth = credentials();
-  if (!auth) return undefined;
+type BlobCredentials = NonNullable<ReturnType<typeof credentials>>;
+
+const signedReadUrl = async (pathname: string, auth: BlobCredentials) => {
   const token = await issueSignedToken({
     ...auth,
     pathname,
@@ -93,9 +96,7 @@ function matchesSignature(bytes: Buffer, type: MediaType) {
   }
 }
 
-async function confirmBlob(row: MediaRow) {
-  const auth = credentials();
-  if (!auth) return undefined;
+async function confirmBlob(row: MediaRow, auth: BlobCredentials) {
   const pathname = pathnameFor(row.stream_id, row.id);
   const object = await get(pathname, {
     ...auth,
@@ -168,7 +169,7 @@ export async function uploadReportMedia(
   pepper: Buffer,
   now: Date,
 ) {
-  const auth = credentials();
+  const auth = credentials(request.vercelOidcToken);
   if (!auth || process.env.REPORT_MEDIA_UPLOAD_DISABLED === "1")
     return { status: 503 } as const;
   const parsed = parseCapabilityHeader(request.authorization);
@@ -211,7 +212,7 @@ export async function uploadReportMedia(
     if (confirm) {
       if (!existing) return { status: 404 } as const;
       if (!existing.confirmed_at) {
-        const sha256 = await confirmBlob(existing);
+        const sha256 = await confirmBlob(existing, auth);
         if (!sha256) return { status: 400 } as const;
         await tx`
           update ah.report_media set confirmed_at = now(), sha256 = ${sha256}
@@ -292,7 +293,10 @@ export async function viewReportMedia(
   streamId: string,
   id: string,
   preview: boolean,
+  oidcToken?: string,
 ) {
+  const auth = credentials(oidcToken);
+  if (!auth) return undefined;
   if (!uuid.test(streamId) || !uuid.test(id)) return undefined;
   const [file] = await sql<{ content_type: MediaType }[]>`
     select media.content_type from ah.current_report_media media
@@ -303,16 +307,20 @@ export async function viewReportMedia(
   if (!file || (preview && !file.content_type.startsWith("image/")))
     return undefined;
   const pathname = pathnameFor(streamId, id);
-  const url = await signedReadUrl(preview ? previewPath(pathname) : pathname);
-  return url && !preview ? getDownloadUrl(url) : url;
+  const url = await signedReadUrl(
+    preview ? previewPath(pathname) : pathname,
+    auth,
+  );
+  return preview ? url : getDownloadUrl(url);
 }
 
 export async function cleanReportMedia(
   sql: Sql,
   authorization: string | undefined,
+  oidcToken?: string,
 ) {
   const secret = process.env.CRON_SECRET;
-  const auth = credentials();
+  const auth = credentials(oidcToken);
   if (!secret || !auth || !authorization) return false;
   const actual = Buffer.from(authorization);
   const expected = Buffer.from(`Bearer ${secret}`);

@@ -9,7 +9,7 @@ import DirectoryScreen from "./screens/DirectoryScreen.vue";
 import { currentOperator } from "./runtime.js";
 
 export const router = createRouter({
-  history: createWebHistory(),
+  history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     { path: "/", name: "login", component: LoginScreen },
     { path: "/queue", name: "queue", component: QueueScreen },

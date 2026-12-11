@@ -36,6 +36,18 @@ describe("admin config", () => {
       undefined,
     );
   });
+
+  it("binds staging passkeys and secure cookies to the staging origin", () => {
+    const config = loadAdminConfig({
+      DATABASE_ENVIRONMENT: "staging",
+      ADMIN_ORIGIN: "https://staging.example",
+    });
+    expect(config).toMatchObject({
+      environment: "staging",
+      rpId: "staging.example",
+      cookie: { name: "__Host-ah_admin", secure: true },
+    });
+  });
 });
 
 describe("admin cookies and origin policy", () => {

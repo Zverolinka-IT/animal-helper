@@ -50,9 +50,13 @@ export const resolveSslMode = (env: NodeJS.ProcessEnv): DatabaseSslMode => {
     throw new Error("DATABASE_SSL_MODE must be disable, require, or verify");
   }
 
-  if (env.DATABASE_ENVIRONMENT === "production" && mode !== "verify") {
+  if (
+    (env.DATABASE_ENVIRONMENT === "production" ||
+      env.DATABASE_ENVIRONMENT === "staging") &&
+    mode !== "verify"
+  ) {
     throw new Error(
-      "Production database connections require verified TLS (DATABASE_SSL_MODE=verify)",
+      "Hosted database connections require verified TLS (DATABASE_SSL_MODE=verify)",
     );
   }
 
@@ -77,6 +81,38 @@ export const resolveMigrationUrl = (env: NodeJS.ProcessEnv): string => {
   }
 
   return resolveDatabaseUrl(env);
+};
+
+export const assertStagingDatabaseConfig = (env: NodeJS.ProcessEnv): void => {
+  const directHost = env.STAGING_DATABASE_HOST;
+  const [endpoint, ...suffix] = directHost?.split(".") ?? [];
+  if (
+    env.DATABASE_ENVIRONMENT !== "staging" ||
+    env.DATABASE_SSL_MODE !== "verify" ||
+    !directHost ||
+    !endpoint?.startsWith("ep-") ||
+    endpoint.endsWith("-pooler") ||
+    !directHost.endsWith(".neon.tech") ||
+    !env.DATABASE_MIGRATION_URL
+  ) {
+    throw new Error(
+      "Staging requires a dedicated Neon endpoint and verified TLS.",
+    );
+  }
+  const app = resolveDatabaseUrl(env);
+  const migration = resolveMigrationUrl(env);
+  const pooledHost = [`${endpoint}-pooler`, ...suffix].join(".");
+  if (
+    new URL(migration).hostname !== directHost ||
+    new URL(app).hostname !== pooledHost ||
+    readDatabaseName(app) !== "animal_helper_staging" ||
+    readDatabaseName(migration, "DATABASE_MIGRATION_URL") !==
+      "animal_helper_staging"
+  ) {
+    throw new Error(
+      "Staging database URLs do not match the configured test endpoint.",
+    );
+  }
 };
 
 const SQL_DATABASE_NAME = /^[a-z][a-z0-9_]*$/u;

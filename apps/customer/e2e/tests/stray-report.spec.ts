@@ -1,4 +1,4 @@
-import type { FormSnapshotV1 } from '@animal-helper/contracts'
+import { interactionHistorySchema, type FormSnapshotV1, type InteractionHistory } from '@animal-helper/contracts'
 import { expect, test, type Page } from '@playwright/test'
 
 async function startStray(page: Page) {
@@ -15,6 +15,64 @@ async function chooseAnimal(page: Page, group: string, animal: string) {
   await page.getByRole('button', { name: animal, exact: true }).click()
   await page.getByRole('button', { name: 'Potvrdiť voľbu' }).click()
 }
+
+test('attaches the ordered help interactions after a draft reload', async ({ page }) => {
+  const staging = process.env.VITE_ANIMAL_HELPER_STAGING === '1'
+  // eslint-disable-next-line playwright/no-skipped-test -- The browser build must enable interaction capture.
+  test.skip(
+    !staging && process.env.VITE_CASE_INTERACTION_HISTORY_ENABLED !== '1',
+    'Requires interaction history to be enabled'
+  )
+  const histories: InteractionHistory[] = []
+  await page.route('**/commands', async route => {
+    const command = route.request().postDataJSON() as { kind?: string; privatePayload?: unknown }
+    if (command.kind === 'interaction_history') histories.push(interactionHistorySchema.parse(command.privatePayload))
+    await route.continue()
+  })
+  await startStray(page)
+  await chooseAnimal(page, 'Domáce', 'Pes')
+  await page.getByRole('button', { name: 'Zobraziť možnosti pomoci' }).click()
+  await page.getByRole('button', { name: 'Rozumiem', exact: true }).click()
+  const phone = page.getByRole(staging ? 'button' : 'link', { name: '033 558 21 01', exact: true })
+  await expect(phone).toHaveAttribute(staging ? 'type' : 'href', staging ? 'button' : 'tel:0335582101')
+  await phone.evaluate(element => {
+    element.addEventListener('click', event => event.preventDefault())
+  })
+  await phone.click()
+  await phone.click()
+  await page.getByRole('button', { name: 'Iné možnosti pomoci', exact: true }).click()
+  await page.getByRole('button', { name: 'Späť', exact: true }).click()
+  await expect(page).toHaveURL(/\/w15$/)
+  await page.getByRole('button', { name: 'Podarilo sa pomôcť', exact: true }).click()
+  await expect(page).toHaveURL(/\/w39a$/)
+  await page.reload()
+  await page.getByRole('radio', { name: 'Obec / mesto alebo osoba schválená na odchyt' }).check()
+  await page.locator('input[type=email]').fill('synthetic@example.invalid')
+  await page.locator('input[name=phone]').fill('+421900000000')
+  await page.locator('input[name=privacy-notice]').check()
+  await page.getByRole('button', { name: 'Odoslať a ukončiť', exact: true }).click()
+  await expect(page).toHaveURL(/\/$/)
+
+  expect(histories).toHaveLength(1)
+  const entries = histories[0]!.entries
+  expect(JSON.stringify(entries)).not.toContain('synthetic@example.invalid')
+  expect(JSON.stringify(entries)).not.toContain('+421900000000')
+  const firstOffer = entries.findIndex(entry => entry.kind === 'help_options' && entry.screen.id === 'W15')
+  expect(firstOffer).toBeGreaterThan(-1)
+  expect(entries[firstOffer]).toMatchObject({ options: [{ phones: ['033 558 21 01', '0910 571 826'] }] })
+  expect(entries.slice(firstOffer + 1).filter(entry => entry.kind === 'contact_tap')).toMatchObject([
+    { screen: { id: 'W15' }, phone: '033 558 21 01' },
+    { screen: { id: 'W15' }, phone: '033 558 21 01' }
+  ])
+  expect(entries).toContainEqual(
+    expect.objectContaining({ kind: 'screen', screen: expect.objectContaining({ id: 'W15' }), from: 'W21', back: true })
+  )
+  expect(entries).toContainEqual(expect.objectContaining({ kind: 'action', label: 'Podarilo sa pomôcť' }))
+  expect(entries).toContainEqual(
+    expect.objectContaining({ kind: 'answer', label: 'Obec / mesto alebo osoba schválená na odchyt', selected: true })
+  )
+  expect(entries.at(-1)).toMatchObject({ kind: 'submit', screen: { id: 'W39a' } })
+})
 
 test('a stray dog keeps the description, both phone links and the return to the first contact', async ({ page }) => {
   const snapshots: FormSnapshotV1[] = []

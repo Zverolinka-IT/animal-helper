@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { InteractionHistory } from "./interaction-history.js";
 
 export const PRIVATE_PAYLOAD_MAX_BYTES = 16_384;
 export const PRIVATE_RECORD_SCHEMA_VERSION = 1;
@@ -447,7 +448,8 @@ export type PrivateRecordPayload =
   | LocationPayloadV1
   | ContactPayloadV1
   | MediaRefPayloadV1
-  | TextPayload;
+  | TextPayload
+  | InteractionHistory;
 
 export const parseFormSnapshot = (
   value: unknown,

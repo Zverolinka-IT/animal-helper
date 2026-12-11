@@ -3,8 +3,10 @@ import {
   parseCommandAcceptedBody,
   parsePublicCaseStatusBody,
   parseFormSnapshot,
+  interactionHistorySchema,
   type ContactPayloadV1,
   type FormSnapshotV1,
+  type InteractionHistory,
   type LocationPayloadV1,
   type MediaRefPayloadV1,
   type TextPayload,
@@ -23,6 +25,7 @@ import {
 import {
   buildAttachContactCommand,
   buildAttachFormSnapshotCommand,
+  buildAttachInteractionHistoryCommand,
   buildAttachLocationCommand,
   buildAttachMediaRefCommand,
   buildAttachTextCommand,
@@ -86,6 +89,7 @@ export type CaseSession = Readonly<{
   submit: (
     contact?: ContactPayloadV1,
     formSnapshot?: FormSnapshotV1,
+    interactionHistory?: InteractionHistory,
   ) => Promise<Result<CaseSnapshot, ClientError>>;
   flush: () => Promise<Result<CaseSnapshot, ClientError>>;
   refreshStatus: () => Promise<Result<CaseSnapshot, ClientError>>;
@@ -130,6 +134,9 @@ const withoutError = (record: StoredCase): StoredCase => ({
   ...(record.submissionFormSnapshot === undefined
     ? {}
     : { submissionFormSnapshot: record.submissionFormSnapshot }),
+  ...(record.submissionInteractionHistory === undefined
+    ? {}
+    : { submissionInteractionHistory: record.submissionInteractionHistory }),
   ...(record.lastPublicStatus === undefined
     ? {}
     : { lastPublicStatus: record.lastPublicStatus }),
@@ -437,7 +444,7 @@ export const createCaseSession = (options: CaseSessionOptions): CaseSession => {
     attachText: (payload) =>
       enqueue((draft) => buildAttachTextCommand(draft, payload, clock), true),
 
-    submit: async (contact, formSnapshot) => {
+    submit: async (contact, formSnapshot, interactionHistory) => {
       if (formSnapshot !== undefined) {
         const parsed = parseFormSnapshot(formSnapshot);
         if (!parsed.success) return err(invalidCommand);
@@ -446,6 +453,16 @@ export const createCaseSession = (options: CaseSessionOptions): CaseSession => {
       }
       if (contact === undefined && formSnapshot !== undefined)
         return err(invalidCommand);
+      if (interactionHistory !== undefined) {
+        const parsed = interactionHistorySchema.safeParse(interactionHistory);
+        if (
+          contact === undefined ||
+          formSnapshot === undefined ||
+          !parsed.success
+        )
+          return err(invalidCommand);
+        interactionHistory = parsed.data;
+      }
       if (contact === undefined)
         return enqueue((draft) => buildSubmitDraftCommand(draft, clock));
       const loaded = await requireRecord();
@@ -468,6 +485,8 @@ export const createCaseSession = (options: CaseSessionOptions): CaseSession => {
         sameContact &&
         JSON.stringify(record.submissionFormSnapshot) ===
           JSON.stringify(formSnapshot) &&
+        JSON.stringify(record.submissionInteractionHistory) ===
+          JSON.stringify(interactionHistory) &&
         record.queue.some((command) => command.type === "submit_draft")
       )
         return flushRecord(record);
@@ -475,7 +494,7 @@ export const createCaseSession = (options: CaseSessionOptions): CaseSession => {
       // A changed intent supersedes an unacknowledged submission. The first
       // attachment competes at that submission's version: it cannot change a report
       // already accepted, and makes any delayed old submission stale.
-      const queue = record.queue.filter(
+      const queue: TransportCaseCommand[] = record.queue.filter(
         (command) => command.type !== "submit_draft",
       );
       const draft = {
@@ -483,34 +502,40 @@ export const createCaseSession = (options: CaseSessionOptions): CaseSession => {
         correlationId: record.correlationId,
         expectedVersion: record.expectedVersion + queue.length,
       };
-      const form =
-        formSnapshot === undefined
-          ? undefined
-          : buildAttachFormSnapshotCommand(draft, formSnapshot, clock);
-      if (form && !form.ok) return form;
-      const attached = buildAttachContactCommand(
-        { ...draft, expectedVersion: draft.expectedVersion + (form ? 1 : 0) },
-        contact,
-        clock,
-      );
+      if (formSnapshot !== undefined) {
+        const form = buildAttachFormSnapshotCommand(draft, formSnapshot, clock);
+        if (!form.ok) return form;
+        queue.push(form.value);
+        draft.expectedVersion++;
+      }
+      if (interactionHistory !== undefined) {
+        const history = buildAttachInteractionHistoryCommand(
+          draft,
+          interactionHistory,
+          clock,
+        );
+        if (!history.ok) return history;
+        queue.push(history.value);
+        draft.expectedVersion++;
+      }
+      const attached = buildAttachContactCommand(draft, contact, clock);
       if (!attached.ok) return attached;
       const submitted = buildSubmitDraftCommand(
-        { ...draft, expectedVersion: draft.expectedVersion + (form ? 2 : 1) },
+        { ...draft, expectedVersion: draft.expectedVersion + 1 },
         clock,
       );
       if (!submitted.ok) return submitted;
       const withoutPreviousForm = { ...withoutError(record) };
       delete withoutPreviousForm.submissionFormSnapshot;
+      delete withoutPreviousForm.submissionInteractionHistory;
       const result = await flushRecord({
         ...withoutPreviousForm,
         submissionContact: contact,
         ...(formSnapshot ? { submissionFormSnapshot: formSnapshot } : {}),
-        queue: [
-          ...queue,
-          ...(form?.ok ? [form.value] : []),
-          attached.value,
-          submitted.value,
-        ],
+        ...(interactionHistory
+          ? { submissionInteractionHistory: interactionHistory }
+          : {}),
+        queue: [...queue, attached.value, submitted.value],
       });
       if (
         !result.ok &&
@@ -634,8 +659,10 @@ export const createCaseSession = (options: CaseSessionOptions): CaseSession => {
     attachMediaRef: (payload) =>
       locked(() => operations.attachMediaRef(payload)),
     attachText: (payload) => locked(() => operations.attachText(payload)),
-    submit: (contact, formSnapshot) =>
-      locked(() => operations.submit(contact, formSnapshot)),
+    submit: (contact, formSnapshot, interactionHistory) =>
+      locked(() =>
+        operations.submit(contact, formSnapshot, interactionHistory),
+      ),
     flush: () => locked(operations.flush),
     refreshStatus: () => locked(operations.refreshStatus),
     removeLocal: () => withCaseStoreLock(options.store, operations.removeLocal),

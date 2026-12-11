@@ -285,6 +285,7 @@ export const handleAdminRequest = async (
         mediaMatch[1],
         mediaMatch[2],
         Boolean(mediaMatch[3]),
+        request.vercelOidcToken,
       );
       if (!url) return fail("not_found", 404);
       return {

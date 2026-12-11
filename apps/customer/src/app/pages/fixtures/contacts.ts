@@ -1,4 +1,5 @@
 import type { ContactDirectoryEntry } from '@animal-helper/contracts'
+import { isStaging } from '../../walk/api'
 import { adviceFixture } from './advice'
 import type { InstructionsView } from './instructions'
 // Working presentation contract, not a live directory or a recommendation engine.
@@ -223,7 +224,7 @@ export const contactFixtures = [
 
 export function safeContactHref(href: string | undefined, type: 'phone' | 'web'): string | undefined {
   if (!href) return undefined
-  if (type === 'phone') return /^tel:\+?[\d ()-]+$/.test(href) ? href : undefined
+  if (type === 'phone') return !isStaging && /^tel:\+?[\d ()-]+$/.test(href) ? href : undefined
   try {
     const url = new URL(href)
     return ['https:', 'http:'].includes(url.protocol) && !url.username && !url.password ? url.href : undefined

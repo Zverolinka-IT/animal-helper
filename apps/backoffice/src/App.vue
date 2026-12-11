@@ -14,6 +14,7 @@ import logo from "./assets/logo-orange.svg";
 const router = useRouter();
 const operator = currentOperator;
 const environment = currentEnvironment;
+const isStaging = import.meta.env.BASE_URL === "/backoffice/";
 
 const signOut = async () => {
   try {
@@ -27,6 +28,7 @@ const signOut = async () => {
 
 <template>
   <div class="shell">
+    <p v-if="isStaging" class="staging-banner">TEST · Iba testovacie údaje</p>
     <header class="app-header">
       <RouterLink class="brand" :to="{ name: operator ? 'queue' : 'login' }">
         <img :src="logo" alt="" width="62" height="40" />
@@ -65,3 +67,14 @@ const signOut = async () => {
     </main>
   </div>
 </template>
+
+<style scoped>
+.staging-banner {
+  margin: 0;
+  padding: 0.4rem 1rem;
+  background: #fef3c7;
+  color: #78350f;
+  font-weight: 700;
+  text-align: center;
+}
+</style>

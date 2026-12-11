@@ -28,7 +28,8 @@ const start = async () => {
   if (restored !== undefined) {
     rememberOperator(restored.operator, restored.environment);
   }
-  const path = window.location.pathname;
+  const base = import.meta.env.BASE_URL.replace(/\/$/u, "");
+  const path = window.location.pathname.slice(base.length) || "/";
   await router.replace(
     restored === undefined
       ? { name: "login" }

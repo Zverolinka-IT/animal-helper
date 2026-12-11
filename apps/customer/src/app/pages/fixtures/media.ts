@@ -40,7 +40,8 @@ export const mediaFixture: MediaView = {
     confirm: 'Potvrdiť',
     manual: 'Nemám fotografiu',
     suggestAnimal: 'Rozpoznať zviera pomocou AI',
-    photoSuggestionNotice: 'Na rozpoznanie odošleme službe AI zmenšenú kópiu prvej fotografie.',
+    photoSuggestionNotice:
+      'Na rozpoznanie odošleme zmenšenú kópiu prvej fotografie cez Vercel AI Gateway modelu od OpenAI. Použite záber samotného zvieraťa.',
     suggestedAnimal: 'Navrhovaný druh zvieraťa',
     confirmAnimal: 'Potvrdiť zviera',
     chooseAnimalManually: 'Vybrať zviera ručne',

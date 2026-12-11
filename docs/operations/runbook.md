@@ -14,6 +14,9 @@ operational responsibilities that must not remain implicit.
 No database copy flows from production to preview or local. Synthetic generators
 must cover debugging and demos.
 
+The [hosted staging runbook](staging.md) covers the protected end-to-end test
+site, its dedicated infrastructure, and the synthetic-data reset.
+
 ## Deployment
 
 1. CI verifies format, lint, type checks, unit/integration tests, build,
@@ -122,6 +125,15 @@ flow/admin checks. Safari verification is still unconfirmed: the local WebKit
 runner fails before page load with `Unknown setting: PushAPIEnabled`. Binary
 media upload/AI identification and the sample map/search locations are existing
 limitations, not capabilities introduced by this release.
+
+## Production feature switches
+
+Set `ANIMAL_PHOTO_SUGGESTION_ENABLED=1` on API/admin and
+`VITE_ANIMAL_PHOTO_SUGGESTION_ENABLED=1` on Customer to offer optional AI
+identification. The API uses the project's Vercel OIDC token for AI Gateway. Set
+`VITE_CASE_INTERACTION_HISTORY_ENABLED=1` on Customer to attach private help
+histories to submitted cases. Changes to Vercel environment variables take
+effect on the next deployment of the respective project.
 
 ## Daily checks during pilot
 

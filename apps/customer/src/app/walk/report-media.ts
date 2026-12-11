@@ -1,7 +1,7 @@
 import { capabilityAuthorization, decodeCapability, type CaseSession } from '@animal-helper/client'
 import { ANIMAL_PHOTO_MAX_BYTES, ANIMAL_PHOTO_MAX_EDGE } from '@animal-helper/contracts'
 
-import { apiBaseUrl } from './api'
+import { apiBaseUrl, apiCredentials } from './api'
 
 const fileIds = new WeakMap<File, string>()
 
@@ -21,7 +21,7 @@ export async function uploadReportFiles(session: CaseSession, files: readonly Fi
       method: 'POST',
       headers: { authorization, 'content-type': 'application/json' },
       body: JSON.stringify(body),
-      credentials: 'omit',
+      credentials: apiCredentials,
       signal: AbortSignal.timeout(30_000)
     })
     if (!response.ok) throw new Error('Media request failed')
@@ -66,7 +66,7 @@ export async function suggestAnimalFromPhoto(
       method: 'POST',
       headers: { authorization, 'content-type': 'application/json' },
       body: JSON.stringify({ jpeg, kindKeys }),
-      credentials: 'omit',
+      credentials: apiCredentials,
       redirect: 'error',
       signal: AbortSignal.any([signal, AbortSignal.timeout(7_500)])
     })

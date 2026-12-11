@@ -1,4 +1,7 @@
-import { applyCheckoutLocalEnvironment } from "@animal-helper/event-store";
+import {
+  applyCheckoutLocalEnvironment,
+  assertStagingDatabaseConfig,
+} from "@animal-helper/event-store";
 
 export type ApiEnv = Readonly<{
   databaseUrl: string;
@@ -12,7 +15,26 @@ export const loadLocalEnvFiles = (repositoryRoot: string): void => {
   applyCheckoutLocalEnvironment(repositoryRoot, process.env);
 };
 
+export const blobTokenStoreId = (token: string | undefined) => {
+  const match = /^vercel_blob_rw_([a-z0-9]+)_/iu.exec(token ?? "");
+  return match?.[1] ? `store_${match[1]}` : undefined;
+};
+
 export const loadApiEnv = (env: NodeJS.ProcessEnv): ApiEnv => {
+  if (env.DATABASE_ENVIRONMENT === "staging") {
+    assertStagingDatabaseConfig(env);
+    if (
+      !env.ADMIN_ORIGIN ||
+      !env.BLOB_STORE_ID ||
+      env.BLOB_STORE_ID !== env.STAGING_BLOB_STORE_ID ||
+      (env.BLOB_READ_WRITE_TOKEN &&
+        blobTokenStoreId(env.BLOB_READ_WRITE_TOKEN) !== env.BLOB_STORE_ID)
+    ) {
+      throw new Error(
+        "Staging requires a dedicated admin origin and Blob store.",
+      );
+    }
+  }
   const databaseUrl = env.DATABASE_URL;
   const capabilityPepper = env.CAPABILITY_PEPPER;
 

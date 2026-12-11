@@ -14,11 +14,13 @@ import type { MediaView } from './fixtures/media'
 import PageProcessing from './page-processing.vue'
 import { backWithinFlow } from '../instruction-navigation'
 import { useDelayedPending } from '../use-delayed-pending'
+import { privacyPath, privacyTitle } from '../privacy'
 
 const props = defineProps<{ view: MediaView }>()
 const router = useRouter()
 const gallery = ref<HTMLInputElement>()
 const camera = ref<HTMLInputElement>()
+const privacyHref = import.meta.env.BASE_URL + privacyPath.slice(1)
 const message = ref('')
 const confirmButton = ref<HTMLButtonElement>()
 const suggestion = ref<CatalogueAnimal>()
@@ -375,7 +377,16 @@ onUnmounted(() => items.value.forEach(item => URL.revokeObjectURL(item.url)))
         p(
           v-else-if="canSuggest && photo",
           class="mb-3 text-small text-primary"
-        ) {{ view.props.photoSuggestionNotice }}
+        )
+          | {{ view.props.photoSuggestionNotice }}
+          |
+          a(
+            :href="privacyHref",
+            class="font-semibold underline underline-offset-2",
+            target="_blank",
+            rel="noopener",
+            title="Otvorí sa na novej karte"
+          ) {{ privacyTitle }}
         button(
           v-if="items.length",
           ref="confirmButton",

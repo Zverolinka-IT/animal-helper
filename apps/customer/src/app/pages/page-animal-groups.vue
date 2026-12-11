@@ -18,6 +18,7 @@ import {
   type CatalogueAnimal
 } from '../animal-catalogue'
 import type { AnimalGroupsView } from './fixtures/animal-groups'
+import { interactionLabel } from '../walk/interaction-history'
 
 const props = defineProps<{ view: AnimalGroupsView }>()
 const router = useRouter()
@@ -96,6 +97,14 @@ function confirm() {
     validation.focusFirstError(form.value)
     return
   }
+  const selected = branch.value.children.find(item => item.kind === 'animal' && item.id === choice.value)
+  const label = selected?.label ?? (choice.value === 'unknown' ? props.view.copy.unknown : branch.value.otherLabel)
+  flowActions.recordInteraction({
+    kind: 'answer',
+    screen: { id: 'W06', title: interactionLabel(props.view.props.title) },
+    label: interactionLabel(label),
+    selected: true
+  })
   const context = { path: [...path.value] }
   const target = flowActions.identify(
     choice.value === 'unknown'
@@ -105,10 +114,7 @@ function confirm() {
         : {
             ...context,
             kind: 'species',
-            speciesId: (() => {
-              const selected = branch.value.children.find(item => item.kind === 'animal' && item.id === choice.value)
-              return selected?.kind === 'animal' ? reportedSpeciesId(selected) : choice.value
-            })()
+            speciesId: selected?.kind === 'animal' ? reportedSpeciesId(selected) : choice.value
           },
     props.view.confirmTarget
   )

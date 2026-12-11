@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   assertDatabaseUrlDoesNotOverrideTls,
+  assertStagingDatabaseConfig,
   createSqlOptions,
   isLoopbackHostname,
   readDatabaseName,
@@ -53,6 +54,47 @@ describe("database connection policy", () => {
         DATABASE_MIGRATION_URL: "postgresql://direct.example/animal_helper",
       }),
     ).toBe("postgresql://direct.example/animal_helper");
+  });
+
+  it("only accepts staging URLs on the dedicated Neon endpoint and database", () => {
+    const staging = {
+      DATABASE_ENVIRONMENT: "staging",
+      DATABASE_SSL_MODE: "verify",
+      STAGING_DATABASE_HOST: "ep-staging.eu-central-1.aws.neon.tech",
+      DATABASE_URL:
+        "postgresql://ep-staging-pooler.eu-central-1.aws.neon.tech/animal_helper_staging",
+      DATABASE_MIGRATION_URL:
+        "postgresql://ep-staging.eu-central-1.aws.neon.tech/animal_helper_staging",
+    };
+    expect(() => assertStagingDatabaseConfig(staging)).not.toThrow();
+    expect(() =>
+      assertStagingDatabaseConfig({
+        ...staging,
+        DATABASE_MIGRATION_URL:
+          "postgresql://ep-production.eu-central-1.aws.neon.tech/animal_helper_staging",
+      }),
+    ).toThrow(/test endpoint/);
+    expect(() =>
+      assertStagingDatabaseConfig({
+        ...staging,
+        DATABASE_URL: staging.DATABASE_URL.replace(
+          "animal_helper_staging",
+          "neondb",
+        ),
+      }),
+    ).toThrow(/test endpoint/);
+    expect(() =>
+      assertStagingDatabaseConfig({
+        ...staging,
+        DATABASE_SSL_MODE: "disable",
+      }),
+    ).toThrow(/verified TLS/);
+    expect(() =>
+      assertStagingDatabaseConfig({
+        ...staging,
+        DATABASE_ENVIRONMENT: "production",
+      }),
+    ).toThrow(/Staging requires/);
   });
 
   it("builds postgres.js options from the explicit SSL mode", () => {
