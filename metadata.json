@@ -1,0 +1,33 @@
+{
+  "cli_version": "0.9.0",
+  "checkpoint_id": "01M9JG1AGNPJEQN4YGSKP8J48S",
+  "strategy": "manual-commit",
+  "branch": "staging",
+  "checkpoints_count": 5,
+  "files_touched": [
+    "apps/customer/src/app/pages/fixtures/preview-session.ts",
+    "apps/customer/src/app/pages/page-media.vue",
+    "apps/customer/src/app/walk/adapter.ts",
+    "apps/customer/src/app/walk/draft-media.ts",
+    "apps/customer/src/app/walk/report-media.ts",
+    "packages/client/src/idb-case-store.ts",
+    "packages/contracts/src/report-media.ts",
+    "supabase/migrations/20261211100000_raise_report_media_limit.sql"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 2431398,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 177741312,
+    "output_tokens": 302248,
+    "api_call_count": 774
+  }
+}
