@@ -154,11 +154,13 @@
     "signOut": "Odhlásiť sa",
     "nav": {
       "label": "Hlavná navigácia",
-      "queue": "Fronta",
+      "queue": "Podnety",
       "guidance": "Matica sprievodcu",
       "operators": "Správcovia",
       "contacts": "Kontakty",
-      "clinics": "Veterinárne kliniky"
+      "clinics": "Veterinárne kliniky",
+      "brand": "Správa",
+      "staging": "TEST · Iba testovacie údaje"
     },
     "login": {
       "title": "Prihlásenie správcu",
@@ -193,7 +195,7 @@
       "active": "Aktívne",
       "needsAdmin": "Vyžaduje zásah",
       "unread": "Neprečítané",
-      "due": "Dnes alebo po termíne",
+      "due": "Po termíne",
       "waiting": "Čaká na orgán",
       "all": "Všetky",
       "situation": {
@@ -221,7 +223,26 @@
       "applyFilter": "Filtrovať",
       "clearFilter": "Zrušiť filter",
       "filtersApplied": "Použité filtre:",
-      "loading": "Načítavajú sa prípady…"
+      "loading": "Načítavajú sa prípady…",
+      "filters": "Filtre",
+      "searchPlaceholder": "Hľadať podnet…",
+      "details": "Zobraziť e-mail oznamovateľa a priebeh v aplikácii",
+      "today": "Dnes",
+      "unassigned": "Nepriradené",
+      "nextDeadline": "Ďalší krok a termín",
+      "location": "Miesto",
+      "reviewStep": "Posúdiť podnet",
+      "loaded": "Počty zahŕňajú iba načítané podnety.",
+      "unknown": "Neznáme zviera",
+      "searchSubmit": "Hľadať",
+      "helpTitle": "Ako funguje prehľad?",
+      "kind": {
+        "injured": "zranenie",
+        "stray": "zatúlanie",
+        "dead": "úhyn",
+        "cruelty": "možné týranie",
+        "other": "iné"
+      }
     },
     "case": {
       "back": "Späť na prehľad",
@@ -257,7 +278,28 @@
       "media": "Súbory",
       "none": "—",
       "callRule": "Klik na telefón v aplikácii znamená iba spustenie volania. Pomoc je získaná až po výslovnom potvrdení.",
-      "reload": "Načítať aktuálne údaje"
+      "reload": "Načítať aktuálne údaje",
+      "management": "Riešenie prípadu",
+      "reporter": "Oznamovateľ",
+      "observations": "Čo si oznamovateľ všimol?",
+      "takeOverHelp": "Po prevzatí prípadu môžete pridať ďalší krok, nastaviť termín a zapísať internú poznámku.",
+      "loading": "Načítava sa prípad…",
+      "addStep": "Pridať krok",
+      "history": {
+        "offered": "Ponúknuté kontakty a možnosti pomoci",
+        "tapped": "Kontakty, na ktoré oznamovateľ klikol",
+        "omitted": "Počet starších krokov mimo uloženého rozsahu",
+        "back": "Návrat späť",
+        "screen": "Zobrazenie obrazovky",
+        "options": "Zobrazené možnosti pomoci",
+        "tap": "Kliknutie na kontakt",
+        "selected": "Vybraná odpoveď",
+        "deselected": "Zrušený výber"
+      },
+      "reporterName": "Meno",
+      "reporterPhone": "Telefón",
+      "reporterEmail": "E-mail",
+      "contact": "Kontakt"
     },
     "guidance": {
       "title": "Matica sprievodcu",

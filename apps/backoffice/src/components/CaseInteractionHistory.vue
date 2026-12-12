@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from "@animal-helper/i18n";
 import { computed } from "vue";
 import type {
   InteractionHistory,
@@ -27,7 +28,7 @@ const screenName = (screen: InteractionHistoryEntry["screen"]) =>
 
 <template>
   <dl v-if="offered.length || tapped.length" class="case-facts">
-    <dt v-if="offered.length">Ponúknuté kontakty a možnosti pomoci</dt>
+    <dt v-if="offered.length">{{ t("backoffice.case.history.offered") }}</dt>
     <dd v-if="offered.length">
       <ol>
         <li v-for="(option, index) in offered" :key="index">
@@ -39,7 +40,7 @@ const screenName = (screen: InteractionHistoryEntry["screen"]) =>
         </li>
       </ol>
     </dd>
-    <dt v-if="tapped.length">Kontakty, na ktoré oznamovateľ klikol</dt>
+    <dt v-if="tapped.length">{{ t("backoffice.case.history.tapped") }}</dt>
     <dd v-if="tapped.length">
       <ol>
         <li v-for="(entry, index) in tapped" :key="index">
@@ -56,10 +57,9 @@ const screenName = (screen: InteractionHistoryEntry["screen"]) =>
     </dd>
   </dl>
 
-  <section aria-label="Priebeh v aplikácii">
-    <h2>Priebeh v aplikácii</h2>
+  <section :aria-label="t('backoffice.case.flow')">
     <p v-if="history.omitted" class="muted">
-      Počet starších krokov mimo uloženého rozsahu: {{ history.omitted }}
+      {{ t("backoffice.case.history.omitted") }}: {{ history.omitted }}
     </p>
     <ol class="interaction-history">
       <li v-for="(entry, index) in history.entries" :key="index">
@@ -69,13 +69,17 @@ const screenName = (screen: InteractionHistoryEntry["screen"]) =>
         <div>
           <strong>{{ screenName(entry.screen) }}</strong>
           <p v-if="entry.kind === 'screen'">
-            {{ entry.back ? "Návrat späť" : "Zobrazenie obrazovky" }}
+            {{
+              entry.back
+                ? t("backoffice.case.history.back")
+                : t("backoffice.case.history.screen")
+            }}
             <template v-if="entry.from">
               · {{ entry.from }} → {{ entry.screen.id }}</template
             >
           </p>
           <template v-else-if="entry.kind === 'help_options'">
-            <p>Zobrazené možnosti pomoci</p>
+            <p>{{ t("backoffice.case.history.options") }}</p>
             <ul>
               <li
                 v-for="(option, optionIndex) in entry.options"
@@ -89,11 +93,16 @@ const screenName = (screen: InteractionHistoryEntry["screen"]) =>
             </ul>
           </template>
           <p v-else-if="entry.kind === 'contact_tap'">
-            Kliknutie na kontakt · {{ entry.label
+            {{ t("backoffice.case.history.tap") }} · {{ entry.label
             }}<template v-if="entry.phone"> · {{ entry.phone }}</template>
           </p>
           <p v-else-if="entry.kind === 'answer'">
-            {{ entry.selected ? "Vybraná odpoveď" : "Zrušený výber" }} ·
+            {{
+              entry.selected
+                ? t("backoffice.case.history.selected")
+                : t("backoffice.case.history.deselected")
+            }}
+            ·
             {{ entry.label }}
           </p>
           <p v-else>{{ entry.label }}</p>
@@ -106,14 +115,35 @@ const screenName = (screen: InteractionHistoryEntry["screen"]) =>
 <style scoped>
 .interaction-history {
   display: grid;
-  gap: 0.75rem;
-  padding: 0;
+  padding: 0 0 0 7px;
+  margin: 0;
   list-style: none;
 }
 .interaction-history > li {
   display: grid;
-  grid-template-columns: minmax(9rem, auto) 1fr;
+  position: relative;
+  border-left: 2px solid var(--primary-light);
+  padding: 0 0 18px 18px;
+  grid-template-columns: minmax(9rem, auto) minmax(0, 1fr);
   gap: 0.75rem;
+}
+.interaction-history > li::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 5px;
+  width: 10px;
+  height: 10px;
+  background: var(--primary);
+  border-radius: 50%;
+}
+.interaction-history > li:last-child {
+  border-color: transparent;
+  padding-bottom: 0;
+}
+.interaction-history time {
+  font-size: 13px;
+  color: var(--muted);
 }
 .interaction-history p {
   margin: 0;

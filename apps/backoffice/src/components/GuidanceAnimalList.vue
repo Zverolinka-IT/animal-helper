@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AnimalPortrait from "./AnimalPortrait.vue";
 import { computed, ref } from "vue";
 import {
   groupKeys,
@@ -105,7 +106,7 @@ const visibleKinds = computed(() => {
                 :aria-pressed="!shared && kind.key === selectedKey"
                 @click.stop="select(kind.key)"
               >
-                {{ kind.labelSk }}
+                <AnimalPortrait :species-key="kind.key" />{{ kind.labelSk }}
               </button>
             </td>
             <td>
@@ -122,6 +123,15 @@ const visibleKinds = computed(() => {
 </template>
 
 <style scoped>
+.table-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.portrait {
+  width: 36px;
+  height: 36px;
+}
 label {
   max-width: 440px;
 }

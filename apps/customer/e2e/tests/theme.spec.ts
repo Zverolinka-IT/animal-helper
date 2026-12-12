@@ -30,7 +30,7 @@ test('matches audited navigation typography, progress shadow and footer headings
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
   const headings = page.locator('.customer-home__section-toggle')
-  await expect(headings).toHaveCount(3)
+  await expect(headings).toHaveText(['Kontakt', 'Právne informácie'])
   for (const heading of await headings.all()) await expect(heading).toHaveCSS('line-height', '28px')
   await page.getByRole('button', { name: 'Zviera je zranené', exact: true }).click()
   async function checkNavigation(step: string) {

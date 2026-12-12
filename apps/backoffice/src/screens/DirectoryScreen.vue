@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import BrandIcon from "../components/BrandIcon.vue";
 import { computed, onMounted, ref } from "vue";
 import { onBeforeRouteLeave } from "vue-router";
 import {
@@ -336,7 +337,7 @@ const importBoundary = async (event: Event) => {
   <section class="page directory-screen">
     <div class="directory-heading">
       <div>
-        <h1>{{ viewLabel("title") }}</h1>
+        <h1><BrandIcon :name="props.view" />{{ viewLabel("title") }}</h1>
         <p class="muted">{{ viewLabel("help") }}</p>
       </div>
       <div class="actions">
@@ -729,7 +730,9 @@ const importBoundary = async (event: Event) => {
 .directory-heading {
   justify-content: space-between;
 }
-.directory-heading > div {
+.directory-heading > div:first-child {
+  min-width: 0;
+  flex: 1 1 420px;
   display: grid;
   gap: 8px;
 }
@@ -752,6 +755,10 @@ const importBoundary = async (event: Event) => {
   align-items: start;
 }
 .directory-list {
+  min-width: 0;
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: 5px;
   display: grid;
   gap: 12px;
 }
@@ -770,7 +777,8 @@ const importBoundary = async (event: Event) => {
 }
 .directory-item.selected {
   border-color: var(--primary);
-  background: var(--canvas);
+  background: var(--soft);
+  box-shadow: var(--brand-shadow);
 }
 .directory-editor > fieldset {
   display: grid;

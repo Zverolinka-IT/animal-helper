@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import BrandIcon from "../components/BrandIcon.vue";
 import { onMounted, onUnmounted, ref } from "vue";
 import type {
   OperatorAccount,
@@ -171,7 +172,7 @@ const changeManagement = async (account: OperatorAccount) => {
 
 <template>
   <section class="page operators-screen">
-    <h1>{{ t("backoffice.operators.title") }}</h1>
+    <h1><BrandIcon name="volunteer" />{{ t("backoffice.operators.title") }}</h1>
     <p class="muted">{{ t("backoffice.operators.help") }}</p>
     <p v-if="error" class="error" role="alert">{{ error }}</p>
     <p v-if="message" class="muted" role="status">{{ message }}</p>

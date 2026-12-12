@@ -69,16 +69,32 @@ watch(
 <style scoped>
 .case-media {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
+  margin: 8px 0 0;
   gap: 0.75rem;
   padding: 0;
   list-style: none;
 }
 
+.case-media a {
+  display: grid;
+  place-items: center;
+  min-height: 64px;
+  height: 100%;
+  border: 1px solid var(--primary-light);
+  background: var(--canvas);
+  border-radius: 14px;
+  overflow: hidden;
+  font-weight: 600;
+  white-space: normal;
+}
+.case-media a:hover {
+  border-color: var(--primary);
+}
 .case-media img {
   display: block;
   width: 100%;
-  max-height: 16rem;
+  height: 9rem;
   object-fit: contain;
 }
 </style>

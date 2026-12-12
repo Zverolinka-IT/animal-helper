@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import BrandIcon from "../components/BrandIcon.vue";
 import { ref } from "vue";
 import { useRouter } from "vue-router";
 
@@ -63,6 +64,7 @@ const continueWithPasskey = async () => {
 
 <template>
   <section class="login-card">
+    <BrandIcon name="cases" />
     <h1>
       {{
         bootstrapToken === undefined

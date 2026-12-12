@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import BrandIcon from "../components/BrandIcon.vue";
 import GuidanceWalkPreview from "../components/GuidanceWalkPreview.vue";
 import { guidancePreview } from "../guidance-preview.js";
 import GuidanceAnimalList from "../components/GuidanceAnimalList.vue";
@@ -307,7 +308,7 @@ const publishEditor = async (): Promise<void> => {
 
 <template>
   <section class="page guidance-screen">
-    <h1>{{ t("backoffice.guidance.title") }}</h1>
+    <h1><BrandIcon name="guidance" />{{ t("backoffice.guidance.title") }}</h1>
     <p class="muted">{{ t("backoffice.guidance.help") }}</p>
     <p class="muted">
       {{ t("backoffice.directory.guidanceHelp") }}

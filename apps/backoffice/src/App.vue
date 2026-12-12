@@ -28,39 +28,58 @@ const signOut = async () => {
 
 <template>
   <div class="shell">
-    <p v-if="isStaging" class="staging-banner">TEST · Iba testovacie údaje</p>
+    <p v-if="isStaging" class="staging-banner">
+      {{ t("backoffice.nav.staging") }}
+    </p>
     <header class="app-header">
-      <RouterLink class="brand" :to="{ name: operator ? 'queue' : 'login' }">
-        <img :src="logo" alt="" width="62" height="40" />
-        <span>{{ t("backoffice.appName") }}</span>
-      </RouterLink>
-      <nav v-if="operator" class="nav" :aria-label="t('backoffice.nav.label')">
-        <RouterLink :to="{ name: 'queue' }">
-          {{ t("backoffice.nav.queue") }}
-        </RouterLink>
-        <RouterLink :to="{ name: 'guidance' }">
-          {{ t("backoffice.nav.guidance") }}
-        </RouterLink>
-        <RouterLink :to="{ name: 'contacts' }">
-          {{ t("backoffice.nav.contacts") }}
-        </RouterLink>
-        <RouterLink :to="{ name: 'clinics' }">
-          {{ t("backoffice.nav.clinics") }}
-        </RouterLink>
+      <div class="header-content">
         <RouterLink
-          v-if="operator.canManageOperators"
-          :to="{ name: 'operators' }"
+          class="brand"
+          :aria-label="t('backoffice.appName')"
+          :to="{ name: operator ? 'queue' : 'login' }"
         >
-          {{ t("backoffice.nav.operators") }}
+          <img :src="logo" alt="" width="62" height="40" />
+          <span>{{ t("backoffice.nav.brand") }}</span>
         </RouterLink>
-      </nav>
-      <p v-if="operator" class="operator">
-        <span class="environment">{{ environment }}</span>
-        <span class="operator-email">{{ operator.email }}</span>
-        <button class="button-quiet" type="button" @click="signOut">
-          {{ t("backoffice.signOut") }}
-        </button>
-      </p>
+        <nav
+          v-if="operator"
+          class="nav"
+          :aria-label="t('backoffice.nav.label')"
+        >
+          <RouterLink
+            :to="{ name: 'queue' }"
+            :class="{ current: $route.name === 'case' }"
+          >
+            {{ t("backoffice.nav.queue") }}
+          </RouterLink>
+          <RouterLink :to="{ name: 'guidance' }">
+            {{ t("backoffice.nav.guidance") }}
+          </RouterLink>
+          <RouterLink :to="{ name: 'contacts' }">
+            {{ t("backoffice.nav.contacts") }}
+          </RouterLink>
+          <RouterLink :to="{ name: 'clinics' }">
+            {{ t("backoffice.nav.clinics") }}
+          </RouterLink>
+          <RouterLink
+            v-if="operator.canManageOperators"
+            :to="{ name: 'operators' }"
+          >
+            {{ t("backoffice.nav.operators") }}
+          </RouterLink>
+        </nav>
+        <p v-if="operator" class="operator">
+          <span aria-hidden="true" class="avatar">{{
+            operator.email.slice(0, 1).toUpperCase()
+          }}</span>
+          <span class="operator-email"
+            >{{ operator.email }}<small>{{ environment }}</small></span
+          >
+          <button class="button-quiet" type="button" @click="signOut">
+            {{ t("backoffice.signOut") }}
+          </button>
+        </p>
+      </div>
     </header>
     <main :class="{ 'login-layout': !operator }">
       <RouterView :key="$route.path" />

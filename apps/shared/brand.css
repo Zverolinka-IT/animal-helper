@@ -1,0 +1,28 @@
+/* Zverolinka UI kit, shared by the customer and backoffice builds. */
+:root {
+  --brand-font-sans:
+    "Roboto Variable", Roboto, ui-sans-serif, system-ui, sans-serif;
+  --brand-primary: #454dce;
+  --brand-primary-light: #dadbf5;
+  --brand-canvas: #f6f6fd;
+  --brand-surface: #ffffff;
+  --brand-ink: #252a31;
+  --brand-muted: #a7afb6;
+  --brand-line: #e9ecef;
+  --brand-accent: #f56d42;
+  --brand-accent-light: #fef5f2;
+  --brand-warning: #ffe89b;
+  --brand-warning-light: #fffdf5;
+  --brand-success: #6f9637;
+  --brand-success-light: #fbfdf7;
+  --brand-danger: #c62e3e;
+  --brand-danger-light: #fcf5f5;
+  --brand-radius-control: 1rem;
+  --brand-shadow: 0 4px 1px 0 rgb(218 219 245 / 50%);
+  --brand-gradient: linear-gradient(
+    90deg,
+    #454dce 0%,
+    #6168d5 34.615%,
+    #454dce 100%
+  );
+}
