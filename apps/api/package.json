@@ -28,7 +28,7 @@
     "@simplewebauthn/server": "13.2.2",
     "@vercel/blob": "2.9.0",
     "postgres": "3.4.8",
-    "sharp": "0.34.5"
+    "sharp": "0.35.5"
   },
   "devDependencies": {
     "@animal-helper/client": "workspace:*",
